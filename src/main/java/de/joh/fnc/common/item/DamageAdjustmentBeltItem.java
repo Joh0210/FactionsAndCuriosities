@@ -2,6 +2,7 @@ package de.joh.fnc.common.item;
 
 import com.mna.api.faction.IFaction;
 import com.mna.api.items.IFactionSpecific;
+import de.joh.fnc.api.util.ModTags;
 import de.joh.fnc.common.init.FactionInit;
 import de.joh.tnl.api.item.BaseDragonMagicItem;
 import de.joh.tnl.api.item.IDamageAdjustmentItem;
@@ -50,7 +51,7 @@ public class DamageAdjustmentBeltItem extends BaseDragonMagicItem implements IDa
 
     @Override
     public boolean canAdjustDefending(LivingHurtEvent event, Player defender, ItemStack damageAdjustmentItem) {
-        return true;
+        return !event.getSource().is(ModTags.DamageTypes.BYPASSES_DAMAGE_ADJUSTMENT);
     }
 
     @Override
@@ -60,7 +61,7 @@ public class DamageAdjustmentBeltItem extends BaseDragonMagicItem implements IDa
 
     @Override
     public boolean canAdjustAttacking(LivingHurtEvent event, Player attacker, ItemStack damageAdjustmentItem) {
-        return true;
+        return !event.getSource().is(ModTags.DamageTypes.BYPASSES_DAMAGE_ADJUSTMENT);
     }
 
     @Override

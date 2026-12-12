@@ -326,6 +326,11 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .items(ItemInit.DICE.get(), Items.GHAST_TEAR, ARCANE_ASH.get(), Items.IRON_SWORD)
                 .patterns(TRIANGLE, HOURGLASS, TRIANGLE));
 
+        save(writer, component(SpellInit.HEARTBURN, 4)
+                .items(STONE_RUNE_RED.get(), Items.BLAZE_POWDER, Items.GLISTERING_MELON_SLICE, Items.GHAST_TEAR,
+                        MOTE_FIRE.get())
+                .patterns(INVERTED_TRIANGLE, CIRCLE, TRIANGLE));
+
         save(writer, component(SpellInit.HEX, 4)
                 .items(STONE_RUNE_RED.get(), Items.WITHER_ROSE, Items.FERMENTED_SPIDER_EYE, Items.ROTTEN_FLESH,
                         VINTEUM_DUST.get())

@@ -4,6 +4,7 @@ import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.targeting.SpellTarget;
 import de.joh.fnc.FactionsAndCuriosities;
 import de.joh.fnc.api.smite.SmiteHelper;
+import de.joh.fnc.api.util.ModTags;
 import de.joh.fnc.api.util.Quality;
 import de.joh.fnc.api.wildmagic.WildMagicHelper;
 import de.joh.fnc.common.effect.beneficial.ExplosionResistanceMobEffect;
@@ -47,6 +48,11 @@ public class DamageEventHandler {
      */
     @SubscribeEvent
     public static void onLivingHurt(LivingHurtEvent event){
+        // e.g. Heartburn: always exactly its share of the maximum health
+        if(event.getSource().is(ModTags.DamageTypes.BYPASSES_DAMAGE_ADJUSTMENT)){
+            return;
+        }
+
         if(PostponementMobEffect.postponement(event)){
             return;
         }

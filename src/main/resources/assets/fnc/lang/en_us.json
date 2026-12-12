@@ -137,6 +137,8 @@
   "effect.fnc.blood_sacrifice": "Blood Sacrifice",
   "effect.fnc.postponement": "Postponement",
   "effect.fnc.postponement.description": "Incoming damage is stored instead of taken. When the effect ends, all of it hits you at once, bypassing armor and enchantments, and you suffer Chrono Exhaustion.",
+  "effect.fnc.kindled_heart": "Kindled Heart",
+  "effect.fnc.kindled_heart.description": "Heals you once per second until 100% of your maximum health has been restored when the effect ends. A longer duration heals more slowly. Afterwards, Heartburn cannot affect you again for a while.",
 
   "death.attack.fnc_smite": "%s was smited to death",
   "death.attack.fnc_smite.player": "%s was smited to death by %s",
@@ -145,6 +147,8 @@
   "death.attack.fnc_blood_sacrifice": "%s was sacrificed for blood",
   "death.attack.fnc_blood_sacrifice.player": "%s was used as a blood sacrifice by %s",
   "death.attack.fnc_postponement": "The postponement ended for %s",
+  "death.attack.fnc_heartburn": "%s's heart burned out",
+  "death.attack.fnc_heartburn.player": "%s's heart was burned out by %s",
 
   "fnc.dice.roll.output.text": "Your roll: ",
   "fnc.feedback.selected.spelladjustment": "Selected Spell Adjustment: ",
@@ -184,6 +188,12 @@
   "fnc:components/hex.desc.duration": "The duration of the hex.",
   "fnc:components/hex.desc.magnitude": "Strength of the hex.",
   "fnc:components/hex.desc.delay": "The delay in seconds before the effect activates.",
+  "fnc:components/heartburn": "Heartburn",
+  "fnc:components/heartburn.desc.duration": "The duration of Kindled Heart. The same amount is healed in less time, so a shorter duration is more expensive.",
+  "fnc:components/heartburn.desc.delay": "The delay in seconds before the effect activates.",
+  "fnc:components/heartburn.already_active": "The heart of the target is already burning.",
+  "fnc:components/heartburn.cooldown": "The heart of the target is still cooling down (%s s).",
+  "fnc:components/heartburn.not_enough_health": "The target does not have enough health to pay the price.",
   "fnc:components/hexing_smite": "Hexing Smite",
   "fnc:components/hexing_smite.desc.damage": "The damage increase caused by the Smite.",
   "fnc:components/hexing_smite.desc.delay": "A delay in seconds before applying this component.",
@@ -239,5 +249,8 @@
   "ritual.fnc.twisted_fealty.wrong_faction": "Only Paladins with mistrust in their devotion are able to complete this ritual.",
   "event.fnc.faction_ally_paladin": "Your loyalty gives you the strength to ensure justice.  You have allied yourself with the Paladins!",
   "event.fnc.faction_ally_wild": "You feel the unpredictability of the magic around you, uniting with you.  You have allied yourself with the Wilde Courts!",
-  "event.fnc.faction_ally_blood_mage": "Your blood boils with power. You have allied yourself with the Blood Mages!"
+  "event.fnc.faction_ally_blood_mage": "Your blood boils with power. You have allied yourself with the Blood Mages!",
+
+  "advancements.fnc.extinguished_early.title": "Extinguished Early",
+  "advancements.fnc.extinguished_early.description": "Remove Kindled Heart from another creature before its heart could heal"
 }

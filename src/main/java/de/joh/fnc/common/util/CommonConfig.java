@@ -3,6 +3,7 @@ package de.joh.fnc.common.util;
 import de.joh.fnc.api.event.ShouldCauseWildMagicEvent;
 import de.joh.fnc.common.effect.smite.DispellingSmite;
 import de.joh.fnc.common.init.EffectInit;
+import de.joh.fnc.common.spell.component.HeartburnComponent;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
@@ -124,6 +125,31 @@ public class CommonConfig {
      */
     public static final ForgeConfigSpec.ConfigValue<Integer>  DISPELLING_SMITE_MAGNITUDE_MOD;
 
+    /**
+     * Share of the maximum health (in %) that Heartburn costs when the caster targets itself.
+     * @see HeartburnComponent
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> HEARTBURN_SELF_COST;
+
+    /**
+     * Share of the maximum health (in %) that Heartburn costs when it targets another entity.
+     * @see HeartburnComponent
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> HEARTBURN_OTHER_COST;
+
+    /**
+     * Share of the maximum health (in %) that Kindled Heart heals on an entity other than the caster.
+     * The caster itself is always healed by 100%.
+     * @see HeartburnComponent
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> HEARTBURN_OTHER_HEAL;
+
+    /**
+     * Seconds after Kindled Heart ends, before Heartburn can be applied to the same entity again.
+     * @see HeartburnComponent
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> HEARTBURN_COOLDOWN;
+
     static {
         BUILDER.push("General Configs");
 
@@ -178,6 +204,13 @@ public class CommonConfig {
         MAX_SMITE_DAMAGE = BUILDER.defineInRange("What is the maximum amount of Damage Smites can do in total (Smite Stacking included)", 10, 1, 100);
         SMITE_DURATION = BUILDER.defineInRange("Duration of Smite Effects (in s)", 30, 5, 300);
         DISPELLING_SMITE_MAGNITUDE_MOD = BUILDER.comment("Determines the factor by which Dispelling Smite's magnitude is increased when determining whether a mob effect can be removed.").comment("Duration (in s) * Amplifier <= Spell-Magnitude * this Factor").comment("If the equation is true, the effect can be removed").defineInRange("Dispelling Smite Mod", 30, 5, 300);
+        BUILDER.pop();
+
+        BUILDER.push("Heartburn");
+        HEARTBURN_SELF_COST = BUILDER.defineInRange("How much of the maximum health does Heartburn cost when the caster targets itself (in %)?", 33, 1, 99);
+        HEARTBURN_OTHER_COST = BUILDER.defineInRange("How much of the maximum health does Heartburn cost when it targets another entity (in %)?", 10, 0, 99);
+        HEARTBURN_OTHER_HEAL = BUILDER.comment("The caster itself is always healed by 100% of its maximum health.").defineInRange("How much of the maximum health does Kindled Heart heal on another entity (in %)?", 100, 0, 100);
+        HEARTBURN_COOLDOWN = BUILDER.defineInRange("How many seconds after Kindled Heart ends must pass before Heartburn can be applied to the same entity again?", 60, 0, 3600);
         BUILDER.pop();
 
         BUILDER.pop();

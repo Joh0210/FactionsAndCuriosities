@@ -42,6 +42,7 @@ public class SpellInit {
     public static SpellEffect BLOOD_SACRIFICE;
     public static SpellEffect POSTPONEMENT;
     public static SpellEffect HEX;
+    public static SpellEffect HEARTBURN;
 
 
     @SubscribeEvent
@@ -68,6 +69,7 @@ public class SpellInit {
             helper.register(RLoc.create("components/blood_sacrifice"), BLOOD_SACRIFICE);
             helper.register(RLoc.create("components/postponement"), POSTPONEMENT);
             helper.register(RLoc.create("components/hex"), HEX);
+            helper.register(RLoc.create("components/heartburn"), HEARTBURN);
         });
     }
 
@@ -78,6 +80,7 @@ public class SpellInit {
         SpellInit.FINAL_DUAL = new FinalDualComponent(RLoc.create("textures/spell/component/final_dual.png"));
         SpellInit.POSTPONEMENT = new PostponementSpellEffect(RLoc.create("textures/spell/component/postponement.png"));
         SpellInit.HEX = new HexComponent(RLoc.create("textures/spell/component/hex.png"));
+        SpellInit.HEARTBURN = new HeartburnComponent(RLoc.create("textures/spell/component/heartburn.png"));
 
         SpellInit.SACRIFICIAL_LAMB = new SacrificialLambComponent(RLoc.create("textures/spell/component/sacrificial_lamb.png"));
         SpellInit.BLOOD_SACRIFICE = new BloodSacrificeComponent(RLoc.create("textures/spell/component/blood_sacrifice.png"));

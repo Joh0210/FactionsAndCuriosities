@@ -1,6 +1,7 @@
 package de.joh.fnc.datagen;
 
 import de.joh.fnc.FactionsAndCuriosities;
+import de.joh.fnc.api.util.ModTags;
 import de.joh.fnc.common.util.RLoc;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -26,6 +27,7 @@ public class ModDamageTypeTagsProvider extends TagsProvider<DamageType> {
     private static final ResourceKey<DamageType> FINAL_DUAL_BYPASS_ALL = damageType("final_dual_bypass_all");
     private static final ResourceKey<DamageType> POSTPONEMENT_DAMAGE = damageType("postponement_damage");
     private static final ResourceKey<DamageType> SPELL_MAGIC_SMITE = damageType("spell_magic_smite");
+    private static final ResourceKey<DamageType> HEARTBURN = damageType("heartburn");
 
     public ModDamageTypeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
         super(output, Registries.DAMAGE_TYPE, lookupProvider, FactionsAndCuriosities.MOD_ID, existingFileHelper);
@@ -38,8 +40,12 @@ public class ModDamageTypeTagsProvider extends TagsProvider<DamageType> {
     @Override
     protected void addTags(@NotNull HolderLookup.Provider provider) {
         tag(DamageTypeTags.BYPASSES_ARMOR).add(BLOOD_SACRIFICE, FINAL_DUAL_BYPASS_ARMOR, FINAL_DUAL_BYPASS_ALL,
-                POSTPONEMENT_DAMAGE, SPELL_MAGIC_SMITE);
-        tag(DamageTypeTags.BYPASSES_ENCHANTMENTS).add(FINAL_DUAL_BYPASS_ALL, POSTPONEMENT_DAMAGE);
+                POSTPONEMENT_DAMAGE, SPELL_MAGIC_SMITE, HEARTBURN);
+        tag(DamageTypeTags.BYPASSES_ENCHANTMENTS).add(FINAL_DUAL_BYPASS_ALL, POSTPONEMENT_DAMAGE, HEARTBURN);
+        // Heartburn always costs exactly its share of the maximum health
+        tag(DamageTypeTags.BYPASSES_EFFECTS).add(HEARTBURN);
+        tag(DamageTypeTags.BYPASSES_COOLDOWN).add(HEARTBURN);
+        tag(ModTags.DamageTypes.BYPASSES_DAMAGE_ADJUSTMENT).add(HEARTBURN);
         tag(TagKey.create(Registries.DAMAGE_TYPE, RLoc.create("is_postponement"))).add(POSTPONEMENT_DAMAGE);
     }
 }

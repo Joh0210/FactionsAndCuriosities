@@ -1,0 +1,23 @@
+{
+  "parent": "mna:root",
+  "display": {
+    "icon": {
+      "item": "fnc:sacrificial_dagger"
+    },
+    "title": {
+      "translate": "advancements.fnc.extinguished_early.title"
+    },
+    "description": {
+      "translate": "advancements.fnc.extinguished_early.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "extinguished_early": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

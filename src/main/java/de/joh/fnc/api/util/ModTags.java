@@ -1,7 +1,10 @@
 package de.joh.fnc.api.util;
 
 import de.joh.fnc.common.util.RLoc;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -68,5 +71,12 @@ public class ModTags {
     }
 
     public static class Items {
+    }
+
+    public static class DamageTypes {
+        /**
+         * Damage of these types ignores every damage adjustment of F&C (e.g. Postponement, Hex, Divine Armor and the Belts of the Minotaur and the Centaur).
+         */
+        public static final TagKey<DamageType> BYPASSES_DAMAGE_ADJUSTMENT = TagKey.create(Registries.DAMAGE_TYPE, RLoc.create("bypasses_damage_adjustment"));
     }
 }

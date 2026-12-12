@@ -1114,6 +1114,58 @@
       }
     ]
   },
+  "Component: Heartburn": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Heartburn"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "A blood magic component that demands its price up front. The target immediately loses a third of its maximum health, a cost that no armor, enchantment or protective effect can lessen. In return, its heart is kindled: with "
+          },
+          {
+            "text": "Kindled Heart",
+            "color": "dark_purple"
+          },
+          {
+            "text": ", it regains its entire maximum health over the duration of the spell.\n\nThe shorter the duration, the faster the heart heals, and the more demanding the spell becomes. Anything that extends the duration, such as a Belt of Time, therefore slows the healing down instead of strengthening it.\n\nThe spell fails if the target cannot pay the price, and a heart that has burned out needs some time to cool down before it can be kindled again."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "The heart of another burns weaker... unless the flame is extinguished early.",
+            "italic": true
+          },
+          {
+            "text": "\n\nThis can only be crafted by those aligned with the "
+          },
+          {
+            "text": "Blood Mages",
+            "color": "dark_red"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"fnc:components/heartburn"
+      }
+    ]
+  },
 
   "Dice": {
     "index": "1",

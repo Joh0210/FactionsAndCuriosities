@@ -16,6 +16,12 @@ public class GamblerBlowCapability {
     private UUID finalDualEnemie = null;
     private UUID sacrificialLambSource = null;
     private float postponedDamage = 0.0f;
+    /** Share of the maximum health that Kindled Heart still has to heal (1.0 = 100%). */
+    private float heartburnHealPool = 0.0f;
+    /** Caster of Heartburn if the target is not the caster itself, otherwise null. */
+    private UUID heartburnCaster = null;
+    /** Game time until which Heartburn cannot be applied to this entity again. */
+    private long heartburnCooldownEnd = 0L;
 
     public void copyFrom(GamblerBlowCapability source) {
         this.offensivePrecision = source.offensivePrecision;
@@ -25,6 +31,9 @@ public class GamblerBlowCapability {
         this.finalDualEnemie = source.finalDualEnemie;
         this.sacrificialLambSource = source.sacrificialLambSource;
         this.postponedDamage = source.postponedDamage;
+        this.heartburnHealPool = source.heartburnHealPool;
+        this.heartburnCaster = source.heartburnCaster;
+        this.heartburnCooldownEnd = source.heartburnCooldownEnd;
     }
 
     public void saveNBT(CompoundTag compound) {
@@ -40,6 +49,11 @@ public class GamblerBlowCapability {
             nbt.putUUID("sacrificialLambSource", sacrificialLambSource);
         }
         nbt.putFloat("postponedDamage", postponedDamage);
+        nbt.putFloat("heartburnHealPool", heartburnHealPool);
+        if (heartburnCaster != null) {
+            nbt.putUUID("heartburnCaster", heartburnCaster);
+        }
+        nbt.putLong("heartburnCooldownEnd", heartburnCooldownEnd);
         compound.put("fnc_gambler_blow_data", nbt);
     }
 
@@ -61,6 +75,13 @@ public class GamblerBlowCapability {
                 sacrificialLambSource = null;
             }
             postponedDamage = nbt.getFloat("postponedDamage");
+            heartburnHealPool = nbt.getFloat("heartburnHealPool");
+            if (nbt.hasUUID("heartburnCaster")) {
+                heartburnCaster = nbt.getUUID("heartburnCaster");
+            } else {
+                heartburnCaster = null;
+            }
+            heartburnCooldownEnd = nbt.getLong("heartburnCooldownEnd");
         }
     }
 
@@ -122,5 +143,29 @@ public class GamblerBlowCapability {
 
     public void addPostponedDamage(float postponedDamage) {
         this.postponedDamage += postponedDamage;
+    }
+
+    public float getHeartburnHealPool() {
+        return heartburnHealPool;
+    }
+
+    public void setHeartburnHealPool(float heartburnHealPool) {
+        this.heartburnHealPool = heartburnHealPool;
+    }
+
+    public UUID getHeartburnCaster() {
+        return heartburnCaster;
+    }
+
+    public void setHeartburnCaster(UUID heartburnCaster) {
+        this.heartburnCaster = heartburnCaster;
+    }
+
+    public long getHeartburnCooldownEnd() {
+        return heartburnCooldownEnd;
+    }
+
+    public void setHeartburnCooldownEnd(long heartburnCooldownEnd) {
+        this.heartburnCooldownEnd = heartburnCooldownEnd;
     }
 }
