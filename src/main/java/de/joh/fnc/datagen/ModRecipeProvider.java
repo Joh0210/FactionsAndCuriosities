@@ -10,6 +10,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 
@@ -161,6 +162,22 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                         Items.NETHER_WART)
                 .item(Items.REDSTONE, 2)
                 .patterns(HOURGLASS, HOURGLASS, HOURGLASS));
+
+        save(writer, "glass_cannon_belt", eldrinAltar(ItemInit.GLASS_CANNON_BELT.get(), 4)
+                .requiredFaction(ResourceIDs.FACTION_BLOOD_MAGE_ID)
+                .items(BELT_BUCKLE.get(), Items.NETHERITE_SWORD, GREATER_MOTE_FIRE.get())
+                .tag(Tags.Items.GLASS)
+                .tag(Tags.Items.GLASS)
+                .item(Items.BLAZE_POWDER, 2)
+                .power(2000, Affinity.FIRE));
+
+        save(writer, "sturdy_belt", eldrinAltar(ItemInit.STURDY_BELT.get(), 4)
+                .requiredFaction(ResourceIDs.FACTION_BLOOD_MAGE_ID)
+                .items(BELT_BUCKLE.get(), Items.SHIELD, Items.NETHERITE_INGOT, GREATER_MOTE_EARTH.get())
+                .item(Items.OBSIDIAN, 2)
+                .tag(ItemTags.WOOL)
+                .tag(ItemTags.WOOL)
+                .power(2000, Affinity.EARTH));
     }
 
     private void weaponsAndTools(Consumer<FinishedRecipe> writer) {
@@ -444,6 +461,14 @@ public class ModRecipeProvider extends MnaRecipeProvider {
 
         save(writer, distillation(ItemInit.TIME_BELT.get())
                 .admixture("witchcraft", 40).admixture("permanence", 32).admixture("light", 16)
+                .admixture("adornment", 5).essentia("citrinitas", 6));
+
+        save(writer, distillation(ItemInit.GLASS_CANNON_BELT.get())
+                .admixture("violence", 48).admixture("destruction", 24).admixture("crystal", 16)
+                .admixture("adornment", 5).essentia("citrinitas", 6));
+
+        save(writer, distillation(ItemInit.STURDY_BELT.get())
+                .admixture("protection", 64).admixture("permanence", 24).admixture("stone", 16)
                 .admixture("adornment", 5).essentia("citrinitas", 6));
 
         save(writer, distillation(ItemInit.BRIMSTONE_SWORD.get())

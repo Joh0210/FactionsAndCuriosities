@@ -1649,6 +1649,70 @@
     ]
   },
 
+  "Belt of the Minotaur": {
+    "index": 0,
+    "category": "eldrin_altar",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Belt of the Minotaur"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "A Major Attack, but at what cost?!\n\nWith this belt I deal double damage but also suffer double damage!\n\nThis can only be crafted by those aligned with the "
+          },
+          {
+            "text": "Blood Mages",
+            "color": "dark_red"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "eldrin_altar",
+        "location": "fnc:eldrin_altar/glass_cannon_belt"
+      }
+    ]
+  },
+  "Belt of the Centaur": {
+    "index": 0,
+    "category": "eldrin_altar",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Belt of the Centaur"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Small damage, but at what cost?!\n\nWith this belt I take half the damage, but I also deal only half the damage!\n\nThis can only be crafted by those aligned with the "
+          },
+          {
+            "text": "Blood Mages",
+            "color": "dark_red"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "eldrin_altar",
+        "location": "fnc:eldrin_altar/sturdy_belt"
+      }
+    ]
+  },
   "Blessed Bow": {
     "index": 0,
     "category": "eldrin_altar",

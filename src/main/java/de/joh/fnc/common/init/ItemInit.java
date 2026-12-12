@@ -45,6 +45,8 @@ public class ItemInit {
     public static final RegistryObject<Item> HEAVY_WEAPON_RING = registerCurio("heavy_weapon_ring", CurioSlot.RING, () -> new HeavyWeaponRingItem(false));
     public static final RegistryObject<Item> HEAVY_WEAPON_RING_GREATER = registerCurio("heavy_weapon_ring_greater", CurioSlot.RING, () -> new HeavyWeaponRingItem(true));
     public static final RegistryObject<Item> TIME_BELT = registerCurio("time_belt", CurioSlot.BELT, TimeBeltItem::new);
+    public static final RegistryObject<Item> GLASS_CANNON_BELT = registerCurio("glass_cannon_belt", CurioSlot.BELT, () -> new DamageAdjustmentBeltItem(true));
+    public static final RegistryObject<Item> STURDY_BELT = registerCurio("sturdy_belt", CurioSlot.BELT, () -> new DamageAdjustmentBeltItem(false));
     public static final RegistryObject<Item> AURA_FRAUD_RING = registerCurio("aura_fraud_ring", CurioSlot.RING, AuraFraudItem::new);
     public static final RegistryObject<Item> SECOND_ATTACK_RING = registerCurio("second_attack_ring", CurioSlot.RING, () -> new SecondChanceItem(SecondChanceItem.Type.ATTACK));
     public static final RegistryObject<Item> SECOND_DROP_RING = registerCurio("second_drop_ring", CurioSlot.RING, () -> new SecondChanceItem(SecondChanceItem.Type.POTION));
@@ -65,6 +67,14 @@ public class ItemInit {
 
 
     public static final RegistryObject<Item> BLESSED_BOW = ITEMS.register("blessed_bow", BlessedBowItem::new);
+
+    static {
+        // The tiers of one item
+        CURIOS.family(FRENZY_RING, FRENZY_RING_MAJOR);
+        CURIOS.family(HEAVY_WEAPON_RING, HEAVY_WEAPON_RING_GREATER);
+        // With Dragon Magic on both belts, they would raise the dealt and lower the taken damage at the same time
+        CURIOS.family(GLASS_CANNON_BELT, STURDY_BELT);
+    }
 
     /**
      * Registers an item that can be equipped in the given Curios slot. The data generators add it to the item tag of

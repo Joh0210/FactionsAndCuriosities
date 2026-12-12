@@ -54,6 +54,8 @@ public class CreativeModeTabInit {
                         pOutput.accept(ItemInit.HEAVY_WEAPON_RING_GREATER.get());
                         pOutput.accept(ItemInit.AURA_FRAUD_RING.get());
                         pOutput.accept(ItemInit.TIME_BELT.get());
+                        pOutput.accept(ItemInit.GLASS_CANNON_BELT.get());
+                        pOutput.accept(ItemInit.STURDY_BELT.get());
 
 
 
