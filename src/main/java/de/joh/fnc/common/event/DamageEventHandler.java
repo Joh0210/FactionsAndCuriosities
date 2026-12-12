@@ -137,7 +137,8 @@ public class DamageEventHandler {
                     && source.getDirectEntity().getPersistentData().getBoolean("fnc_smite_arrow")
                     && source.getEntity() instanceof Player
             ) {
-                SmiteHelper.applySmite((Player) source.getEntity(), event.getEntity(), false);
+                Player shooter = (Player) source.getEntity();
+                SmiteHelper.applySmite(shooter, event.getEntity(), ((BlessedBowItem) ItemInit.BLESSED_BOW.get()).isHolySmite(shooter));
             }
         }
     }

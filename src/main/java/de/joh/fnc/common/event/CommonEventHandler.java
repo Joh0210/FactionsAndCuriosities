@@ -31,8 +31,9 @@ public class CommonEventHandler {
     }
 
     /**
-     * Handles the random block of the WildPickaxe
+     * Handles the random block(s) of the WildPickaxe
      * @see WildPickaxeItem
+     * @see WildPickaxeItem#getOreDropCount
      */
     @SubscribeEvent
     public static void onBreak(final BlockEvent.BreakEvent event){
@@ -43,13 +44,17 @@ public class CommonEventHandler {
             )
         )){
 
+            int oreDropCount = 1;
+
             if(event.getPlayer().getMainHandItem().getItem() instanceof WildPickaxeItem wp){
                 wp.usedByPlayer(event.getPlayer());
+                oreDropCount = Math.max(oreDropCount, wp.getOreDropCount(event.getPlayer()));
             }
 
 
             if(event.getPlayer().getOffhandItem().getItem() instanceof WildPickaxeItem wp){
                 wp.usedByPlayer(event.getPlayer());
+                oreDropCount = Math.max(oreDropCount, wp.getOreDropCount(event.getPlayer()));
             }
 
             Block block = ModTags.getRandomBlocks(ModTags.Blocks.ORES);
@@ -62,6 +67,14 @@ public class CommonEventHandler {
 
                 //random drop:
                 Block.dropResources(block.defaultBlockState(), event.getPlayer().level(), event.getPos(), null, event.getPlayer(), event.getPlayer().getMainHandItem());
+
+                //additional random drops (each one is rolled independently):
+                for(int i = 1; i < oreDropCount; i++) {
+                    Block extraBlock = ModTags.getRandomBlocks(ModTags.Blocks.ORES);
+                    if(extraBlock != null) {
+                        Block.dropResources(extraBlock.defaultBlockState(), event.getPlayer().level(), event.getPos(), null, event.getPlayer(), event.getPlayer().getMainHandItem());
+                    }
+                }
             }
         }
     }
