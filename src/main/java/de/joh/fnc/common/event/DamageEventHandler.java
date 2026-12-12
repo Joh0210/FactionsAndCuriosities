@@ -106,8 +106,10 @@ public class DamageEventHandler {
 
         if (event.getSource().getEntity() instanceof Player source && source != event.getEntity() && !source.level().isClientSide()) {
             LivingEntity target = event.getEntity();
-            if (source.getMainHandItem().isEmpty() && ((BlackCatBraceletItem) ItemInit.BLACK_CAT_BRACELET.get()).isEquippedAndHasMana(source, 20.0F, true)) {
-               WildMagicHelper.performRandomWildMagic(target, new SpellTarget(target), SpellPartTags.FRIENDLY,(wm, s, t, ct) -> wm.getQuality(SpellPartTags.FRIENDLY).ordinal() <= Quality.NEUTRAL.ordinal());
+            BlackCatBraceletItem blackCatBracelet = (BlackCatBraceletItem) ItemInit.BLACK_CAT_BRACELET.get();
+            if (source.getMainHandItem().isEmpty() && blackCatBracelet.isEquippedAndHasMana(source, 20.0F, true)) {
+               Quality maxQuality = blackCatBracelet.getMaxQuality(source);
+               WildMagicHelper.performRandomWildMagic(target, new SpellTarget(target), SpellPartTags.FRIENDLY,(wm, s, t, ct) -> wm.getQuality(SpellPartTags.FRIENDLY).ordinal() <= maxQuality.ordinal());
             }
         }
         SacrificialLambMobEffect.sacrificeLamb(event);
