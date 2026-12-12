@@ -26,7 +26,7 @@ public class ItemInit {
     /**
      * Must be declared before the items, because it is filled while they are registered.
      */
-    private static final CurioRegistry CURIOS = new CurioRegistry(ITEMS);
+    private static final CurioRegistry CURIOS = new CurioRegistry(ITEMS, true);
 
     public static final RegistryObject<Item> DEBUG_ROD = ITEMS.register("debug_orb_wild_magic", DebugOrbWildMagicItem::new);
     public static final RegistryObject<Item> DEBUG_ROD_SPELL_ADJUSTMENT = ITEMS.register("debug_orb_spell_adjustment", DebugOrbSpellAdjustmentItem::new);

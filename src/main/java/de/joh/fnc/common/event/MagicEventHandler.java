@@ -160,8 +160,7 @@ public class MagicEventHandler {
     public static void onPerformWildMagic(PerformWildMagicEvent event){
         LivingEntity source = event.getSource();
         if(event.isCancelable() && !event.isCanceled()
-                && (event.getQuality() == Quality.VERY_BAD)
-                && ((FourLeafCloverRingItem) ItemInit.FOUR_LEAF_CLOVER_RING.get()).isEquippedAndHasMana(source, 20.0F, true)
+                && ((FourLeafCloverRingItem) ItemInit.FOUR_LEAF_CLOVER_RING.get()).tryProtect(source, event.getQuality())
         ){
             event.setCanceled(true);
             if(source instanceof Player){
@@ -178,8 +177,7 @@ public class MagicEventHandler {
     public static void onPerformSpellAdjustment(PerformSpellAdjustmentEvent event){
         Player source = event.getSource();
         if(event.isCancelable() && !event.isCanceled()
-                && (event.getQuality() == Quality.VERY_BAD)
-                && ((FourLeafCloverRingItem) ItemInit.FOUR_LEAF_CLOVER_RING.get()).isEquippedAndHasMana(source, 20.0F, true)
+                && ((FourLeafCloverRingItem) ItemInit.FOUR_LEAF_CLOVER_RING.get()).tryProtect(source, event.getQuality())
         ){
             event.setCanceled(true);
             source.displayClientMessage(Component.translatable("fnc.feedback.wildmagic.accident_protection"), true);

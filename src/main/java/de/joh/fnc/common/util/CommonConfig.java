@@ -87,6 +87,12 @@ public class CommonConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> FRENZY_RING_DRAGON_MAGIC_DURATION_MULTIPLIER;
 
     /**
+     * How likely (in %) does the Ring of the Four Leaf Clover with Dragon Magic also block BAD Wild Magic/Spell Adjustment Effects
+     * @see de.joh.fnc.common.item.FourLeafCloverRingItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> FOUR_LEAF_CLOVER_RING_DRAGON_MAGIC_BAD_PROTECTION_CHANCE;
+
+    /**
      * By how much does the Belt of Time extend durations (in %)
      * @see de.joh.fnc.common.item.TimeBeltItem
      */
@@ -149,6 +155,10 @@ public class CommonConfig {
         BUILDER.push("FrenzyBoost");
         FRENZY_BOOST = BUILDER.defineInRange("Boost of one Frenzy Stack (of the Frenzy Ring, in %)? ", 15, 1, 1000);
         FRENZY_RING_DRAGON_MAGIC_DURATION_MULTIPLIER = BUILDER.comment("Multiplies the duration of the Frenzy granted by both Frenzy Rings (30 seconds / 1 minute), e.g. 5 makes it 2.5 minutes / 5 minutes. The maximum number of Stacks is not changed.").defineInRange("By which factor does Dragon Magic multiply the duration of Frenzy?", 5, 1, 100);
+        BUILDER.pop();
+
+        BUILDER.push("Four Leaf Clover Ring");
+        FOUR_LEAF_CLOVER_RING_DRAGON_MAGIC_BAD_PROTECTION_CHANCE = BUILDER.comment("The ring always blocks VERY_BAD Wild Magic/Spell Adjustment Effects. With Dragon Magic it also blocks BAD ones with this chance. Mana is only consumed if an Effect is actually blocked.").defineInRange("How likely does Dragon Magic make the ring block BAD Effects as well (in %)?", 50, 1, 100);
         BUILDER.pop();
 
         BUILDER.push("Belt of Time");

@@ -25,6 +25,7 @@
   "item.fnc.divine_legging": "Divine Legging",
   "item.fnc.four_leaf_clover_ring": "Ring of the Four Leaf Clover",
   "item.fnc.four_leaf_clover_ring.description": "Protects the user from catastrophic Wild Magic Effects",
+  "item.fnc.four_leaf_clover_ring.dragonmagic": "Also has a 50% chance to protect you from bad Wild Magic Effects",
   "item.fnc.time_belt": "Belt of Time",
   "item.fnc.time_belt.description": "Beneficial spells you cast last %s%% longer, even beyond their maximum duration. Your Smites also stay charged longer.",
   "item.fnc.time_belt.dragonmagic": "The duration bonus is doubled",
