@@ -24,7 +24,6 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 
-import java.util.List;
 import java.util.Random;
 
 /**
@@ -113,10 +112,5 @@ public class WildDamageComponent extends SpellEffect implements IDamageComponent
     @Override
     public SpellPartTags getUseTag() {
         return SpellPartTags.HARMFUL;
-    }
-
-    @Override
-    public List<Affinity> getValidTinkerAffinities() {
-        return List.of(Affinity.ARCANE);
     }
 }

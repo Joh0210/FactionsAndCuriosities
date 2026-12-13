@@ -22,7 +22,6 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 /**
  * Gives the Target (if it is a Player) a Smite Mob Effect.
@@ -99,11 +98,6 @@ public class SmiteComponent extends SpellEffect {
     @Override
     public SpellPartTags getUseTag() {
         return SpellPartTags.UTILITY;
-    }
-
-    @Override
-    public List<Affinity> getValidTinkerAffinities() {
-        return List.of(Affinity.ARCANE);
     }
 
     @Override

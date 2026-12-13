@@ -35,7 +35,7 @@ Guidance for Claude Code when working in this repository.
 | Mappings | Official Mojang mappings + Parchment `2023.09.03` (1.20.1) |
 | Required dependencies | Mana and Artifice (`mna`), Tomes And Libs (`tnl`), Curios, GeckoLib 4.4.4 |
 | Optional | Dragon Magic and Relics (`dmnr`, code integration in `de.joh.fnc.compat.dmnr`), MagiChem (recipes only, generated: distillation and sublimation) |
-| Development runs only | Caelus (required by Dragon Magic and Relics), JEI |
+| Development runs only | TerraBlender (required by Mana and Artifice 4.0+), Caelus (required by Dragon Magic and Relics), JEI |
 
 ### Build configuration
 
