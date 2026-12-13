@@ -1,15 +1,11 @@
 package de.joh.fnc.common.item;
 
 import de.joh.fnc.api.util.BloodMagicHelper;
-import de.joh.fnc.common.util.RLoc;
 import de.joh.tnl.api.item.IDragonMagicItem;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -28,6 +24,11 @@ import java.util.List;
  * @author Joh0210
  */
 public class SacrificialDaggerItem extends Item implements IDragonMagicItem {
+    /**
+     * How much blood one HP sacrificed yields without Dragon Magic. Also used by the {@link SacrificeBraceletItem}.
+     */
+    public static final float BLOOD_PER_HP = 4.0F;
+
     public SacrificialDaggerItem() {
         super(new Item.Properties().stacksTo(1));
     }
@@ -39,10 +40,10 @@ public class SacrificialDaggerItem extends Item implements IDragonMagicItem {
 
     /**
      * @param user Player who sacrifices their health with the dagger
-     * @return How much blood the user regains per HP sacrificed: twice as much with Dragon Magic, otherwise 4
+     * @return How much blood the user regains per HP sacrificed: {@link #BLOOD_PER_HP}, twice as much with Dragon Magic
      */
     public float getEfficiency(@NotNull LivingEntity user) {
-        return this.hasDragonMagic(user) ? 8.0F : 4.0F;
+        return this.hasDragonMagic(user) ? BLOOD_PER_HP * 2 : BLOOD_PER_HP;
     }
 
     @Override
@@ -63,19 +64,8 @@ public class SacrificialDaggerItem extends Item implements IDragonMagicItem {
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand usedHand) {
         if (!level.isClientSide) {
-            float damageAmount = 2.0f;
-            float efficiency = this.getEfficiency(player);
-
-            DamageSource damageSource = new DamageSource(
-                    level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(
-                            ResourceKey.create(Registries.DAMAGE_TYPE, RLoc.create("blood_sacrifice"))
-                    ),
-                    player
-            );
-
-            player.hurt(damageSource, damageAmount);
-            BloodMagicHelper.regenerateMana(player, player, damageAmount * efficiency);
-            
+            // the sacrifice cannot be changed by anything, so the exchange rate always stays the same
+            BloodMagicHelper.sacrificeSelf(player, 2.0f, this.getEfficiency(player));
             player.getCooldowns().addCooldown(this, 10);
         }
         return InteractionResultHolder.success(player.getItemInHand(usedHand));

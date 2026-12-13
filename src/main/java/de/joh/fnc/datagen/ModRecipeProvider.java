@@ -156,6 +156,13 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                         Items.DIAMOND_SWORD, STONE_RUNE_RED.get())
                 .patterns(SQUARE, TRIANGLE, SQUARE));
 
+        save(writer, "sacrifice_bracelet", manaweaving(ItemInit.SACRIFICE_BRACELET.get(), 3)
+                .requiredFaction(ResourceIDs.FACTION_BLOOD_MAGE_ID)
+                .items(ItemInit.SACRIFICIAL_DAGGER.get(), MUNDANE_BRACELET.get(), STONE_RUNE_RED.get(),
+                        MANA_CRYSTAL_FRAGMENT.get(), Items.GLASS_BOTTLE)
+                .item(Items.REDSTONE, 2)
+                .patterns(TRIANGLE, INVERTED_TRIANGLE, SQUARE));
+
         save(writer, "time_belt", manaweaving(ItemInit.TIME_BELT.get(), 4)
                 .requiredFaction(ResourceIDs.FACTION_PALADIN_ID)
                 .items(BELT_BUCKLE.get(), Items.CLOCK, GREATER_MOTE_ARCANE.get(), STONE_RUNE_MAGENTA.get(),
@@ -472,6 +479,10 @@ public class ModRecipeProvider extends MnaRecipeProvider {
 
         save(writer, distillation(ItemInit.BLOOD_LUST_BRACELET.get())
                 .admixture("healing", 24).admixture("blood", 16).admixture("light", 8).admixture("adornment", 4)
+                .essentia("albedo", 5));
+
+        save(writer, distillation(ItemInit.SACRIFICE_BRACELET.get())
+                .admixture("blood", 24).admixture("mana", 16).admixture("violence", 8).admixture("adornment", 4)
                 .essentia("albedo", 5));
 
         save(writer, distillation(ItemInit.TIME_BELT.get())

@@ -175,6 +175,18 @@ public class CommonConfig {
      */
     public static final ForgeConfigSpec.ConfigValue<Integer> FINAL_REST_RESISTANT_DAMAGE;
 
+    /**
+     * Ticks between two sacrifices of the Sacrifice Bracelet
+     * @see de.joh.fnc.common.item.SacrificeBraceletItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> SACRIFICE_BRACELET_INTERVAL;
+
+    /**
+     * The Sacrifice Bracelet only sacrifices health while the wearer has more than this share of their maximum health (in %)
+     * @see de.joh.fnc.common.item.SacrificeBraceletItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> SACRIFICE_BRACELET_HEALTH_THRESHOLD;
+
     static {
         BUILDER.push("General Configs");
 
@@ -243,6 +255,11 @@ public class CommonConfig {
         FINAL_REST_THRESHOLD_PER_MAGNITUDE = BUILDER.defineInRange("By how much does every further magnitude raise the threshold (in % of the maximum health)?", 5, 0, 100);
         FINAL_REST_MAX_THRESHOLD = BUILDER.comment("Also limits magnitudes raised above their maximum, e.g. by Empowered Magic.").defineInRange("Maximum threshold (in % of the maximum health)", 25, 0, 100);
         FINAL_REST_RESISTANT_DAMAGE = BUILDER.comment("Entities in the entity type tag fnc:final_rest_resistant (by default #forge:bosses) are not killed. Below the threshold they take this share of the threshold health as damage instead, e.g. 50 at a threshold of 25% deals 12.5% of the maximum health. The damage cannot be changed by armor, effects or damage adjustments. 0 makes them immune.").defineInRange("Damage dealt to resistant entities (in % of the threshold health)", 50, 0, 100);
+        BUILDER.pop();
+
+        BUILDER.push("Sacrifice Bracelet");
+        SACRIFICE_BRACELET_INTERVAL = BUILDER.comment("Each sacrifice drains 1 HP (without knockback or invulnerability frames) and yields as much blood as the Sacrificial Dagger.").defineInRange("How many ticks lie between two sacrifices of the Sacrifice Bracelet?", 5, 1, 1200);
+        SACRIFICE_BRACELET_HEALTH_THRESHOLD = BUILDER.defineInRange("Above which share of the maximum health does the Sacrifice Bracelet sacrifice health (in %)?", 50, 0, 99);
         BUILDER.pop();
 
         BUILDER.pop();

@@ -4,7 +4,7 @@ import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.targeting.SpellTarget;
 import de.joh.fnc.FactionsAndCuriosities;
 import de.joh.fnc.api.smite.SmiteHelper;
-import de.joh.fnc.api.util.FinalRestHelper;
+import de.joh.fnc.api.util.LockedDamageHelper;
 import de.joh.fnc.api.util.ModTags;
 import de.joh.fnc.api.util.Quality;
 import de.joh.fnc.api.wildmagic.WildMagicHelper;
@@ -99,30 +99,30 @@ public class DamageEventHandler {
     }
 
     /**
-     * Last handler: reverts changes of other handlers to the damage of Final Rest.
-     * @see FinalRestHelper
+     * Last handler: reverts changes of other handlers to locked damage (Final Rest, self-sacrifices).
+     * @see LockedDamageHelper
      */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onLivingHurtLast(LivingHurtEvent event) {
-        FinalRestHelper.lockHurtAmount(event);
+        LockedDamageHelper.lockHurtAmount(event);
     }
 
     /**
-     * First handler: remembers the damage of Final Rest that is left after absorption.
-     * @see FinalRestHelper
+     * First handler: remembers the locked damage that is left after absorption.
+     * @see LockedDamageHelper
      */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLivingDamageFirst(LivingDamageEvent event) {
-        FinalRestHelper.recordDamageAmount(event);
+        LockedDamageHelper.recordDamageAmount(event);
     }
 
     /**
-     * Last handler: reverts changes of other handlers to the damage of Final Rest.
-     * @see FinalRestHelper
+     * Last handler: reverts changes of other handlers to locked damage (Final Rest, self-sacrifices).
+     * @see LockedDamageHelper
      */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onLivingDamageLast(LivingDamageEvent event) {
-        FinalRestHelper.lockDamageAmount(event);
+        LockedDamageHelper.lockDamageAmount(event);
     }
 
     /**

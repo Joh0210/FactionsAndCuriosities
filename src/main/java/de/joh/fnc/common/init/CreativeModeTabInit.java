@@ -56,6 +56,7 @@ public class CreativeModeTabInit {
                         pOutput.accept(ItemInit.TIME_BELT.get());
                         pOutput.accept(ItemInit.GLASS_CANNON_BELT.get());
                         pOutput.accept(ItemInit.STURDY_BELT.get());
+                        pOutput.accept(ItemInit.SACRIFICE_BRACELET.get());
 
 
 

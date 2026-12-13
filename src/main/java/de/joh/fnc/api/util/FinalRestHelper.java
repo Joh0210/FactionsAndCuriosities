@@ -2,7 +2,6 @@ package de.joh.fnc.api.util;
 
 import de.joh.fnc.common.effect.smite.FinalRestSmite;
 import de.joh.fnc.common.event.CommonEventHandler;
-import de.joh.fnc.common.event.DamageEventHandler;
 import de.joh.fnc.common.spell.component.FinalRestComponent;
 import de.joh.fnc.common.util.CommonConfig;
 import de.joh.fnc.common.util.RLoc;
@@ -18,8 +17,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -38,7 +35,7 @@ import java.util.List;
  * </ul>
  * The damage (damage type {@link #DAMAGE_TYPE}) is a normal hit that ignores armor, shields, effects, enchantments and invulnerability frames,
  * so totems and the damage handling of bosses still work. Its amount is locked: changes of other event handlers are reverted
- * ({@link #lockHurtAmount(LivingHurtEvent)}, {@link #recordDamageAmount(LivingDamageEvent)}, {@link #lockDamageAmount(LivingDamageEvent)}).
+ * ({@link LockedDamageHelper}).
  * @see FinalRestComponent
  * @see FinalRestSmite
  * @author Joh0210
@@ -53,14 +50,6 @@ public class FinalRestHelper {
     public static final int SMITE_DELAY = 5;
 
     private static final List<PendingCheck> PENDING_CHECKS = new ArrayList<>();
-
-    /**
-     * The target that is currently hurt by Final Rest, while {@link LivingEntity#hurt} runs.
-     */
-    @Nullable
-    private static LivingEntity lockedTarget = null;
-    private static float lockedHurtAmount = 0;
-    private static float lockedDamageAmount = -1;
 
     /**
      * @param magnitude Magnitude of the spell part
@@ -103,16 +92,7 @@ public class FinalRestHelper {
         var damageType = target.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DAMAGE_TYPE);
         DamageSource source = caster == null ? new DamageSource(damageType) : new DamageSource(damageType, caster);
 
-        boolean hurt;
-        lockedTarget = target;
-        lockedHurtAmount = amount;
-        lockedDamageAmount = -1;
-        try {
-            hurt = target.hurt(source, amount);
-        } finally {
-            lockedTarget = null;
-            lockedDamageAmount = -1;
-        }
+        boolean hurt = LockedDamageHelper.hurt(target, source, amount);
 
         if (hurt && target.level() instanceof ServerLevel level) {
             level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.0F, 0.6F + level.random.nextFloat() * 0.2F);
@@ -166,40 +146,6 @@ public class FinalRestHelper {
      */
     public static void clearScheduledChecks() {
         PENDING_CHECKS.clear();
-    }
-
-    /**
-     * Sets the damage of Final Rest back to its amount. Called last in the {@link LivingHurtEvent}.
-     * @see DamageEventHandler
-     */
-    public static void lockHurtAmount(LivingHurtEvent event) {
-        if (isLocked(event.getEntity(), event.getSource())) {
-            event.setAmount(lockedHurtAmount);
-        }
-    }
-
-    /**
-     * Remembers the damage of Final Rest that is left after absorption. Called first in the {@link LivingDamageEvent}.
-     * @see DamageEventHandler
-     */
-    public static void recordDamageAmount(LivingDamageEvent event) {
-        if (isLocked(event.getEntity(), event.getSource())) {
-            lockedDamageAmount = event.getAmount();
-        }
-    }
-
-    /**
-     * Sets the damage of Final Rest back to the amount remembered by {@link #recordDamageAmount(LivingDamageEvent)}. Called last in the {@link LivingDamageEvent}.
-     * @see DamageEventHandler
-     */
-    public static void lockDamageAmount(LivingDamageEvent event) {
-        if (isLocked(event.getEntity(), event.getSource()) && lockedDamageAmount >= 0) {
-            event.setAmount(lockedDamageAmount);
-        }
-    }
-
-    private static boolean isLocked(LivingEntity entity, DamageSource source) {
-        return lockedTarget != null && entity == lockedTarget && source.is(DAMAGE_TYPE);
     }
 
     private static class PendingCheck {

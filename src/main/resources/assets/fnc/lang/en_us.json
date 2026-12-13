@@ -77,6 +77,9 @@
   "item.fnc.sacrificial_dagger": "Sacrificial Dagger",
   "item.fnc.sacrificial_dagger.description": "A sharp dagger used for blood sacrifices. Right-click to sacrifice your own health for mana.",
   "item.fnc.sacrificial_dagger.dragonmagic": "You gain twice as much blood per HP sacrificed",
+  "item.fnc.sacrifice_bracelet": "Sacrifice Bracelet",
+  "item.fnc.sacrifice_bracelet.description": "While you have more than %s%% of your health, the bracelet steadily drains your health for blood, at the rate of the Sacrificial Dagger.",
+  "item.fnc.sacrifice_bracelet.dragonmagic": "You gain twice as much blood per HP sacrificed",
 
   "enchantment.fnc.holy_smite": "Holy Smite",
   "enchantment.fnc.holy_smite.desc": "Smite damage dealt with this weapon counts as magic damage and pierces armor.",
@@ -148,6 +151,8 @@
   "death.attack.fnc_final_dual.player": "%s lost the final duel against %s",
   "death.attack.fnc_blood_sacrifice": "%s was sacrificed for blood",
   "death.attack.fnc_blood_sacrifice.player": "%s was used as a blood sacrifice by %s",
+  "death.attack.fnc_self_sacrifice": "%s sacrificed themselves for blood",
+  "death.attack.fnc_self_sacrifice.player": "%s sacrificed themselves for blood while fighting %s",
   "death.attack.fnc_postponement": "The postponement ended for %s",
   "death.attack.fnc_heartburn": "%s's heart burned out",
   "death.attack.fnc_heartburn.player": "%s's heart was burned out by %s",

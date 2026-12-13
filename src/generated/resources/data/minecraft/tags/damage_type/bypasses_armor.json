@@ -6,6 +6,7 @@
     "fnc:postponement_damage",
     "fnc:spell_magic_smite",
     "fnc:heartburn",
-    "fnc:final_rest"
+    "fnc:final_rest",
+    "fnc:self_sacrifice"
   ]
 }
