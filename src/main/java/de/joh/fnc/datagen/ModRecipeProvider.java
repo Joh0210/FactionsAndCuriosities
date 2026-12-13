@@ -318,6 +318,16 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .item(Items.IRON_SWORD, 2)
                 .patterns(TRIANGLE, HOURGLASS, INVERTED_TRIANGLE));
 
+        // cracked glass: the last bit of life shatters
+        save(writer, component(SpellInit.FINAL_REST, 4)
+                .items(STONE_RUNE_RED.get(), WITHERBONE.get(), Items.GLASS, Items.SOUL_LANTERN)
+                .patterns(HOURGLASS, INVERTED_TRIANGLE, CIRCLE));
+
+        save(writer, component(SpellInit.FINAL_REST_SMITE, 5)
+                .items(Items.NETHERITE_SWORD, WITHERBONE.get(), Items.GLASS, Items.SOUL_LANTERN,
+                        GREATER_MOTE_ENDER.get())
+                .patterns(INFINITY, HOURGLASS, INVERTED_SPLIT_TRIANGLE));
+
         save(writer, component(SpellInit.GAMBLERS_BLOW_DEFENSIVE, 4)
                 .items(ItemInit.DICE.get(), Items.GHAST_TEAR, ARCANE_ASH.get(), Items.SHIELD)
                 .patterns(INVERTED_TRIANGLE, HOURGLASS, INVERTED_TRIANGLE));

@@ -28,6 +28,7 @@ public class ModDamageTypeTagsProvider extends TagsProvider<DamageType> {
     private static final ResourceKey<DamageType> POSTPONEMENT_DAMAGE = damageType("postponement_damage");
     private static final ResourceKey<DamageType> SPELL_MAGIC_SMITE = damageType("spell_magic_smite");
     private static final ResourceKey<DamageType> HEARTBURN = damageType("heartburn");
+    private static final ResourceKey<DamageType> FINAL_REST = damageType("final_rest");
 
     public ModDamageTypeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
         super(output, Registries.DAMAGE_TYPE, lookupProvider, FactionsAndCuriosities.MOD_ID, existingFileHelper);
@@ -40,12 +41,17 @@ public class ModDamageTypeTagsProvider extends TagsProvider<DamageType> {
     @Override
     protected void addTags(@NotNull HolderLookup.Provider provider) {
         tag(DamageTypeTags.BYPASSES_ARMOR).add(BLOOD_SACRIFICE, FINAL_DUAL_BYPASS_ARMOR, FINAL_DUAL_BYPASS_ALL,
-                POSTPONEMENT_DAMAGE, SPELL_MAGIC_SMITE, HEARTBURN);
-        tag(DamageTypeTags.BYPASSES_ENCHANTMENTS).add(FINAL_DUAL_BYPASS_ALL, POSTPONEMENT_DAMAGE, HEARTBURN);
-        // Heartburn always costs exactly its share of the maximum health
-        tag(DamageTypeTags.BYPASSES_EFFECTS).add(HEARTBURN);
-        tag(DamageTypeTags.BYPASSES_COOLDOWN).add(HEARTBURN);
-        tag(ModTags.DamageTypes.BYPASSES_DAMAGE_ADJUSTMENT).add(HEARTBURN);
+                POSTPONEMENT_DAMAGE, SPELL_MAGIC_SMITE, HEARTBURN, FINAL_REST);
+        tag(DamageTypeTags.BYPASSES_ENCHANTMENTS).add(FINAL_DUAL_BYPASS_ALL, POSTPONEMENT_DAMAGE, HEARTBURN, FINAL_REST);
+        // Heartburn always costs exactly its share of the maximum health,
+        // Final Rest always deals exactly the health of its target or the fixed share for resistant targets
+        tag(DamageTypeTags.BYPASSES_EFFECTS).add(HEARTBURN, FINAL_REST);
+        tag(DamageTypeTags.BYPASSES_COOLDOWN).add(HEARTBURN, FINAL_REST);
+        tag(ModTags.DamageTypes.BYPASSES_DAMAGE_ADJUSTMENT).add(HEARTBURN, FINAL_REST);
+        tag(DamageTypeTags.BYPASSES_SHIELD).add(FINAL_REST);
+        tag(DamageTypeTags.BYPASSES_RESISTANCE).add(FINAL_REST);
+        // the Ender Dragon only takes damage from players and from damage types with this tag
+        tag(DamageTypeTags.ALWAYS_HURTS_ENDER_DRAGONS).add(FINAL_REST);
         tag(TagKey.create(Registries.DAMAGE_TYPE, RLoc.create("is_postponement"))).add(POSTPONEMENT_DAMAGE);
     }
 }

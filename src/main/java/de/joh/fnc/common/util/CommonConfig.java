@@ -1,6 +1,7 @@
 package de.joh.fnc.common.util;
 
 import de.joh.fnc.api.event.ShouldCauseWildMagicEvent;
+import de.joh.fnc.api.util.FinalRestHelper;
 import de.joh.fnc.common.effect.smite.DispellingSmite;
 import de.joh.fnc.common.init.EffectInit;
 import de.joh.fnc.common.spell.component.HeartburnComponent;
@@ -150,6 +151,30 @@ public class CommonConfig {
      */
     public static final ForgeConfigSpec.ConfigValue<Integer> HEARTBURN_COOLDOWN;
 
+    /**
+     * Final Rest threshold (in % of the maximum health) at magnitude 1.
+     * @see FinalRestHelper
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> FINAL_REST_BASE_THRESHOLD;
+
+    /**
+     * By how much every magnitude above 1 raises the Final Rest threshold (in % of the maximum health).
+     * @see FinalRestHelper
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> FINAL_REST_THRESHOLD_PER_MAGNITUDE;
+
+    /**
+     * Upper limit of the Final Rest threshold (in % of the maximum health), also for magnitudes above the maximum.
+     * @see FinalRestHelper
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> FINAL_REST_MAX_THRESHOLD;
+
+    /**
+     * Damage Final Rest deals to resistant targets instead of killing them (in % of the threshold health).
+     * @see FinalRestHelper
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> FINAL_REST_RESISTANT_DAMAGE;
+
     static {
         BUILDER.push("General Configs");
 
@@ -211,6 +236,13 @@ public class CommonConfig {
         HEARTBURN_OTHER_COST = BUILDER.defineInRange("How much of the maximum health does Heartburn cost when it targets another entity (in %)?", 10, 0, 99);
         HEARTBURN_OTHER_HEAL = BUILDER.comment("The caster itself is always healed by 100% of its maximum health.").defineInRange("How much of the maximum health does Kindled Heart heal on another entity (in %)?", 100, 0, 100);
         HEARTBURN_COOLDOWN = BUILDER.defineInRange("How many seconds after Kindled Heart ends must pass before Heartburn can be applied to the same entity again?", 60, 0, 3600);
+        BUILDER.pop();
+
+        BUILDER.push("Final Rest");
+        FINAL_REST_BASE_THRESHOLD = BUILDER.comment("Final Rest and Final Rest Smite kill a target whose health (absorption included) is at or below this threshold.").defineInRange("Threshold at magnitude 1 (in % of the maximum health)", 5, 0, 100);
+        FINAL_REST_THRESHOLD_PER_MAGNITUDE = BUILDER.defineInRange("By how much does every further magnitude raise the threshold (in % of the maximum health)?", 5, 0, 100);
+        FINAL_REST_MAX_THRESHOLD = BUILDER.comment("Also limits magnitudes raised above their maximum, e.g. by Empowered Magic.").defineInRange("Maximum threshold (in % of the maximum health)", 25, 0, 100);
+        FINAL_REST_RESISTANT_DAMAGE = BUILDER.comment("Entities in the entity type tag fnc:final_rest_resistant (by default #forge:bosses) are not killed. Below the threshold they take this share of the threshold health as damage instead, e.g. 50 at a threshold of 25% deals 12.5% of the maximum health. The damage cannot be changed by armor, effects or damage adjustments. 0 makes them immune.").defineInRange("Damage dealt to resistant entities (in % of the threshold health)", 50, 0, 100);
         BUILDER.pop();
 
         BUILDER.pop();

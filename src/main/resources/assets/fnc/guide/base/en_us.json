@@ -469,6 +469,95 @@
       }
     ]
   },
+  "Component: Final Rest Smite": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Final Rest Smite"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "This Smite grants no mercy to the weakened. Shortly after the hit, once its damage and that of all other Smites has been dealt, the target dies if its health (absorption included) has fallen to "
+          },
+          {
+            "text": "5% per Magnitude",
+            "color": "dark_purple"
+          },
+          {
+            "text": " of its maximum health or below, up to "
+          },
+          {
+            "text": "25%",
+            "color": "dark_purple"
+          },
+          {
+            "text": ". No armor, shield or protective effect can stop it, but a Totem of Undying still can.\n\nBosses resist it: instead of dying, they lose half of that threshold as damage, so a Boss below the threshold falls after two blows."
+          }
+        ]
+      },
+      {
+        "type": "title",
+        "value": "Smites"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Smites are short effects that increase the player's "
+          },
+          {
+            "text": "melee attack damage",
+            "color": "dark_purple"
+          },
+          {
+            "text": " and influence the melee target in an additional way.\n\nMultiple Smites can be active at the same time, but the "
+          },
+          {
+            "text": "maximum damage",
+            "color": "dark_purple"
+          },
+          {
+            "text": " that can be achieved through Smite stacking is "
+          },
+          {
+            "text": "10",
+            "color": "dark_purple"
+          },
+          {
+            "text": " (can be set via the config)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "It can only be crafted by those that have aligned themselves with the "
+          },
+          {
+            "text": "Paladins",
+            "color": "gray"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"fnc:components/final_rest_smite"
+      }
+    ]
+  },
   "Component: Hexing Smite": {
     "index": "2",
     "category": "sorcery",
@@ -1163,6 +1252,65 @@
       {
         "type": "spell_part",
         "location":"fnc:components/heartburn"
+      }
+    ]
+  },
+  "Component: Final Rest": {
+    "index": "2",
+    "category": "sorcery",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Final Rest"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "A blood magic component that deals no damage on its own. It only ends what has already been started: a target whose health (absorption included) is at "
+          },
+          {
+            "text": "5% per Magnitude",
+            "color": "dark_purple"
+          },
+          {
+            "text": " of its maximum health or below, up to "
+          },
+          {
+            "text": "25%",
+            "color": "dark_purple"
+          },
+          {
+            "text": ", dies. No armor, shield or protective effect can stop it, but a Totem of Undying still can.\n\nComponents take effect in the order of the spell, so Final Rest placed after a damage component judges the target after that damage.\n\nBosses resist it: instead of dying, they lose half of that threshold as damage, so a Boss below the threshold falls after two casts."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Like cracked glass, a life near its end only needs a touch to shatter.",
+            "italic": true
+          },
+          {
+            "text": "\n\nThis can only be crafted by those aligned with the "
+          },
+          {
+            "text": "Blood Mages",
+            "color": "dark_red"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "spell_part",
+        "location":"fnc:components/final_rest"
       }
     ]
   },

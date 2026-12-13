@@ -4,6 +4,7 @@ import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.targeting.SpellTarget;
 import de.joh.fnc.FactionsAndCuriosities;
 import de.joh.fnc.api.smite.SmiteHelper;
+import de.joh.fnc.api.util.FinalRestHelper;
 import de.joh.fnc.api.util.ModTags;
 import de.joh.fnc.api.util.Quality;
 import de.joh.fnc.api.wildmagic.WildMagicHelper;
@@ -32,6 +33,7 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import de.joh.fnc.common.capability.GamblerBlowCapabilityProvider;
@@ -94,6 +96,33 @@ public class DamageEventHandler {
     public static void onLivingDeath(LivingDeathEvent event) {
         FrenzyItem.eventFrenzyKill(event);
         event.getEntity().getCapability(GamblerBlowCapabilityProvider.GAMBLER_BLOW).ifPresent(cap -> cap.setFinalDualLost(true));
+    }
+
+    /**
+     * Last handler: reverts changes of other handlers to the damage of Final Rest.
+     * @see FinalRestHelper
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingHurtLast(LivingHurtEvent event) {
+        FinalRestHelper.lockHurtAmount(event);
+    }
+
+    /**
+     * First handler: remembers the damage of Final Rest that is left after absorption.
+     * @see FinalRestHelper
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onLivingDamageFirst(LivingDamageEvent event) {
+        FinalRestHelper.recordDamageAmount(event);
+    }
+
+    /**
+     * Last handler: reverts changes of other handlers to the damage of Final Rest.
+     * @see FinalRestHelper
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingDamageLast(LivingDamageEvent event) {
+        FinalRestHelper.lockDamageAmount(event);
     }
 
     /**

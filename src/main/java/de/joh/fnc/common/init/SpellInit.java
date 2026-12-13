@@ -43,6 +43,8 @@ public class SpellInit {
     public static SpellEffect POSTPONEMENT;
     public static SpellEffect HEX;
     public static SpellEffect HEARTBURN;
+    public static SpellEffect FINAL_REST;
+    public static SpellEffect FINAL_REST_SMITE;
 
 
     @SubscribeEvent
@@ -70,6 +72,8 @@ public class SpellInit {
             helper.register(RLoc.create("components/postponement"), POSTPONEMENT);
             helper.register(RLoc.create("components/hex"), HEX);
             helper.register(RLoc.create("components/heartburn"), HEARTBURN);
+            helper.register(RLoc.create("components/final_rest"), FINAL_REST);
+            helper.register(RLoc.create("components/final_rest_smite"), FINAL_REST_SMITE);
         });
     }
 
@@ -81,6 +85,7 @@ public class SpellInit {
         SpellInit.POSTPONEMENT = new PostponementSpellEffect(RLoc.create("textures/spell/component/postponement.png"));
         SpellInit.HEX = new HexComponent(RLoc.create("textures/spell/component/hex.png"));
         SpellInit.HEARTBURN = new HeartburnComponent(RLoc.create("textures/spell/component/heartburn.png"));
+        SpellInit.FINAL_REST = new FinalRestComponent(RLoc.create("textures/spell/component/final_rest.png"));
 
         SpellInit.SACRIFICIAL_LAMB = new SacrificialLambComponent(RLoc.create("textures/spell/component/sacrificial_lamb.png"));
         SpellInit.BLOOD_SACRIFICE = new BloodSacrificeComponent(RLoc.create("textures/spell/component/blood_sacrifice.png"));
@@ -111,5 +116,8 @@ public class SpellInit {
                 20, Affinity.FIRE, EffectInit.BOOMING_SMITE,
                 new AttributeValuePair(Attribute.MAGNITUDE, 5.0F, 5.0F, 15.0F, 1.0F, 6.0F),
                 new AttributeValuePair(Attribute.PRECISION, 1.0F, 0.0F, 3.0F, 1.0F, 10.0F));
+        SpellInit.FINAL_REST_SMITE = new SmiteComponent(RLoc.create("textures/spell/component/final_rest_smite.png"),
+                20, Affinity.ENDER, EffectInit.FINAL_REST_SMITE,
+                new AttributeValuePair(Attribute.MAGNITUDE, 1.0F, 1.0F, 5.0F, 1.0F, 15.0F));
     }
 }

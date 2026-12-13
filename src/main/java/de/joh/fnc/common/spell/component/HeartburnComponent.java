@@ -45,7 +45,7 @@ public class HeartburnComponent extends SpellEffect {
     public HeartburnComponent(ResourceLocation guiIcon) {
         // default = maximum, so every step less costs complexity
         // minimum 15 s: no instant full heal, and M&A's Purge (only effects with at least 11 s left) can always remove it
-        super(guiIcon, new AttributeValuePair(Attribute.DURATION, 40.0F, 10.0F, 60.0F, 5.0F, 5.0F));
+        super(guiIcon, new AttributeValuePair(Attribute.DURATION, 60.0F, 10.0F, 100.0F, 5.0F, 5.0F));
     }
 
     @Override

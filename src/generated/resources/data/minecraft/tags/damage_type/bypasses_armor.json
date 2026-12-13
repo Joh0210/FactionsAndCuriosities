@@ -5,6 +5,7 @@
     "fnc:final_dual_bypass_all",
     "fnc:postponement_damage",
     "fnc:spell_magic_smite",
-    "fnc:heartburn"
+    "fnc:heartburn",
+    "fnc:final_rest"
   ]
 }
