@@ -1887,6 +1887,63 @@
       }
     ]
   },
+  "Blood Pact": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Blood Pact"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Every faction guards its secrets. But blood is older than any oath.\n\nWhile I wear a Blood Pact, I can craft the items and spells of "
+          },
+          {
+            "text": "one other faction",
+            "color": "dark_red"
+          },
+          {
+            "text": " at the Manaweaving Altar, the Eldrin Altar and the Inscription Table, as long as my tier allows it. Everything I craft this way is bound to the pact and only obeys whoever wears it. Taken off, the pact's items fall from my body and refuse to work."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "A pact holds up to 8 items of a single faction. I can wear several pacts, for several factions or to bind more items.\n\nThe price is paid in life: every pact lowers my maximum health to 80%, and every item bound to it lowers it by another 5%.\n\nWhile its pact is worn, the faction does not hold the use of its items or spells against me."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "With the pact in my main hand and a pact item in my off hand, I can hold my focus to release the item from its pact, freeing a place in it. The item stays locked until I bind it to a pact again in the same way.\n\nA pact can be given away together with its items: they obey any wearer, but the Blood Mages do not like others wearing their pacts. Only those aligned with the "
+          },
+          {
+            "text": "Blood Mages",
+            "color": "dark_red"
+          },
+          {
+            "text": " can craft a pact, craft through it and bind items to it."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location": "fnc:manaweaving/blood_pact"
+      }
+    ]
+  },
 
   "Belt of the Minotaur": {
     "index": 0,

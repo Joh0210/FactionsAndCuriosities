@@ -1,0 +1,9 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": ["minecraft:dead_bush", "minecraft:sand"],
+  "output": "minecraft:golden_sword",
+  "patterns": ["mna:manaweave_patterns/circle"],
+  "quantity": 1,
+  "requiredFaction": "mna:demons",
+  "tier": 1
+}

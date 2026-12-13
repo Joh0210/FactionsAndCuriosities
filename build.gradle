@@ -16,6 +16,15 @@ base {
 // Mojang ships Java 17 to end users in 1.20.1, so the mod must target Java 17.
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
+// The GameTests (de.joh.fnc.gametest) live in their own source set, so they are never part of the release jar.
+// They are only on the classpath of the gameTestServer run.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
 legacyForge {
     enable {
         // NeoForge for 1.20.1 is published as net.neoforged:forge:<minecraft version>-<neoforge version>
@@ -30,8 +39,8 @@ legacyForge {
     runs {
         client {
             client()
-            // F&C has no GameTests. The GameTest system would also load the GameTests of the DM&R jar,
-            // which reference the optional Create/AE2 classes that are not on this classpath.
+            // The GameTests of F&C only run in gameTestServer. The GameTest system would also load the GameTests of the
+            // DM&R jar, which reference the optional Create/AE2 classes that are not on this classpath.
             systemProperty 'forge.enableGameTest', 'false'
         }
 
@@ -41,10 +50,11 @@ legacyForge {
             systemProperty 'forge.enableGameTest', 'false'
         }
 
-        // Starts a GameTest server, runs all registered GameTests and exits.
-        // The server crashes if no GameTests are registered.
+        // Starts a GameTest server, runs the GameTests of F&C (source set "gametest") and exits.
+        // DM&R is not loaded in this run, see gametestRuntimeClasspath.
         gameTestServer {
             type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
             systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
         }
 
@@ -71,7 +81,21 @@ legacyForge {
     mods {
         "${mod_id}" {
             sourceSet sourceSets.main
+            sourceSet sourceSets.gametest
         }
+    }
+}
+
+// The gametest source set sees Minecraft, every mod dependency and the main classes.
+legacyForge.addModdingDependenciesTo(sourceSets.gametest)
+configurations {
+    gametestImplementation.extendsFrom implementation
+    gametestCompileOnly.extendsFrom compileOnly
+    gametestRuntimeOnly.extendsFrom runtimeOnly
+    // Forge loads every @GameTestHolder class of every mod, whatever forge.enabledGameTestNamespaces says. The GameTests
+    // of the DM&R jar reference the optional Create classes, so DM&R is not loaded in the GameTest run.
+    gametestRuntimeClasspath {
+        exclude group: 'de.joh', module: 'dmnr'
     }
 }
 
@@ -93,6 +117,7 @@ sourceSets.main.resources {
 configurations {
     localRuntime
     runtimeClasspath.extendsFrom localRuntime
+    gametestRuntimeClasspath.extendsFrom localRuntime
     // The MagiChem jar as a plain file, never on a classpath: the data run reads the materia of MagiChem from it
     magichemData {
         canBeConsumed = false
@@ -139,6 +164,16 @@ repositories {
         url = 'https://maven.minecraftforge.net/'
         content { includeGroup 'com.github.glitchfiend' }
     }
+    mavenCentral {
+        // JUnit for the unit tests (src/test)
+        content {
+            includeGroup 'org.junit'
+            includeGroup 'org.junit.jupiter'
+            includeGroup 'org.junit.platform'
+            includeGroup 'org.opentest4j'
+            includeGroup 'org.apiguardian'
+        }
+    }
 }
 
 // The mod* configurations remap the SRG-named mod jars to the names used in development.
@@ -163,6 +198,15 @@ dependencies {
 
     // Data run only, see magichemData
     magichemData "curse.maven:magichem-982204:${magichem_version}"
+
+    // Unit tests of the plain logic classes (no Minecraft classes at runtime); the GameTests cover the rest
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
 }
 
 // Expands the properties below into the files in src/main/templates (mods.toml, pack.mcmeta).

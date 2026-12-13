@@ -163,6 +163,15 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .item(Items.REDSTONE, 2)
                 .patterns(TRIANGLE, INVERTED_TRIANGLE, SQUARE));
 
+        // A ring that binds the Blood Mage to another faction: blood (dagger, redstone), binding (marking rune pair,
+        // knots) and the written pact (paper)
+        save(writer, "blood_pact", manaweaving(ItemInit.BLOOD_PACT.get(), 3)
+                .requiredFaction(ResourceIDs.FACTION_BLOOD_MAGE_ID)
+                .items(MUNDANE_RING.get(), ItemInit.SACRIFICIAL_DAGGER.get(), RUNE_MARKING_PAIR.get(),
+                        PURIFIED_VINTEUM_DUST.get(), Items.PAPER)
+                .item(Items.REDSTONE, 2)
+                .patterns(KNOT, INVERTED_TRIANGLE, KNOT));
+
         save(writer, "time_belt", manaweaving(ItemInit.TIME_BELT.get(), 4)
                 .requiredFaction(ResourceIDs.FACTION_PALADIN_ID)
                 .items(BELT_BUCKLE.get(), Items.CLOCK, GREATER_MOTE_ARCANE.get(), STONE_RUNE_MAGENTA.get(),
@@ -483,6 +492,10 @@ public class ModRecipeProvider extends MnaRecipeProvider {
 
         save(writer, distillation(ItemInit.SACRIFICE_BRACELET.get())
                 .admixture("blood", 24).admixture("mana", 16).admixture("violence", 8).admixture("adornment", 4)
+                .essentia("albedo", 5));
+
+        save(writer, distillation(ItemInit.BLOOD_PACT.get())
+                .admixture("bargain", 24).admixture("blood", 24).admixture("curse", 8).admixture("adornment", 4)
                 .essentia("albedo", 5));
 
         save(writer, distillation(ItemInit.TIME_BELT.get())

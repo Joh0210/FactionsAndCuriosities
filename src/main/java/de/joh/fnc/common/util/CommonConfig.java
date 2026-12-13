@@ -187,6 +187,36 @@ public class CommonConfig {
      */
     public static final ForgeConfigSpec.ConfigValue<Integer> SACRIFICE_BRACELET_HEALTH_THRESHOLD;
 
+    /**
+     * Factor on the maximum health of the wearer per worn Blood Pact (without Dragon Magic)
+     * @see de.joh.fnc.common.item.BloodPactItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Double> BLOOD_PACT_HEALTH_FACTOR_PER_PACT;
+
+    /**
+     * Factor on the maximum health of the wearer per item bound to a worn Blood Pact
+     * @see de.joh.fnc.common.item.BloodPactItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Double> BLOOD_PACT_HEALTH_FACTOR_PER_ITEM;
+
+    /**
+     * How many items can be bound to one Blood Pact
+     * @see de.joh.fnc.common.item.BloodPactItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> BLOOD_PACT_CAPACITY;
+
+    /**
+     * How many ticks the Blood Pact must be used to bind or unbind the item in the off hand
+     * @see de.joh.fnc.common.item.BloodPactItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> BLOOD_PACT_BIND_DURATION;
+
+    /**
+     * Every how many ticks a worn Blood Pact raises the ire of the Blood Mages against a wearer of another faction (0: never)
+     * @see de.joh.fnc.common.item.BloodPactItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> BLOOD_PACT_IRE_INTERVAL;
+
     static {
         BUILDER.push("General Configs");
 
@@ -260,6 +290,14 @@ public class CommonConfig {
         BUILDER.push("Sacrifice Bracelet");
         SACRIFICE_BRACELET_INTERVAL = BUILDER.comment("Each sacrifice drains 1 HP (without knockback or invulnerability frames) and yields as much blood as the Sacrificial Dagger.").defineInRange("How many ticks lie between two sacrifices of the Sacrifice Bracelet?", 5, 1, 1200);
         SACRIFICE_BRACELET_HEALTH_THRESHOLD = BUILDER.defineInRange("Above which share of the maximum health does the Sacrifice Bracelet sacrifice health (in %)?", 50, 0, 99);
+        BUILDER.pop();
+
+        BUILDER.push("Blood Pact");
+        BLOOD_PACT_HEALTH_FACTOR_PER_PACT = BUILDER.comment("The maximum health of the wearer is multiplied by this factor for every worn Blood Pact, and by the per-item factor for every item bound to it: max health * product over worn pacts (per-pact factor * per-item factor ^ bound items). Dragon Magic removes the per-pact factor of that pact.").defineInRange("Factor on the maximum health per worn Blood Pact", 0.8, 0.05, 1.0);
+        BLOOD_PACT_HEALTH_FACTOR_PER_ITEM = BUILDER.defineInRange("Factor on the maximum health per item bound to a worn Blood Pact", 0.95, 0.05, 1.0);
+        BLOOD_PACT_CAPACITY = BUILDER.comment("All items of one pact belong to the same faction. Lowering this value does not unbind items that are already bound.").defineInRange("How many items can be bound to one Blood Pact?", 8, 1, 64);
+        BLOOD_PACT_BIND_DURATION = BUILDER.defineInRange("How many ticks must the Blood Pact be used to bind or unbind the item in the off hand?", 40, 1, 200);
+        BLOOD_PACT_IRE_INTERVAL = BUILDER.comment("Players of other factions can wear a Blood Pact and use its bound items, like every other faction item. Like those, it raises the ire of the Blood Mages while worn. 0 disables it.").defineInRange("Every how many ticks does a worn Blood Pact raise the ire of the Blood Mages against a wearer of another faction?", 100, 0, 72000);
         BUILDER.pop();
 
         BUILDER.pop();

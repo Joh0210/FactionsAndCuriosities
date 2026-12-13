@@ -4,11 +4,11 @@ import com.mna.api.capabilities.resource.SimpleCastingResource;
 import com.mna.api.config.GeneralConfigValues;
 import com.mna.api.capabilities.resource.ICastingResourceGuiProvider;
 import de.joh.fnc.common.faction.ResourceIDs;
+import de.joh.fnc.common.init.ItemInit;
 import de.joh.fnc.common.util.RLoc;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 public class BloodCastingResource extends SimpleCastingResource {
     public BloodCastingResource() {
@@ -76,7 +76,7 @@ public class BloodCastingResource extends SimpleCastingResource {
         }
 
         public ItemStack getBadgeItem() {
-            return new ItemStack(Items.REDSTONE);
+            return new ItemStack(ItemInit.BLOOD_PACT.get());
         }
 
         public int getBadgeItemOffsetY() {

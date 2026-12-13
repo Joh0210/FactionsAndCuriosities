@@ -1,0 +1,9 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": ["minecraft:dead_bush", "minecraft:dirt"],
+  "output": "minecraft:iron_sword",
+  "patterns": ["mna:manaweave_patterns/circle"],
+  "quantity": 1,
+  "requiredFaction": "mna:fey",
+  "tier": 1
+}

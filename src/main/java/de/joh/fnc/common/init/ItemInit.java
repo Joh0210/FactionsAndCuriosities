@@ -60,6 +60,7 @@ public class ItemInit {
     public static final RegistryObject<Item> BRIMSTONE_SWORD = ITEMS.register("brimstone_sword", () -> new PaladinSwordItem(ToolMaterials.LIVE_RIP, 2, -2.4F, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
     public static final RegistryObject<Item> SACRIFICIAL_DAGGER = ITEMS.register("sacrificial_dagger", SacrificialDaggerItem::new);
     public static final RegistryObject<Item> SACRIFICE_BRACELET = registerCurio("sacrifice_bracelet", CurioSlot.BRACELET, SacrificeBraceletItem::new);
+    public static final RegistryObject<Item> BLOOD_PACT = registerCurio("blood_pact", CurioSlot.RING, BloodPactItem::new);
 
     public static final RegistryObject<Item> DIVINE_HELMET = ITEMS.register("divine_helmet", () -> new DivineArmorItem(ArmorItem.Type.HELMET));
     public static final RegistryObject<Item> DIVINE_CHESTPLATE = ITEMS.register("divine_chestplate", () -> new DivineArmorItem(ArmorItem.Type.CHESTPLATE));
@@ -75,6 +76,8 @@ public class ItemInit {
         CURIOS.family(HEAVY_WEAPON_RING, HEAVY_WEAPON_RING_GREATER);
         // With Dragon Magic on both belts, they would raise the dealt and lower the taken damage at the same time
         CURIOS.family(GLASS_CANNON_BELT, STURDY_BELT);
+        // Exception to "every curio only once": every worn pact holds its own items and has its own health cost
+        CURIOS.stackable(BLOOD_PACT);
     }
 
     /**
