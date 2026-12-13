@@ -1759,6 +1759,45 @@
       }
     ]
   },
+  "Lucky Horseshoe": {
+    "index": "1",
+    "category": "artifice",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Lucky Horseshoe"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Why should my luck only matter when I cast a spell? Some old superstitions are true after all.\n\nWorn around my neck, this horseshoe grants me "
+          },
+          {
+            "text": "Looting and Fortune",
+            "color": "gold"
+          },
+          {
+            "text": ": a little on its own, and one more level for every two levels of my luck with Wild Magic, where even a single level counts. Bad luck does not take anything away, though.\n\nThis can only be crafted by those aligned with the "
+          },
+          {
+            "text": "Wild Courts",
+            "color": "gold"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving_altar",
+        "location": "fnc:manaweaving/lucky_horseshoe"
+      }
+    ]
+  },
   "Wild Pickaxe": {
     "index": "1",
     "category": "artifice",

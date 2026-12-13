@@ -22,6 +22,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Stream;
 
 /**
@@ -29,8 +30,15 @@ import java.util.stream.Stream;
  */
 @Mod.EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DataGenerators {
+    /**
+     * Whether the thread that ends the JVM after the data generation was already started
+     */
+    private static boolean exitThreadStarted = false;
+
     @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {
+        exitAfterDataGeneration();
+
         DataGenerator generator = event.getGenerator();
         PackOutput output = generator.getPackOutput();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
@@ -45,6 +53,46 @@ public class DataGenerators {
         generator.addProvider(event.includeServer(), new ModDamageTypeTagsProvider(output, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeServer(), new ModEntityTypeTagsProvider(output, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeServer(), new ModRecipeProvider(output, existingFileHelper));
+    }
+
+    /**
+     * Mana and Artifice loads its auras with a thread pool that it never shuts down, and its threads are no daemons.
+     * The game ends with System.exit, but the data generation only returns from main, so the JVM (and with it runData)
+     * would never end and would keep the Minecraft artifacts of the build locked. A daemon thread waits until the main
+     * thread has ended (after every provider and the hash cache) and then ends the JVM: with exit code 1 if the main
+     * thread ended with an exception, so a failed data generation still fails runData.
+     */
+    private static synchronized void exitAfterDataGeneration() {
+        if (exitThreadStarted) {
+            return;
+        }
+
+        Thread main = Thread.getAllStackTraces().keySet().stream()
+                .filter(thread -> "main".equals(thread.getName()))
+                .findFirst().orElse(null);
+        if (main == null) {
+            FactionsAndCuriosities.LOGGER.warn(FactionsAndCuriosities.MOD_ID + ": main thread not found, the JVM may not end after the data generation");
+            return;
+        }
+
+        AtomicBoolean failed = new AtomicBoolean(false);
+        Thread.UncaughtExceptionHandler handler = main.getUncaughtExceptionHandler();
+        main.setUncaughtExceptionHandler((thread, throwable) -> {
+            failed.set(true);
+            handler.uncaughtException(thread, throwable);
+        });
+
+        Thread exitThread = new Thread(() -> {
+            try {
+                main.join();
+            } catch (InterruptedException e) {
+                return;
+            }
+            System.exit(failed.get() ? 1 : 0);
+        }, FactionsAndCuriosities.MOD_ID + "-datagen-exit");
+        exitThread.setDaemon(true);
+        exitThread.start();
+        exitThreadStarted = true;
     }
 
     static List<DeferredRegister<Item>> itemRegisters() {

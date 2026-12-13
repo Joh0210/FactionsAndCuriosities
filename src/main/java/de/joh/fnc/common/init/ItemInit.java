@@ -56,6 +56,7 @@ public class ItemInit {
     public static final RegistryObject<Item> DECK_OF_MANY = ITEMS.register("deck_of_many", DeckOfManyItem::new);
     public static final RegistryObject<Item> WILD_PICKAXE = ITEMS.register("wild_pickaxe", WildPickaxeItem::new);
     public static final RegistryObject<Item> RING_OF_WILD_LUCK = registerCurio("ring_of_wild_luck", CurioSlot.RING, RingOfWildLuckItem::new);
+    public static final RegistryObject<Item> LUCKY_HORSESHOE = registerCurio("lucky_horseshoe", CurioSlot.NECKLACE, LuckyHorseshoeItem::new);
     public static final RegistryObject<Item> GLITTERING_POTATO = ITEMS.register("glittering_potato", GlitteringPotatoItem::new);
     public static final RegistryObject<Item> BRIMSTONE_SWORD = ITEMS.register("brimstone_sword", () -> new PaladinSwordItem(ToolMaterials.LIVE_RIP, 2, -2.4F, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
     public static final RegistryObject<Item> SACRIFICIAL_DAGGER = ITEMS.register("sacrificial_dagger", SacrificialDaggerItem::new);

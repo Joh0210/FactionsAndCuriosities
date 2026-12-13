@@ -95,6 +95,30 @@ public class CommonConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> FOUR_LEAF_CLOVER_RING_DRAGON_MAGIC_BAD_PROTECTION_CHANCE;
 
     /**
+     * Looting and Fortune levels the Lucky Horseshoe always grants, independent of the Wild Magic Luck
+     * @see de.joh.fnc.common.item.LuckyHorseshoeItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> LUCKY_HORSESHOE_BASE_BONUS;
+
+    /**
+     * How many levels of Wild Magic Luck grant one additional level of Looting and Fortune at the Lucky Horseshoe
+     * @see de.joh.fnc.common.item.LuckyHorseshoeItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> LUCKY_HORSESHOE_LUCK_PER_LEVEL;
+
+    /**
+     * Maximum number of Looting and Fortune levels the Wild Magic Luck adds at the Lucky Horseshoe (before Dragon Magic)
+     * @see de.joh.fnc.common.item.LuckyHorseshoeItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> LUCKY_HORSESHOE_MAX_LUCK_BONUS;
+
+    /**
+     * By which factor (in %) does Dragon Magic multiply the bonus of the Lucky Horseshoe
+     * @see de.joh.fnc.common.item.LuckyHorseshoeItem
+     */
+    public static final ForgeConfigSpec.ConfigValue<Integer> LUCKY_HORSESHOE_DRAGON_MAGIC_FACTOR;
+
+    /**
      * By how much does the Belt of Time extend durations (in %)
      * @see de.joh.fnc.common.item.TimeBeltItem
      */
@@ -252,6 +276,13 @@ public class CommonConfig {
 
         BUILDER.push("Four Leaf Clover Ring");
         FOUR_LEAF_CLOVER_RING_DRAGON_MAGIC_BAD_PROTECTION_CHANCE = BUILDER.comment("The ring always blocks VERY_BAD Wild Magic/Spell Adjustment Effects. With Dragon Magic it also blocks BAD ones with this chance. Mana is only consumed if an Effect is actually blocked.").defineInRange("How likely does Dragon Magic make the ring block BAD Effects as well (in %)?", 50, 1, 100);
+        BUILDER.pop();
+
+        BUILDER.push("Lucky Horseshoe");
+        LUCKY_HORSESHOE_BASE_BONUS = BUILDER.comment("The horseshoe grants the same bonus to Looting and Fortune: base bonus + min(Wild Magic Luck / luck per level, maximum luck bonus), with Dragon Magic multiplied by the Dragon Magic factor, rounded up once at the end. Negative luck only leaves the base bonus.").defineInRange("How many levels of Looting and Fortune does the Lucky Horseshoe always grant?", 1, 0, 10);
+        LUCKY_HORSESHOE_LUCK_PER_LEVEL = BUILDER.defineInRange("How many levels of Wild Magic Luck grant one additional level of Looting and Fortune?", 2, 1, 10);
+        LUCKY_HORSESHOE_MAX_LUCK_BONUS = BUILDER.defineInRange("How many levels of Looting and Fortune can the Wild Magic Luck add at most (before Dragon Magic)?", 4, 0, 100);
+        LUCKY_HORSESHOE_DRAGON_MAGIC_FACTOR = BUILDER.defineInRange("By which factor does Dragon Magic multiply the bonus of the Lucky Horseshoe (in %)?", 150, 100, 1000);
         BUILDER.pop();
 
         BUILDER.push("Belt of Time");

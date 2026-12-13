@@ -41,6 +41,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
     protected void buildRecipes(@NotNull Consumer<FinishedRecipe> writer) {
         materials(writer);
         rings(writer);
+        amulets(writer);
         braceletsAndBelts(writer);
         weaponsAndTools(writer);
         armor(writer);
@@ -141,6 +142,15 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .items(MUNDANE_RING.get(), Items.NETHER_STAR, Items.WOODEN_SWORD, Items.STONE_SWORD, Items.IRON_SWORD,
                         Items.GOLDEN_SWORD, Items.DIAMOND_SWORD, Items.NETHERITE_SWORD)
                 .patterns(INFINITY, SPLIT_TRIANGLE, HOURGLASS, INVERTED_SPLIT_TRIANGLE, INFINITY));
+    }
+
+    private void amulets(Consumer<FinishedRecipe> writer) {
+        // worn on the mundane amulet; golden tools for Looting and Fortune, the earth mote for mining
+        save(writer, "lucky_horseshoe", manaweaving(ItemInit.LUCKY_HORSESHOE.get(), 3)
+                .requiredFaction(ResourceIDs.FACTION_WILD_ID)
+                .items(ItemInit.DICE.get(), MUNDANE_AMULET.get(), MOTE_EARTH.get(), Items.RABBIT_FOOT,
+                        Items.EMERALD_BLOCK, Items.GOLDEN_SWORD, Items.GOLDEN_PICKAXE)
+                .patterns(SPLIT_TRIANGLE, KNOT, CIRCLE));
     }
 
     private void braceletsAndBelts(Consumer<FinishedRecipe> writer) {
@@ -464,6 +474,10 @@ public class ModRecipeProvider extends MnaRecipeProvider {
         save(writer, distillation(ItemInit.RING_OF_WILD_LUCK.get())
                 .admixture("luck", 48).admixture("change", 24).essentia("precious", 16).admixture("adornment", 5)
                 .essentia("citrinitas", 6));
+
+        save(writer, distillation(ItemInit.LUCKY_HORSESHOE.get())
+                .admixture("luck", 24).essentia("precious", 16).admixture("change", 8).admixture("adornment", 4)
+                .essentia("albedo", 5));
 
         // The rings of second chance share luck and change, the leading materia is what they give a second time
         save(writer, distillation(ItemInit.SECOND_ATTACK_RING.get())
