@@ -15,7 +15,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Arrays;
 import java.util.Random;
 
-import static com.mojang.text2speech.Narrator.LOGGER;
+import static de.joh.fnc.FactionsAndCuriosities.LOGGER;
 
 /**
  * Helper Functions for using Spell Adjustments
