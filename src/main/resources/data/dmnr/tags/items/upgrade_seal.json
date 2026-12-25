@@ -1,9 +1,9 @@
 {
   "replace": false,
   "values": [
-    "fnc:upgrade_seal_wild_magic_luck",
-    "fnc:upgrade_seal_random_spell_adjustment",
-    "fnc:upgrade_seal_magic_resistance",
-    "fnc:upgrade_seal_smite_duration"
+    { "id": "fnc:upgrade_seal_wild_magic_luck", "required": false },
+    { "id": "fnc:upgrade_seal_random_spell_adjustment", "required": false },
+    { "id": "fnc:upgrade_seal_magic_resistance", "required": false },
+    { "id": "fnc:upgrade_seal_smite_duration", "required": false }
   ]
 }

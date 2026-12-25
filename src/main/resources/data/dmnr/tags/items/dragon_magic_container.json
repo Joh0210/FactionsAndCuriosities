@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "fnc:mischief_dragon_mage_chestplate",
-    "fnc:divine_dragon_mage_chestplate"
+    { "id": "fnc:mischief_dragon_mage_chestplate", "required": false },
+    { "id": "fnc:divine_dragon_mage_chestplate", "required": false }
   ]
 }
