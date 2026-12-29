@@ -3,24 +3,24 @@ package de.joh.fnc;
 import com.mna.api.guidebook.RegisterGuidebooksEvent;
 import com.mojang.logging.LogUtils;
 import de.joh.fnc.api.util.AttributeInit;
+import de.joh.fnc.common.init.AttachmentInit;
 import de.joh.fnc.common.init.CreativeModeTabInit;
+import de.joh.fnc.common.init.DataComponentInit;
 import de.joh.fnc.common.init.EffectInit;
-import de.joh.fnc.common.init.EnchantmentInit;
 import de.joh.fnc.common.init.ItemInit;
+import de.joh.fnc.common.item.material.ArmorMaterials;
 import de.joh.fnc.common.util.CommonConfig;
 import de.joh.fnc.common.util.ModItemProperties;
 import de.joh.fnc.common.util.RLoc;
 import de.joh.fnc.compat.AddonCompatibleManager;
-import de.joh.fnc.networking.Messages;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
 
 /**
@@ -33,30 +33,28 @@ public class FactionsAndCuriosities {
     public static final String MOD_ID = "fnc";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public FactionsAndCuriosities() {
+    public FactionsAndCuriosities(IEventBus modEventBus, ModContainer modContainer) {
         instance = this;
 
-        //IEventBus forgeEventBus = Bindings.getForgeBus().get();
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         CreativeModeTabInit.register(modEventBus);
         ItemInit.register(modEventBus);
-        EnchantmentInit.register(modEventBus);
+        ArmorMaterials.register(modEventBus);
+        DataComponentInit.register(modEventBus);
+        AttachmentInit.register(modEventBus);
         EffectInit.register(modEventBus);
         AttributeInit.register(modEventBus);
 
         modEventBus.addListener(this::setup);
         modEventBus.addListener(this::clientSetup);
 
-        AddonCompatibleManager.visit();
+        AddonCompatibleManager.visit(modEventBus);
 
-        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC, MOD_ID+"-common.toml");
+        modContainer.registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC, MOD_ID+"-common.toml");
 
-        MinecraftForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.register(this);
     }
 
     private void setup(final FMLCommonSetupEvent event){
-        event.enqueueWork(Messages::register);
-
         LOGGER.info(MOD_ID + ": init");
     }
 

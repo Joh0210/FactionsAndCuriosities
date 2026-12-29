@@ -1,11 +1,12 @@
 package de.joh.fnc.common.effect.beneficial;
 
-import de.joh.fnc.common.capability.GamblerBlowCapabilityProvider;
+import de.joh.fnc.common.capability.GamblerBlowCapability;
+import de.joh.fnc.common.init.AttachmentInit;
 import de.joh.fnc.common.init.EffectInit;
 import de.joh.fnc.common.spell.component.HeartburnComponent;
 import de.joh.fnc.common.util.CommonConfig;
 import de.joh.fnc.common.util.RLoc;
-import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,7 +14,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -36,59 +37,55 @@ public class KindledHeartMobEffect extends MobEffect {
     }
 
     @Override
-    public boolean isDurationEffectTick(int duration, int amplifier) {
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         // the last heal happens on the last tick of the effect (duration 1)
         return duration % HEAL_INTERVAL == 1;
     }
 
     @Override
-    public void applyEffectTick(@NotNull LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(@NotNull LivingEntity entity, int amplifier) {
         if (entity.level().isClientSide()) {
-            return;
+            return true;
         }
 
-        MobEffectInstance instance = entity.getEffect(this);
+        MobEffectInstance instance = entity.getEffect(EffectInit.KINDLED_HEART);
         if (instance == null) {
-            return;
+            return true;
         }
 
         int remainingHeals = Math.max(1, (instance.getDuration() + HEAL_INTERVAL - 1) / HEAL_INTERVAL);
-        entity.getCapability(GamblerBlowCapabilityProvider.GAMBLER_BLOW).ifPresent(cap -> {
-            float pool = cap.getHeartburnHealPool();
-            if (pool <= 0) {
-                return;
-            }
-
+        GamblerBlowCapability cap = entity.getData(AttachmentInit.GAMBLER_BLOW);
+        float pool = cap.getHeartburnHealPool();
+        if (pool > 0) {
             float share = pool / remainingHeals;
             cap.setHeartburnHealPool(pool - share);
             entity.heal(entity.getMaxHealth() * share);
-        });
+        }
+        return true;
     }
 
     /**
      * The effect was removed before it ended, e.g. by Purge, Dispelling Smite or milk.
      */
     public static void onEffectRemoved(MobEffectEvent.Remove event) {
-        if (event.getEffect() != EffectInit.KINDLED_HEART.get() || event.getEffectInstance() == null) {
+        if (event.getEffect().value() != EffectInit.KINDLED_HEART.get() || event.getEffectInstance() == null) {
             return;
         }
 
         LivingEntity entity = event.getEntity();
-        entity.getCapability(GamblerBlowCapabilityProvider.GAMBLER_BLOW).ifPresent(cap -> {
-            UUID caster = cap.getHeartburnCaster();
-            if (caster != null && entity.level() instanceof ServerLevel level) {
-                ServerPlayer player = level.getServer().getPlayerList().getPlayer(caster);
-                Advancement advancement = level.getServer().getAdvancements().getAdvancement(ADVANCEMENT);
-                if (player != null && advancement != null) {
-                    player.getAdvancements().award(advancement, ADVANCEMENT_CRITERION);
-                }
+        UUID caster = entity.getData(AttachmentInit.GAMBLER_BLOW).getHeartburnCaster();
+        if (caster != null && entity.level() instanceof ServerLevel level) {
+            ServerPlayer player = level.getServer().getPlayerList().getPlayer(caster);
+            AdvancementHolder advancement = level.getServer().getAdvancements().get(ADVANCEMENT);
+            if (player != null && advancement != null) {
+                player.getAdvancements().award(advancement, ADVANCEMENT_CRITERION);
             }
-        });
+        }
         end(entity);
     }
 
     public static void onEffectExpired(MobEffectEvent.Expired event) {
-        if (event.getEffectInstance() != null && event.getEffectInstance().getEffect() == EffectInit.KINDLED_HEART.get()) {
+        if (event.getEffectInstance() != null && event.getEffectInstance().getEffect().value() == EffectInit.KINDLED_HEART.get()) {
             end(event.getEntity());
         }
     }
@@ -98,10 +95,9 @@ public class KindledHeartMobEffect extends MobEffect {
             return;
         }
 
-        entity.getCapability(GamblerBlowCapabilityProvider.GAMBLER_BLOW).ifPresent(cap -> {
-            cap.setHeartburnHealPool(0);
-            cap.setHeartburnCaster(null);
-            cap.setHeartburnCooldownEnd(entity.level().getGameTime() + CommonConfig.HEARTBURN_COOLDOWN.get() * 20L);
-        });
+        GamblerBlowCapability cap = entity.getData(AttachmentInit.GAMBLER_BLOW);
+        cap.setHeartburnHealPool(0);
+        cap.setHeartburnCaster(null);
+        cap.setHeartburnCooldownEnd(entity.level().getGameTime() + CommonConfig.HEARTBURN_COOLDOWN.get() * 20L);
     }
 }

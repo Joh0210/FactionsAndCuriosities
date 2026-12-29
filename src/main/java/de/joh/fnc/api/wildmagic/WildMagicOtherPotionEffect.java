@@ -1,8 +1,8 @@
 package de.joh.fnc.api.wildmagic;
 
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -11,11 +11,11 @@ import org.jetbrains.annotations.NotNull;
  * @author Joh0210
  */
 public class WildMagicOtherPotionEffect extends WildMagicPotionEffect {
-    private final RegistryObject<MobEffect> effect;
+    private final Holder<MobEffect> effect;
 
     @Override
-    public @NotNull MobEffect getMobEffect() {
-        return effect.get();
+    public @NotNull Holder<MobEffect> getMobEffect() {
+        return effect;
     }
 
     /**
@@ -26,7 +26,7 @@ public class WildMagicOtherPotionEffect extends WildMagicPotionEffect {
      * @param duration      How long will the effect last. (in Ticks)
      * @param level         Which Level will the Effect have (staring at 1)
      */
-    public WildMagicOtherPotionEffect(@NotNull ResourceLocation registryName, int frequency, boolean targetsCaster, RegistryObject<MobEffect> effect, int duration, int level) {
+    public WildMagicOtherPotionEffect(@NotNull ResourceLocation registryName, int frequency, boolean targetsCaster, Holder<MobEffect> effect, int duration, int level) {
         this(registryName, frequency, targetsCaster, effect, duration, level, false, false);
     }
 
@@ -40,7 +40,7 @@ public class WildMagicOtherPotionEffect extends WildMagicPotionEffect {
      * @param extremismQuality true: Bad -> Very Bad; Good -> Very Good
      * @param extremeOnlyNotHarmful true: Bad -> Very Bad; Good -> Very Good only on the friendly side
      */
-    public WildMagicOtherPotionEffect(@NotNull ResourceLocation registryName, int frequency, boolean targetsCaster, RegistryObject<MobEffect> effect, int duration, int level, boolean extremismQuality, boolean extremeOnlyNotHarmful) {
+    public WildMagicOtherPotionEffect(@NotNull ResourceLocation registryName, int frequency, boolean targetsCaster, Holder<MobEffect> effect, int duration, int level, boolean extremismQuality, boolean extremeOnlyNotHarmful) {
         super(registryName, frequency, targetsCaster, duration, level, extremismQuality, extremeOnlyNotHarmful);
         this.effect = effect;
     }

@@ -12,15 +12,15 @@ import de.joh.fnc.common.spell.component.*;
 import de.joh.fnc.common.spell.shape.CounterAttackShape;
 import de.joh.fnc.common.spell.shape.PaladinSmiteShape;
 import de.joh.fnc.common.util.RLoc;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.RegisterEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
  * Register all spell-components and shapes. Call via the event bus.
  * @author Joh0210
  */
-@Mod.EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID)
 public class SpellInit {
     public static Shape SMITE;
     public static Shape COUNTER_ATTACK;
@@ -49,11 +49,11 @@ public class SpellInit {
 
     @SubscribeEvent
     public static void register(RegisterEvent event) {
-        event.register(Registries.Shape.get().getRegistryKey(), (helper) -> {
+        event.register(Registries.Shape.key(), (helper) -> {
             helper.register(RLoc.create("shapes/paladin_smite"), SMITE);
             helper.register(RLoc.create("shapes/counter_attack"), COUNTER_ATTACK);
         });
-        event.register(Registries.SpellEffect.get().getRegistryKey(), (helper) -> {
+        event.register(Registries.SpellEffect.key(), (helper) -> {
             helper.register(RLoc.create("components/wild_damage"), WILD_DAMAGE);
             helper.register(RLoc.create("components/wild_magic_cooldown"), WILD_MAGIC_COOLDOWN);
             helper.register(RLoc.create("components/cause_wild_magic"), CAUSE_WILD_MAGIC);

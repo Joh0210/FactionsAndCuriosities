@@ -11,8 +11,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 /**
  * Ritual for joining/leveling the wild courts.
@@ -25,7 +25,7 @@ public class PactRitual extends RitualEffect {
 
     @Override
     public Component canRitualStart(IRitualContext context) {
-        IPlayerProgression progression = context.getCaster().getCapability(PlayerProgressionProvider.PROGRESSION).orElse(null);
+        IPlayerProgression progression = context.getCaster().getExistingData(PlayerProgressionProvider.PROGRESSION).orElse(null);
         if (progression == null) {
             return Component.literal("Progression could not be found...this is a problem.");
         } else {
@@ -44,8 +44,8 @@ public class PactRitual extends RitualEffect {
     @Override
     protected boolean applyRitualEffect(IRitualContext context) {
         if (context.getCaster() != null) {
-            IPlayerProgression progression = context.getCaster().getCapability(PlayerProgressionProvider.PROGRESSION).orElse(null);
-            IPlayerMagic magic = context.getCaster().getCapability(PlayerMagicProvider.MAGIC).orElse(null);
+            IPlayerProgression progression = context.getCaster().getExistingData(PlayerProgressionProvider.PROGRESSION).orElse(null);
+            IPlayerMagic magic = context.getCaster().getExistingData(PlayerMagicProvider.MAGIC).orElse(null);
             if (progression != null && magic != null && progression.getTier() < 5) {
                 if (progression.getAlliedFaction() == null) {
                     progression.setAlliedFaction(FactionInit.PALADIN, context.getCaster());

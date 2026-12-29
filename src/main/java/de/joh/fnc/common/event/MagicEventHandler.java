@@ -6,7 +6,6 @@ import com.mna.api.events.SpellCastEvent;
 import com.mna.api.spells.attributes.Attribute;
 import com.mna.api.spells.base.IModifiedSpellPart;
 import com.mna.api.spells.parts.Shape;
-import de.joh.fnc.FactionsAndCuriosities;
 import de.joh.fnc.api.event.*;
 import de.joh.fnc.api.spelladjustment.SpellAdjustmentHelper;
 import de.joh.fnc.api.util.Quality;
@@ -17,6 +16,7 @@ import de.joh.fnc.common.init.EffectInit;
 import de.joh.fnc.common.init.ItemInit;
 import de.joh.fnc.common.item.*;
 import de.joh.fnc.common.util.CommonConfig;
+import de.joh.fnc.FactionsAndCuriosities;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -25,20 +25,20 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 
 import java.util.Objects;
 import java.util.Random;
 
 /**
- * Handler for Forge-Events that revolve around magic
+ * Handler for NeoForge events that revolve around magic
  * @author Joh0210
  */
-@Mod.EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID)
 public class MagicEventHandler {
     /**
      * Handels {@link EffectInit#MAXIMIZED}, {@link EffectInit#MINIMIZED}, {@link EffectInit#EMPOWERED} and {@link EffectInit#RANDOM_SPELL_ADJUSTMENT}
@@ -59,10 +59,10 @@ public class MagicEventHandler {
         }
 
         //todo: outsource as Event
-        if(caster != null && caster.hasEffect(EffectInit.RANDOM_SPELL_ADJUSTMENT.get())){
+        if(caster != null && caster.hasEffect(EffectInit.RANDOM_SPELL_ADJUSTMENT)){
             SpellAdjustmentHelper.performRandomSpellAdjustment(event, (rs, c, s) -> true);
-            caster.removeEffect(EffectInit.RANDOM_SPELL_ADJUSTMENT.get());
-            caster.addEffect(new MobEffectInstance(EffectInit.WILD_MAGIC_COOLDOWN.get(), CommonConfig.getWildMagicCooldown(), 0, false, false, true));
+            caster.removeEffect(EffectInit.RANDOM_SPELL_ADJUSTMENT);
+            caster.addEffect(new MobEffectInstance(EffectInit.WILD_MAGIC_COOLDOWN, CommonConfig.getWildMagicCooldown(), 0, false, false, true));
         } else if(caster != null && caster.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof MischiefArmorItem mischiefArmorItem
                 && mischiefArmorItem.isSetEquipped(caster)
                 && new Random().nextBoolean()
@@ -74,11 +74,11 @@ public class MagicEventHandler {
         if (caster != null){
             IModifiedSpellPart<Shape> shape = event.getSpell().getShape();
             int maximizedLevel = 0;
-            MobEffectInstance instance = caster.getEffect(EffectInit.MAXIMIZED.get());
+            MobEffectInstance instance = caster.getEffect(EffectInit.MAXIMIZED);
             if(instance != null){
                 maximizedLevel += instance.getAmplifier() + 1;
             }
-            instance = caster.getEffect(EffectInit.MINIMIZED.get());
+            instance = caster.getEffect(EffectInit.MINIMIZED);
             if(instance != null){
                 maximizedLevel -= instance.getAmplifier() + 1;
             }
@@ -93,7 +93,7 @@ public class MagicEventHandler {
                         .forEach(attribute -> modifiedSpellPart.setValue(attribute, modifiedSpellPart.getMinimumValue(attribute))));
             }
 
-            instance = caster.getEffect(EffectInit.EMPOWERED.get());
+            instance = caster.getEffect(EffectInit.EMPOWERED);
             if(instance != null && shape != null){
                 int level = instance.getAmplifier() + 1;
                 event.getSpell().getComponents().forEach(modifiedSpellPart -> modifiedSpellPart.getContainedAttributes().stream()
@@ -123,13 +123,13 @@ public class MagicEventHandler {
 
         if(source != null) {
             ShouldCauseWildMagicEvent shouldCauseWildMagicEvent = new ShouldCauseWildMagicEvent(source, event.getContext());
-            MinecraftForge.EVENT_BUS.post(shouldCauseWildMagicEvent);
+            NeoForge.EVENT_BUS.post(shouldCauseWildMagicEvent);
             if (shouldCauseWildMagicEvent.shouldCauseWildMagic()) {
                 WildMagicHelper.performRandomWildMagic(source, event.getTarget(), event.getComponent().getUseTag(), (wm, s, t, ct) -> true);
-                source.addEffect(new MobEffectInstance(EffectInit.WILD_MAGIC_COOLDOWN.get(), CommonConfig.getWildMagicCooldown(), 0));
+                source.addEffect(new MobEffectInstance(EffectInit.WILD_MAGIC_COOLDOWN, CommonConfig.getWildMagicCooldown(), 0));
             }
             else if (shouldCauseWildMagicEvent.isPossible()) {
-                source.addEffect(new MobEffectInstance(EffectInit.WILD_MAGIC_COOLDOWN.get(), 5, 0, false, false, false));
+                source.addEffect(new MobEffectInstance(EffectInit.WILD_MAGIC_COOLDOWN, 5, 0, false, false, false));
             }
         }
     }
@@ -146,7 +146,7 @@ public class MagicEventHandler {
     public static void onShouldCauseWildMagic(ShouldCauseWildMagicEvent event){
         LivingEntity source = event.getEntity();
         if(!event.isPossible()){
-            CuriosApi.getCuriosHelper().findFirstCurio(source, ItemInit.RING_OF_WILD_LUCK.get()).ifPresent((t) -> {
+            CuriosApi.getCuriosInventory(source).flatMap(inventory -> inventory.findFirstCurio(ItemInit.RING_OF_WILD_LUCK.get())).ifPresent((t) -> {
                 event.setChance(CommonConfig.WILD_MAGIC_CHANCE.get());
             });
         }
@@ -176,7 +176,7 @@ public class MagicEventHandler {
     @SubscribeEvent
     public static void onPerformSpellAdjustment(PerformSpellAdjustmentEvent event){
         Player source = event.getSource();
-        if(event.isCancelable() && !event.isCanceled()
+        if(!event.isCanceled()
                 && ((FourLeafCloverRingItem) ItemInit.FOUR_LEAF_CLOVER_RING.get()).tryProtect(source, event.getQuality())
         ){
             event.setCanceled(true);

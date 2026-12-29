@@ -1,15 +1,15 @@
 package de.joh.fnc.datagen;
 
-import de.joh.fnc.FactionsAndCuriosities;
 import de.joh.fnc.common.init.ItemInit;
+import de.joh.fnc.FactionsAndCuriosities;
 import de.joh.tnl.api.datagen.DefaultItemModelProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraftforge.client.model.generators.ItemModelBuilder;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 /**
  * @author Joh0210
@@ -36,10 +36,10 @@ public class ModItemModelProvider extends DefaultItemModelProvider {
         defaultModels(DataGenerators.itemEntries());
     }
 
-    private void debugOrb(RegistryObject<Item> item) {
+    private void debugOrb(DeferredHolder<Item, Item> item) {
         getBuilder(item.getId().getPath())
                 .parent(GENERATED)
-                .texture("layer0", new ResourceLocation("mna", "item/debugorb"));
+                .texture("layer0", ResourceLocation.fromNamespaceAndPath("mna", "item/debugorb"));
     }
 
     // Same display and pull stages as the vanilla bow

@@ -1,12 +1,12 @@
 package de.joh.fnc.api.smite;
 
 import de.joh.fnc.api.spell.component.SmiteComponent;
+import de.joh.fnc.api.util.EffectEndListener;
 import de.joh.fnc.common.event.DamageEventHandler;
 import de.joh.fnc.common.util.CommonConfig;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 
@@ -18,7 +18,7 @@ import org.jetbrains.annotations.NotNull;
  * @see SmiteComponent
  * @author Joh0210
  */
-public abstract class SmiteMobEffect extends MobEffect {
+public abstract class SmiteMobEffect extends MobEffect implements EffectEndListener {
     public SmiteMobEffect(MobEffectCategory category, int color) {
         super(category, color);
     }
@@ -28,11 +28,10 @@ public abstract class SmiteMobEffect extends MobEffect {
     }
 
     @Override
-    public void removeAttributeModifiers(@NotNull LivingEntity living, @NotNull AttributeMap attributeMap, int amplifier) {
-        if(living instanceof Player){
-            SmiteHelper.removeSmite((Player) living, this);
+    public void onEffectEnd(@NotNull LivingEntity living, int amplifier) {
+        if(living instanceof Player player){
+            SmiteHelper.removeSmite(player, this);
         }
-        super.removeAttributeModifiers(living, attributeMap, amplifier);
     }
 
     /**

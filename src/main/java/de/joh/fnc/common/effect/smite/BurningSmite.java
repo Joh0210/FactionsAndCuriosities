@@ -15,6 +15,6 @@ public class BurningSmite extends SmiteMobEffect {
 
     @Override
     public void performSmite(Player source, LivingEntity target, int range, int magnitude, int duration, int precision) {
-        target.setSecondsOnFire(duration);
+        target.igniteForSeconds(duration);
     }
 }

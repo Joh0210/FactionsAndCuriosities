@@ -1,11 +1,12 @@
 package de.joh.fnc.common.wildmagic;
 
 import com.mna.api.spells.targeting.SpellTarget;
-import de.joh.fnc.common.init.EffectInit;
-import de.joh.fnc.common.event.MagicEventHandler;
-import de.joh.fnc.common.init.SpellAdjustmentInit;
 import de.joh.fnc.api.spelladjustment.SpellAdjustment;
 import de.joh.fnc.api.wildmagic.WildMagicPotionEffect;
+import de.joh.fnc.common.event.MagicEventHandler;
+import de.joh.fnc.common.init.EffectInit;
+import de.joh.fnc.common.init.SpellAdjustmentInit;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;
@@ -35,7 +36,7 @@ public class RandomSpellAdjustmentWildMagic extends WildMagicPotionEffect {
     }
 
     @Override
-    public @NotNull MobEffect getMobEffect() {
-        return EffectInit.RANDOM_SPELL_ADJUSTMENT.get();
+    public @NotNull Holder<MobEffect> getMobEffect() {
+        return EffectInit.RANDOM_SPELL_ADJUSTMENT;
     }
 }

@@ -2,17 +2,17 @@ package de.joh.fnc.common.spell.component;
 
 import com.mna.api.affinity.Affinity;
 import com.mna.api.faction.IFaction;
-import com.mna.api.spells.ComponentApplicationResult;
-import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.attributes.Attribute;
 import com.mna.api.spells.attributes.AttributeValuePair;
 import com.mna.api.spells.base.IModifiedSpellPart;
+import com.mna.api.spells.ComponentApplicationResult;
 import com.mna.api.spells.parts.SpellEffect;
+import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.targeting.SpellContext;
 import com.mna.api.spells.targeting.SpellSource;
 import com.mna.api.spells.targeting.SpellTarget;
 import com.mna.spells.components.PotionEffectComponent;
-import de.joh.fnc.common.capability.GamblerBlowCapabilityProvider;
+import de.joh.fnc.common.init.AttachmentInit;
 import de.joh.fnc.common.init.EffectInit;
 import de.joh.fnc.common.init.FactionInit;
 import net.minecraft.network.chat.Component;
@@ -36,7 +36,7 @@ public class SacrificialLambComponent extends PotionEffectComponent {
                 return ComponentApplicationResult.FAIL;
             }
 
-            target.getLivingEntity().getCapability(GamblerBlowCapabilityProvider.GAMBLER_BLOW).ifPresent(cap -> cap.setSacrificialLambSource(caster.getUUID()));
+            target.getLivingEntity().getData(AttachmentInit.GAMBLER_BLOW).setSacrificialLambSource(caster.getUUID());
         }
         return super.ApplyEffect(source, target, modificationData, context);
     }

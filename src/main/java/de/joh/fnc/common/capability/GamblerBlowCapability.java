@@ -5,7 +5,7 @@ import net.minecraft.nbt.CompoundTag;
 import java.util.UUID;
 
 /**
- * Capability for GamblersBlowMobEffect to store the precision of the applied spell.
+ * Data attachment for GamblersBlowMobEffect to store the precision of the applied spell.
  * @author Joh0210
  */
 public class GamblerBlowCapability {
@@ -22,19 +22,6 @@ public class GamblerBlowCapability {
     private UUID heartburnCaster = null;
     /** Game time until which Heartburn cannot be applied to this entity again. */
     private long heartburnCooldownEnd = 0L;
-
-    public void copyFrom(GamblerBlowCapability source) {
-        this.offensivePrecision = source.offensivePrecision;
-        this.defensivePrecision = source.defensivePrecision;
-        this.finalDualPrecision = source.finalDualPrecision;
-        this.finalDualLost = source.finalDualLost;
-        this.finalDualEnemie = source.finalDualEnemie;
-        this.sacrificialLambSource = source.sacrificialLambSource;
-        this.postponedDamage = source.postponedDamage;
-        this.heartburnHealPool = source.heartburnHealPool;
-        this.heartburnCaster = source.heartburnCaster;
-        this.heartburnCooldownEnd = source.heartburnCooldownEnd;
-    }
 
     public void saveNBT(CompoundTag compound) {
         CompoundTag nbt = new CompoundTag();

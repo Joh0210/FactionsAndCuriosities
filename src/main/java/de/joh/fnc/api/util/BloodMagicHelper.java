@@ -30,7 +30,7 @@ public class BloodMagicHelper {
     public static void regenerateMana(Player bloodMage, LivingEntity sacrifice, float amountPaid) {
         int regenerationAmount = (int) amountPaid;
 
-        bloodMage.getCapability(PlayerMagicProvider.MAGIC).ifPresent(magic -> {
+        bloodMage.getExistingData(PlayerMagicProvider.MAGIC).ifPresent(magic -> {
             if (magic.isMagicUnlocked()) {
                 magic.getCastingResource().restore(regenerationAmount);
             }

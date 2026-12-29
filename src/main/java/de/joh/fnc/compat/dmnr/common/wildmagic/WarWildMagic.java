@@ -21,13 +21,13 @@ public class WarWildMagic extends WildMagicOtherPotionEffect {
 
     @Override
     protected void performWildMagic(@NotNull LivingEntity source, @Nullable SpellTarget target, @NotNull SpellPartTags spellPartTag) {
-        source.removeEffect(EffectInit.PEACE_EFFECT.get());
+        source.removeEffect(EffectInit.PEACE_EFFECT);
         super.performWildMagic(source, target, spellPartTag);
     }
 
     @Override
     public boolean canBePerformed(@NotNull LivingEntity source, @Nullable SpellTarget target) {
-        if(source.hasEffect(EffectInit.PEACE_EFFECT.get())){
+        if(source.hasEffect(EffectInit.PEACE_EFFECT)){
             return super.canBePerformed(source, target);
         }
 

@@ -21,8 +21,8 @@ import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -41,7 +41,7 @@ public class GlitteringPotatoItem extends Item implements ITieredItem<Glittering
 
     public GlitteringPotatoItem() {
         super(new Item.Properties().rarity(Rarity.COMMON)
-                .food((new FoodProperties.Builder()).nutrition(5).saturationMod(0.6F).alwaysEat().build()));
+                .food((new FoodProperties.Builder()).nutrition(5).saturationModifier(0.6F).alwaysEdible().build()));
     }
 
     @Override
@@ -109,7 +109,7 @@ public class GlitteringPotatoItem extends Item implements ITieredItem<Glittering
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.fnc.glittering_potato.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
         this.tooltipAddition(tooltip);

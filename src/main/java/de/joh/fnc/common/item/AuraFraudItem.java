@@ -13,9 +13,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.CuriosApi;
 
@@ -58,7 +57,7 @@ public class AuraFraudItem extends BaseDragonMagicItem implements IFactionSpecif
     public static void eventAuraFraud(AuraEvent.Numerics event) {
         Player player = event.getSource();
 //        if (player.level().isClientSide()) return;
-        if (CuriosApi.getCuriosHelper().findCurios(player, ItemInit.AURA_FRAUD_RING.get()).isEmpty()) return;
+        if (CuriosApi.getCuriosInventory(player).map(inventory -> inventory.findFirstCurio(ItemInit.AURA_FRAUD_RING.get()).isEmpty()).orElse(true)) return;
         event.setManaCost(0);
         event.setMagnitude(event.getMagnitude() + ((AuraFraudItem) ItemInit.AURA_FRAUD_RING.get()).getMagnitudeBonus(player));
     }
@@ -66,7 +65,7 @@ public class AuraFraudItem extends BaseDragonMagicItem implements IFactionSpecif
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.fnc.aura_fraud_ring.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
         super.appendHoverText(stack, world, tooltip, flag);

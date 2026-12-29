@@ -5,6 +5,7 @@ import com.mna.api.spells.targeting.SpellTarget;
 import com.mna.effects.EffectInit;
 import de.joh.fnc.api.util.Quality;
 import de.joh.fnc.api.wildmagic.WildMagicPotionEffect;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,7 +30,7 @@ public class ChronoAnchorWildMagic extends WildMagicPotionEffect {
 
     @Override
     public boolean canBePerformed(@NotNull LivingEntity source, @Nullable SpellTarget target) {
-        if(!(source instanceof Player) || source.hasEffect(EffectInit.CHRONO_EXHAUSTION.get())){
+        if(!(source instanceof Player) || source.hasEffect(EffectInit.CHRONO_EXHAUSTION)){
             return false;
         }
 
@@ -42,7 +43,7 @@ public class ChronoAnchorWildMagic extends WildMagicPotionEffect {
     }
 
     @Override
-    public @NotNull MobEffect getMobEffect() {
-        return EffectInit.CHRONO_ANCHOR.get();
+    public @NotNull Holder<MobEffect> getMobEffect() {
+        return EffectInit.CHRONO_ANCHOR;
     }
 }

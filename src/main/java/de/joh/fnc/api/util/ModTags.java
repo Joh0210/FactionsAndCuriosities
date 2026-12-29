@@ -1,43 +1,38 @@
 package de.joh.fnc.api.util;
 
 import de.joh.fnc.common.util.RLoc;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.tags.ITag;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
 
 public class ModTags {
-    public static List<Item> getItemTagContents(ResourceLocation tagID) {
-        try {
-            ITag<Item> tag = ForgeRegistries.ITEMS.tags().getTag(ForgeRegistries.ITEMS.tags().createTagKey(tagID));
-            if (tag != null) {
-                return tag.stream().collect(Collectors.toList());
-            }
-        } catch (Exception var2) {
-        }
+    /**
+     * @return Contents of the tag, empty if the tag does not exist
+     */
+    private static <T> List<T> getTagContents(Registry<T> registry, ResourceLocation tagID) {
+        return registry.getTag(TagKey.create(registry.key(), tagID))
+                .map(tag -> tag.stream().map(Holder::value).collect(Collectors.toList()))
+                .orElseGet(ArrayList::new);
+    }
 
-        return new ArrayList<>();
+    public static List<Item> getItemTagContents(ResourceLocation tagID) {
+        return getTagContents(BuiltInRegistries.ITEM, tagID);
     }
 
     public static List<Block> getBlockTagContents(ResourceLocation tagID) {
-        try {
-            ITag<Block> tag = ForgeRegistries.BLOCKS.tags().getTag(ForgeRegistries.BLOCKS.tags().createTagKey(tagID));
-            if (tag != null) {
-                return tag.stream().collect(Collectors.toList());
-            }
-        } catch (Exception var2) {
-        }
-
-        return new ArrayList<>();
+        return getTagContents(BuiltInRegistries.BLOCK, tagID);
     }
 
     public static Block getRandomBlocks(ResourceLocation tag) {
@@ -67,7 +62,7 @@ public class ModTags {
     }
 
     public static class Blocks {
-        //public static ResourceLocation ORES = new ResourceLocation("forge","ores");
+        //public static ResourceLocation ORES = ResourceLocation.parse("forge","ores");
         public static ResourceLocation ORES = RLoc.create("wild_pickaxe_ore");
     }
 

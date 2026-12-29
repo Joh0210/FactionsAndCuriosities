@@ -3,18 +3,18 @@ package de.joh.fnc.common.spell.component;
 import com.mna.api.affinity.Affinity;
 import com.mna.api.faction.IFaction;
 import com.mna.api.sound.SFX;
-import com.mna.api.spells.ComponentApplicationResult;
-import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.attributes.Attribute;
 import com.mna.api.spells.attributes.AttributeValuePair;
 import com.mna.api.spells.base.IModifiedSpellPart;
+import com.mna.api.spells.ComponentApplicationResult;
 import com.mna.api.spells.parts.SpellEffect;
+import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.targeting.SpellContext;
 import com.mna.api.spells.targeting.SpellSource;
 import com.mna.api.spells.targeting.SpellTarget;
 import de.joh.fnc.common.capability.GamblerBlowCapability;
-import de.joh.fnc.common.capability.GamblerBlowCapabilityProvider;
 import de.joh.fnc.common.effect.beneficial.KindledHeartMobEffect;
+import de.joh.fnc.common.init.AttachmentInit;
 import de.joh.fnc.common.init.EffectInit;
 import de.joh.fnc.common.init.FactionInit;
 import de.joh.fnc.common.util.CommonConfig;
@@ -60,12 +60,9 @@ public class HeartburnComponent extends SpellEffect {
         LivingEntity entity = target.getLivingEntity();
         LivingEntity caster = source.getCaster();
         boolean self = entity == caster;
-        GamblerBlowCapability cap = entity.getCapability(GamblerBlowCapabilityProvider.GAMBLER_BLOW).orElse(null);
-        if (cap == null) {
-            return ComponentApplicationResult.FAIL;
-        }
+        GamblerBlowCapability cap = entity.getData(AttachmentInit.GAMBLER_BLOW);
 
-        if (entity.hasEffect(EffectInit.KINDLED_HEART.get())) {
+        if (entity.hasEffect(EffectInit.KINDLED_HEART)) {
             sendMessage(source, Component.translatable("fnc:components/heartburn.already_active"));
             return ComponentApplicationResult.FAIL;
         }
@@ -85,7 +82,7 @@ public class HeartburnComponent extends SpellEffect {
 
         // first the effect, so entities that cannot receive it take no damage
         int duration = (int) (modificationData.getValue(Attribute.DURATION) * 20);
-        if (!entity.addEffect(new MobEffectInstance(EffectInit.KINDLED_HEART.get(), duration, 0), caster)) {
+        if (!entity.addEffect(new MobEffectInstance(EffectInit.KINDLED_HEART, duration, 0), caster)) {
             return ComponentApplicationResult.FAIL;
         }
         cap.setHeartburnHealPool(self ? 1.0f : CommonConfig.HEARTBURN_OTHER_HEAL.get() * 0.01f);
@@ -108,7 +105,7 @@ public class HeartburnComponent extends SpellEffect {
 
     @Override
     public SoundEvent SoundEffect() {
-        return SFX.Spell.Buff.BLOOD;
+        return SFX.Spell.Buff.BLOOD.get();
     }
 
     @Override

@@ -6,33 +6,32 @@ import de.joh.fnc.api.util.BloodPactHelper;
 import de.joh.fnc.api.util.BloodPactRules;
 import de.joh.fnc.common.init.FactionInit;
 import de.joh.fnc.common.util.CommonConfig;
+import de.joh.fnc.common.util.RLoc;
 import de.joh.tnl.api.item.BaseDragonMagicItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
-import java.nio.charset.StandardCharsets;
 import java.util.List;
-import java.util.UUID;
 
 /**
  * While a Blood Mage wears the Blood Pact, they can craft items and spells of other factions, as long as M&A's tier
@@ -50,8 +49,6 @@ import java.util.UUID;
  * @author Joh0210
  */
 public class BloodPactItem extends BaseDragonMagicItem implements IFactionSpecific, ICurioItem {
-    private static final String HEALTH_MODIFIER_NAME = "Blood Pact";
-
     public BloodPactItem() {
         super(new Item.Properties().stacksTo(1).setNoRepair().rarity(Rarity.RARE));
     }
@@ -79,12 +76,12 @@ public class BloodPactItem extends BaseDragonMagicItem implements IFactionSpecif
     /**
      * Every slot gets its own modifier, so the factors of several worn pacts multiply.
      */
-    private static UUID healthModifierId(@NotNull SlotContext slotContext) {
-        return UUID.nameUUIDFromBytes(("fnc:blood_pact/" + slotContext.identifier() + "/" + slotContext.index()).getBytes(StandardCharsets.UTF_8));
+    private static ResourceLocation healthModifierId(@NotNull SlotContext slotContext) {
+        return RLoc.create("blood_pact/" + slotContext.identifier() + "/" + slotContext.index());
     }
 
     /**
-     * The modifier is maintained here instead of in {@link #getAttributeModifiers}, because it depends on the NBT of
+     * The modifier is maintained here instead of in {@link #getAttributeModifiers}, because it depends on the items of
      * the pact and on Dragon Magic, which can both change while the pact is worn.
      */
     @Override
@@ -106,14 +103,14 @@ public class BloodPactItem extends BaseDragonMagicItem implements IFactionSpecif
             return;
         }
 
-        UUID id = healthModifierId(slotContext);
+        ResourceLocation id = healthModifierId(slotContext);
         double amount = getHealthFactor(stack, this.hasDragonMagic(wearer)) - 1.0;
         AttributeModifier existing = maxHealth.getModifier(id);
-        if (existing == null || Math.abs(existing.getAmount() - amount) > 1.0E-6) {
+        if (existing == null || Math.abs(existing.amount() - amount) > 1.0E-6) {
             if (existing != null) {
                 maxHealth.removeModifier(id);
             }
-            maxHealth.addTransientModifier(new AttributeModifier(id, HEALTH_MODIFIER_NAME, amount, AttributeModifier.Operation.MULTIPLY_TOTAL));
+            maxHealth.addTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
 
         if (wearer.getHealth() > wearer.getMaxHealth()) {
@@ -140,7 +137,7 @@ public class BloodPactItem extends BaseDragonMagicItem implements IFactionSpecif
     }
 
     @Override
-    public int getUseDuration(@NotNull ItemStack stack) {
+    public int getUseDuration(@NotNull ItemStack stack, @NotNull LivingEntity entity) {
         return CommonConfig.BLOOD_PACT_BIND_DURATION.get();
     }
 
@@ -191,7 +188,7 @@ public class BloodPactItem extends BaseDragonMagicItem implements IFactionSpecif
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.fnc.blood_pact.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("item.fnc.blood_pact.usage").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("item.fnc.blood_pact.faction", factionName(BloodPactHelper.getPactFaction(stack))).withStyle(ChatFormatting.DARK_RED));

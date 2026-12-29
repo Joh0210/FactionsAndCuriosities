@@ -33,7 +33,7 @@ public class ManaBoostWildMagic extends WildMagicOtherPotionEffect {
         if(wildMagicTarget instanceof Player){
             AtomicBoolean isWizard = new AtomicBoolean(false);
 
-            wildMagicTarget.getCapability(PlayerMagicProvider.MAGIC).ifPresent(magic -> isWizard.set(magic.getMagicLevel() >= 1));
+            wildMagicTarget.getExistingData(PlayerMagicProvider.MAGIC).ifPresent(magic -> isWizard.set(magic.getMagicLevel() >= 1));
 
             if(isWizard.get()){
                 return super.canBePerformed(source, target);

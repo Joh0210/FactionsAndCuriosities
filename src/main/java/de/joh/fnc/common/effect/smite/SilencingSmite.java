@@ -17,10 +17,10 @@ public class SilencingSmite extends SmiteMobEffect {
 
     @Override
     public void performSmite(Player source, LivingEntity target, int range, int magnitude, int duration, int precision) {
-        if (target.hasEffect(EffectInit.SILENCE.get())) {
-            target.getEffect(EffectInit.SILENCE.get()).update(new MobEffectInstance(EffectInit.SILENCE.get(), duration * 20, 0, false, false, false));
+        if (target.hasEffect(EffectInit.SILENCE)) {
+            target.getEffect(EffectInit.SILENCE).update(new MobEffectInstance(EffectInit.SILENCE, duration * 20, 0, false, false, false));
         } else {
-            target.addEffect(new MobEffectInstance(EffectInit.SILENCE.get(), duration * 20, 0, false, false, false));
+            target.addEffect(new MobEffectInstance(EffectInit.SILENCE, duration * 20, 0, false, false, false));
         }
     }
 }

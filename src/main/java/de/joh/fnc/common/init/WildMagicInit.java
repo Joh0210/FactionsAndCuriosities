@@ -1,24 +1,24 @@
 package de.joh.fnc.common.init;
 
 import com.mna.effects.EffectInit;
-import de.joh.fnc.FactionsAndCuriosities;
-import de.joh.fnc.common.util.Registries;
-import de.joh.fnc.common.wildmagic.*;
-import de.joh.fnc.common.util.RLoc;
 import de.joh.fnc.api.wildmagic.WildMagic;
 import de.joh.fnc.api.wildmagic.WildMagicMCPotionEffect;
 import de.joh.fnc.api.wildmagic.WildMagicOtherPotionEffect;
+import de.joh.fnc.common.util.Registries;
+import de.joh.fnc.common.util.RLoc;
+import de.joh.fnc.common.wildmagic.*;
+import de.joh.fnc.FactionsAndCuriosities;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.RegisterEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
  * An initialization of all Wild Magics.
  * @see WildMagic
  * @author Joh0210
  */
-@Mod.EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID)
 public class WildMagicInit {
     public static WildMagic ABSORPTION_V_SELF;
     public static WildMagic ABSORPTION_V_TARGET;
@@ -134,7 +134,7 @@ public class WildMagicInit {
 
     @SubscribeEvent
     public static void register(RegisterEvent event) {
-        event.register(Registries.WILD_MAGIC.get().getRegistryKey(), (helper) -> {
+        event.register(Registries.WILD_MAGIC.key(), (helper) -> {
             helper.register(WildMagicInit.ABSORPTION_V_SELF.getRegistryName(), WildMagicInit.ABSORPTION_V_SELF);
             helper.register(WildMagicInit.ABSORPTION_V_TARGET.getRegistryName(), WildMagicInit.ABSORPTION_V_TARGET);
             helper.register(WildMagicInit.ARMORED_DIAMOND_SELF.getRegistryName(), WildMagicInit.ARMORED_DIAMOND_SELF);

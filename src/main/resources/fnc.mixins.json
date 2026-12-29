@@ -2,16 +2,14 @@
   "required": true,
   "minVersion": "0.8.5",
   "package": "de.joh.fnc.mixins",
-  "compatibilityLevel": "JAVA_17",
-  "refmap": "fnc.refmap.json",
+  "compatibilityLevel": "JAVA_21",
   "injectors": {
     "defaultRequire": 1
   },
   "client": [
     "CastingResourceMixin",
     "InscriptionTableTileMixin",
-    "ItemRendererMixin",
-    "RenderBuffersMixin"
+    "ItemRendererMixin"
   ],
   "mixins": [
     "EldrinAltarTileMixin",

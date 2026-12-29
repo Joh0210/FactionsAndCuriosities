@@ -38,10 +38,8 @@ bin/
 *.zip
 *.tar.gz
 *.rar
-# Keep the Gradle wrapper and the local libraries (Tomes And Libs, Dragon Magic and Relics) that are needed to build.
+# Keep the Gradle wrapper, it is needed to build.
 !gradle/wrapper/gradle-wrapper.jar
-!libs/tnl-*.jar
-!libs/dmnr-*.jar
 
 # Compiled classes, logs and JVM crash logs
 *.class

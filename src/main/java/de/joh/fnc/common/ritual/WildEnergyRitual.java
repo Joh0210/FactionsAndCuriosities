@@ -8,8 +8,8 @@ import de.joh.fnc.common.init.FactionInit;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 import java.util.Random;
 
@@ -24,7 +24,7 @@ public class WildEnergyRitual extends RitualEffect {
 
     @Override
     public Component canRitualStart(IRitualContext context) {
-        IPlayerProgression progression = context.getCaster().getCapability(PlayerProgressionProvider.PROGRESSION).orElse(null);
+        IPlayerProgression progression = context.getCaster().getExistingData(PlayerProgressionProvider.PROGRESSION).orElse(null);
         if (progression == null) {
             return Component.literal("Progression could not be found...this is a problem.");
         } else {
@@ -43,7 +43,7 @@ public class WildEnergyRitual extends RitualEffect {
     @Override
     protected boolean applyRitualEffect(IRitualContext context) {
         if (context.getCaster() != null) {
-            IPlayerProgression progression = context.getCaster().getCapability(PlayerProgressionProvider.PROGRESSION).orElse(null);
+            IPlayerProgression progression = context.getCaster().getExistingData(PlayerProgressionProvider.PROGRESSION).orElse(null);
             if (progression != null && progression.getTier() < 5) {
                 if (progression.getAlliedFaction() == null) {
                     progression.setAlliedFaction(FactionInit.WILD, context.getCaster());

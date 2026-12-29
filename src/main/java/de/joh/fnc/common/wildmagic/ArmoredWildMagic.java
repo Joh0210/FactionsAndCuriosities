@@ -49,7 +49,7 @@ public class ArmoredWildMagic extends WildMagicCOT {
         if(targetsCaster || (target != null && target.getLivingEntity() != null)) {
             LivingEntity entity = targetsCaster ? source : target.getLivingEntity();
             for(EquipmentSlot slot : EquipmentSlot.values()){
-                if(slot.getType() == EquipmentSlot.Type.ARMOR && entity.getItemBySlot(slot).isEmpty() && type.getItemBySlot(slot) instanceof ArmorItem armor){
+                if(slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR && entity.getItemBySlot(slot).isEmpty() && type.getItemBySlot(slot) instanceof ArmorItem armor){
                     ItemStack armorStack = new ItemStack(armor);
                     armorStack.setDamageValue(armorStack.getMaxDamage() * (random.nextInt(351) + random.nextInt(351) + 280) / 1000);
                     entity.setItemSlot(slot, armorStack);
@@ -63,7 +63,7 @@ public class ArmoredWildMagic extends WildMagicCOT {
         if(targetsCaster || (target != null && target.getLivingEntity() != null)) {
             LivingEntity entity = targetsCaster ? source : target.getLivingEntity();
             for(EquipmentSlot slot : EquipmentSlot.values()){
-               if(slot.getType() == EquipmentSlot.Type.ARMOR && entity.getItemBySlot(slot).isEmpty()){
+               if(slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR && entity.getItemBySlot(slot).isEmpty()){
                    return true;
                }
             }

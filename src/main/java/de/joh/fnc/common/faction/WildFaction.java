@@ -45,13 +45,13 @@ public class WildFaction extends BaseFaction {
 
     @Override
     public SoundEvent getRaidSound() {
-        return SFX.Event.Faction.FACTION_RAID_FEY;
+        return SFX.Event.Faction.FACTION_RAID_FEY.get();
     }
 
     @Nullable
     @Override
     public SoundEvent getHornSound() {
-        return SFX.Event.Faction.FACTION_HORN_FEY;
+        return SFX.Event.Faction.FACTION_HORN_FEY.get();
     }
 
     @Override

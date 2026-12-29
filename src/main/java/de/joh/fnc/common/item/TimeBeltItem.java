@@ -2,10 +2,11 @@ package de.joh.fnc.common.item;
 
 import com.mna.api.events.SpellCastEvent;
 import com.mna.api.faction.IFaction;
-import com.mna.api.spells.SpellPartTags;
+import com.mna.api.items.IFactionSpecific;
 import com.mna.api.spells.attributes.Attribute;
 import com.mna.api.spells.base.IModifiedSpellPart;
 import com.mna.api.spells.parts.SpellEffect;
+import com.mna.api.spells.SpellPartTags;
 import de.joh.fnc.api.event.AddSmiteEvent;
 import de.joh.fnc.common.init.FactionInit;
 import de.joh.fnc.common.init.ItemInit;
@@ -17,13 +18,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
-import com.mna.api.items.IFactionSpecific;
 import top.theillusivec4.curios.api.CuriosApi;
-
 
 import java.util.List;
 
@@ -62,7 +60,7 @@ public class TimeBeltItem extends BaseDragonMagicItem implements IFactionSpecifi
     }
 
     private static boolean isEquipped(LivingEntity entity) {
-        return !CuriosApi.getCuriosHelper().findCurios(entity, ItemInit.TIME_BELT.get()).isEmpty();
+        return !CuriosApi.getCuriosInventory(entity).map(inventory -> inventory.findFirstCurio(ItemInit.TIME_BELT.get()).isEmpty()).orElse(true);
     }
 
     public static void eventSpellCast(SpellCastEvent event) {
@@ -92,7 +90,7 @@ public class TimeBeltItem extends BaseDragonMagicItem implements IFactionSpecifi
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.fnc.time_belt.description", CommonConfig.TIME_BELT_DURATION_BOOST.get()).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
         super.appendHoverText(stack, world, tooltip, flag);

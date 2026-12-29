@@ -9,9 +9,9 @@ import de.joh.fnc.common.spell.shape.PaladinSmiteShape;
 import de.joh.fnc.common.util.CommonConfig;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.Cancelable;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.bus.api.ICancellableEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,12 +21,11 @@ import java.util.Optional;
 /**
  * This event is fired when a Smite will occur.
  * <br>If the event is canceled, the Smite will not come into effect.
- * <br><br>This event is fired on the {@link MinecraftForge#EVENT_BUS}.
+ * <br><br>This event is fired on the {@link NeoForge#EVENT_BUS}.
  * @see SmiteHelper
  * @author Joh0210
  */
-@Cancelable
-public class PerformSmiteEvent extends PlayerEvent {
+public class PerformSmiteEvent extends PlayerEvent implements ICancellableEvent {
     /**
      * List of all Smites that will be applied
      */

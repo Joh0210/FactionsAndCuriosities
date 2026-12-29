@@ -3,6 +3,7 @@ package de.joh.fnc.api.wildmagic;
 import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.targeting.SpellTarget;
 import de.joh.fnc.api.util.Quality;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -33,7 +34,7 @@ public abstract class WildMagicPotionEffect extends WildMagicCOT {
     /**
      * @return the effect that will be Applied
      */
-    public @NotNull abstract MobEffect getMobEffect();
+    public @NotNull abstract Holder<MobEffect> getMobEffect();
 
     /**
      * @param registryName ID under which the upgrade can be recognized
@@ -91,12 +92,12 @@ public abstract class WildMagicPotionEffect extends WildMagicCOT {
 
     @Override
     public @NotNull Quality getQuality(SpellPartTags componentTag) {
-        if(getMobEffect().getCategory() == MobEffectCategory.NEUTRAL){
+        if(getMobEffect().value().getCategory() == MobEffectCategory.NEUTRAL){
             return Quality.NEUTRAL;
         }
 
         if((targetsCaster || componentTag != SpellPartTags.HARMFUL)
-                == (getMobEffect().getCategory() == MobEffectCategory.HARMFUL)){
+                == (getMobEffect().value().getCategory() == MobEffectCategory.HARMFUL)){
             return extremismQuality ? Quality.VERY_BAD : Quality.BAD;
         } else {
             return extremismQuality && !extremeOnlyNotHarmful ? Quality.VERY_GOOD : Quality.GOOD;

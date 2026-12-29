@@ -69,7 +69,7 @@ public class WildDamageComponent extends SpellEffect implements IDamageComponent
 
             if((int)modificationData.getValue(Attribute.MAGNITUDE) >= 1) {
                 entity.addEffect(new MobEffectInstance(
-                        (int) modificationData.getValue(Attribute.MAGNITUDE) >= 2 ? EffectInit.BAD_WILD_MAGIC.get() : EffectInit.WILD_MAGIC.get(),
+                        (int) modificationData.getValue(Attribute.MAGNITUDE) >= 2 ? EffectInit.BAD_WILD_MAGIC : EffectInit.WILD_MAGIC,
                         (int) modificationData.getValue(Attribute.DURATION) * 20,
                         Math.max((int) modificationData.getValue(Attribute.MAGNITUDE) - 2, 0)));
             }
@@ -91,7 +91,7 @@ public class WildDamageComponent extends SpellEffect implements IDamageComponent
 
     @Override
     public SoundEvent SoundEffect() {
-        return SFX.Spell.Impact.Single.EARTH;
+        return SFX.Spell.Impact.Single.EARTH.get();
     }
 
     @Override

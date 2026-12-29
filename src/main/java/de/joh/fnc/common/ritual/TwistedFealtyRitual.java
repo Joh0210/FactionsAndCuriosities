@@ -21,7 +21,7 @@ public class TwistedFealtyRitual extends RitualEffect {
     }
 
     public Component canRitualStart(IRitualContext context) {
-        IPlayerProgression progression = (IPlayerProgression)context.getCaster().getCapability(PlayerProgressionProvider.PROGRESSION).orElse(null);
+        IPlayerProgression progression = (IPlayerProgression)context.getCaster().getExistingData(PlayerProgressionProvider.PROGRESSION).orElse(null);
         if (progression == null) {
             return Component.literal("Progression could not be found...this is a problem.");
         } else {
@@ -31,8 +31,8 @@ public class TwistedFealtyRitual extends RitualEffect {
 
     protected boolean applyRitualEffect(IRitualContext context) {
         if (context.getCaster() != null && context.getCaster().getUUID() != null) {
-            IPlayerProgression progression = context.getCaster().getCapability(PlayerProgressionProvider.PROGRESSION).orElse(null);
-            IPlayerMagic magic = context.getCaster().getCapability(PlayerMagicProvider.MAGIC).orElse(null);
+            IPlayerProgression progression = context.getCaster().getExistingData(PlayerProgressionProvider.PROGRESSION).orElse(null);
+            IPlayerMagic magic = context.getCaster().getExistingData(PlayerMagicProvider.MAGIC).orElse(null);
             if (progression != null && magic != null) {
                 if (progression != null && progression.hasAlliedFaction() && progression.getAlliedFaction() != FactionInit.PALADIN) {
                     context.getCaster().sendSystemMessage(Component.translatable("ritual.fnc.twisted_fealty.wrong_faction"));

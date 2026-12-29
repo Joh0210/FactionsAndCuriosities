@@ -27,8 +27,8 @@ public class PostponementSpellEffect extends SpellEffect {
     }
 
     public ComponentApplicationResult ApplyEffect(SpellSource source, SpellTarget target, IModifiedSpellPart<SpellEffect> modificationData, SpellContext context) {
-        if (target.isLivingEntity() && target.getLivingEntity().getEffect(EffectInit.CHRONO_EXHAUSTION.get()) == null && target.getLivingEntity().getEffect(EffectInit.CHRONO_ANCHOR.get()) == null) {
-            target.getLivingEntity().addEffect(new MobEffectInstance(de.joh.fnc.common.init.EffectInit.POSTPONEMENT.get(), (int)modificationData.getValue(Attribute.DURATION) * 20, 0, false, false));
+        if (target.isLivingEntity() && target.getLivingEntity().getEffect(EffectInit.CHRONO_EXHAUSTION) == null && target.getLivingEntity().getEffect(EffectInit.CHRONO_ANCHOR) == null) {
+            target.getLivingEntity().addEffect(new MobEffectInstance(de.joh.fnc.common.init.EffectInit.POSTPONEMENT, (int)modificationData.getValue(Attribute.DURATION) * 20, 0, false, false));
             return ComponentApplicationResult.SUCCESS;
         } else {
             return ComponentApplicationResult.FAIL;
@@ -36,7 +36,7 @@ public class PostponementSpellEffect extends SpellEffect {
     }
 
     public SoundEvent SoundEffect() {
-        return SFX.Spell.Buff.BLOOD;
+        return SFX.Spell.Buff.BLOOD.get();
     }
 
     @Override

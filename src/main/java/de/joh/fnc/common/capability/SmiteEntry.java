@@ -3,7 +3,7 @@ package de.joh.fnc.common.capability;
 import de.joh.fnc.api.smite.SmiteMobEffect;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 /**
  * List Entry for managing the active Smites of a Player
@@ -29,7 +29,7 @@ public class SmiteEntry {
     }
 
     public SmiteEntry(CompoundTag nbt) throws IllegalArgumentException {
-        if (nbt.contains("smite") && nbt.contains("damage") && nbt.contains("range") && nbt.contains("magnitude") && nbt.contains("duration") && nbt.contains("precision") && ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation(nbt.getString("smite"))) instanceof SmiteMobEffect smiteEffect) {
+        if (nbt.contains("smite") && nbt.contains("damage") && nbt.contains("range") && nbt.contains("magnitude") && nbt.contains("duration") && nbt.contains("precision") && BuiltInRegistries.MOB_EFFECT.get(ResourceLocation.parse(nbt.getString("smite"))) instanceof SmiteMobEffect smiteEffect) {
             this.smite = smiteEffect;
             this.damage = nbt.getInt("damage");
             this.range = nbt.getInt("range");
@@ -44,7 +44,7 @@ public class SmiteEntry {
     public CompoundTag saveNBT() throws IllegalArgumentException {
         CompoundTag nbt = new CompoundTag();
 
-        ResourceLocation rLoc = ForgeRegistries.MOB_EFFECTS.getKey(smite);
+        ResourceLocation rLoc = BuiltInRegistries.MOB_EFFECT.getKey(smite);
         if(rLoc == null){
             throw new IllegalArgumentException("The SmiteEffect does not have a registryName");
         }

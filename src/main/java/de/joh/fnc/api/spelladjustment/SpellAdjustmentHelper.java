@@ -2,13 +2,13 @@ package de.joh.fnc.api.spelladjustment;
 
 import com.mna.api.events.SpellCastEvent;
 import com.mna.api.spells.base.ISpellDefinition;
-import de.joh.fnc.FactionsAndCuriosities;
 import de.joh.fnc.api.event.PerformSpellAdjustmentEvent;
 import de.joh.fnc.api.wildmagic.WildMagicHelper;
 import de.joh.fnc.common.util.Registries;
+import de.joh.fnc.FactionsAndCuriosities;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.MinecraftForge;
+import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -33,7 +33,7 @@ public class SpellAdjustmentHelper {
      */
     public static SpellAdjustment[] getAllSpellAdjustment(){
         if(allSpellAdjustment == null){
-            allSpellAdjustment = Registries.SPELL_ADJUSTMENTS.get().getValues().toArray(new SpellAdjustment[0]);
+            allSpellAdjustment = Registries.SPELL_ADJUSTMENTS.stream().toArray(SpellAdjustment[]::new);
         }
 
         return allSpellAdjustment;
@@ -98,14 +98,14 @@ public class SpellAdjustmentHelper {
     }
 
     /**
-     * Performs the given Spell Adjustment, and posts the PerformSpellAdjustmentEvent on the Forge Event-Bus,
+     * Performs the given Spell Adjustment, and posts the PerformSpellAdjustmentEvent on the NeoForge Event-Bus,
      * which could be canceled, so the Wild Magic will not be performed
      * @return false if canceled or if it could not be performed
      */
     public static boolean performSpellAdjustment(@NotNull SpellAdjustment spellAdjustment, @NotNull SpellCastEvent spellCastEvent){
         if(spellAdjustment.canBePerformed(spellCastEvent) && spellCastEvent.getSource().getCaster() instanceof Player){
             PerformSpellAdjustmentEvent event = new PerformSpellAdjustmentEvent(spellAdjustment, spellCastEvent, (Player) spellCastEvent.getSource().getCaster(), spellCastEvent.getSpell().getComponent(0).getPart().getUseTag());
-            MinecraftForge.EVENT_BUS.post(event);
+            NeoForge.EVENT_BUS.post(event);
             if(event.isCanceled()) {
                 return false;
             }

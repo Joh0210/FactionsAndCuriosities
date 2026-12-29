@@ -3,11 +3,12 @@ package de.joh.fnc.common.wildmagic;
 import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.targeting.SpellTarget;
 import com.mna.capabilities.playerdata.magic.PlayerMagicProvider;
-import de.joh.fnc.common.init.EffectInit;
-import de.joh.fnc.common.effect.beneficial.MaximizedMobEffect;
-import de.joh.fnc.common.event.MagicEventHandler;
 import de.joh.fnc.api.util.Quality;
 import de.joh.fnc.api.wildmagic.WildMagicPotionEffect;
+import de.joh.fnc.common.effect.beneficial.MaximizedMobEffect;
+import de.joh.fnc.common.event.MagicEventHandler;
+import de.joh.fnc.common.init.EffectInit;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;
@@ -44,7 +45,7 @@ public class MaximizeWildMagic extends WildMagicPotionEffect {
         if(wildMagicTarget instanceof Player){
             AtomicBoolean isWizard = new AtomicBoolean(false);
 
-            wildMagicTarget.getCapability(PlayerMagicProvider.MAGIC).ifPresent(magic -> isWizard.set(magic.getMagicLevel() >= 1));
+            wildMagicTarget.getExistingData(PlayerMagicProvider.MAGIC).ifPresent(magic -> isWizard.set(magic.getMagicLevel() >= 1));
 
             if(isWizard.get()){
                 return super.canBePerformed(source, target);
@@ -63,8 +64,8 @@ public class MaximizeWildMagic extends WildMagicPotionEffect {
     }
 
     @Override
-    public @NotNull MobEffect getMobEffect() {
-        return EffectInit.MAXIMIZED.get();
+    public @NotNull Holder<MobEffect> getMobEffect() {
+        return EffectInit.MAXIMIZED;
     }
 
 

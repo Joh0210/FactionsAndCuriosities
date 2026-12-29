@@ -11,13 +11,13 @@ import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.data.event.GatherDataEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -28,7 +28,7 @@ import java.util.stream.Stream;
 /**
  * @author Joh0210
  */
-@Mod.EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID)
 public class DataGenerators {
     /**
      * Whether the thread that ends the JVM after the data generation was already started
@@ -51,8 +51,9 @@ public class DataGenerators {
         ModBlockTagsProvider blockTags = generator.addProvider(event.includeServer(), new ModBlockTagsProvider(output, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeServer(), new ModItemTagsProvider(output, lookupProvider, blockTags.contentsGetter(), existingFileHelper));
         generator.addProvider(event.includeServer(), new ModDamageTypeTagsProvider(output, lookupProvider, existingFileHelper));
+        generator.addProvider(event.includeServer(), new ModEnchantmentTagsProvider(output, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeServer(), new ModEntityTypeTagsProvider(output, lookupProvider, existingFileHelper));
-        generator.addProvider(event.includeServer(), new ModRecipeProvider(output, existingFileHelper));
+        generator.addProvider(event.includeServer(), new ModRecipeProvider(output, lookupProvider, existingFileHelper));
     }
 
     /**
@@ -99,12 +100,18 @@ public class DataGenerators {
         return List.of(ItemInit.ITEMS);
     }
 
-    static Stream<RegistryObject<Item>> itemEntries() {
-        return itemRegisters().stream().flatMap(register -> register.getEntries().stream());
+    static Stream<DeferredHolder<Item, Item>> itemEntries() {
+        return itemRegisters().stream().flatMap(DataGenerators::entries);
+    }
+
+    // The holder is only read, so the exact type of the entry does not matter
+    @SuppressWarnings("unchecked")
+    private static <T> Stream<DeferredHolder<T, T>> entries(DeferredRegister<T> register) {
+        return register.getEntries().stream().map(entry -> (DeferredHolder<T, T>) entry);
     }
 
     /**
-     * Forge fires the GatherDataEvent for every loaded mod, also when another mod's data is generated (e.g. an addon
+     * NeoForge fires the GatherDataEvent for every loaded mod, also when another mod's data is generated (e.g. an addon
      * with this mod in its development runs), and the event does not tell whose data is generated. Only the providers
      * of the generated mods run, so the checks are a provider instead of being part of the event handler.
      */
@@ -117,7 +124,7 @@ public class DataGenerators {
                 }
             }
             DataGenValidation.validateRegisters(FactionsAndCuriosities.MOD_ID, "DataGenerators.itemRegisters()",
-                    ForgeRegistries.ITEMS.getKeys(), itemEntries());
+                    BuiltInRegistries.ITEM.keySet(), itemEntries());
             return CompletableFuture.completedFuture(null);
         }
 

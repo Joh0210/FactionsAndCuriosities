@@ -15,9 +15,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -54,7 +54,7 @@ public class HeavyWeaponRingItem extends ChargeableDragonMagicItem implements IP
         return FactionInit.PALADIN;
     }
 
-    public static void eventHeavyWeapon(LivingHurtEvent event) {
+    public static void eventHeavyWeapon(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof Player attacker)) return;
         if (attacker.level().isClientSide()) return;
 
@@ -87,7 +87,7 @@ public class HeavyWeaponRingItem extends ChargeableDragonMagicItem implements IP
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable(major? "item.fnc.heavy_weapon_ring_greater.description":"item.fnc.heavy_weapon_ring.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
         super.appendHoverText(stack, world, tooltip, flag);

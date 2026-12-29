@@ -8,15 +8,13 @@ import de.joh.fnc.common.util.CommonConfig;
 import de.joh.tnl.api.item.BaseDragonMagicItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.theillusivec4.curios.api.SlotContext;
@@ -78,7 +76,7 @@ public class LuckyHorseshoeItem extends BaseDragonMagicItem implements IFactionS
     }
 
     @Override
-    public int getLootingLevel(SlotContext slotContext, DamageSource source, LivingEntity target, int baseLooting, ItemStack stack) {
+    public int getLootingLevel(SlotContext slotContext, @Nullable LootContext lootContext, ItemStack stack) {
         return getBonusLevel(slotContext.entity());
     }
 
@@ -89,7 +87,7 @@ public class LuckyHorseshoeItem extends BaseDragonMagicItem implements IFactionS
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.fnc.lucky_horseshoe.description",
                 CommonConfig.LUCKY_HORSESHOE_BASE_BONUS.get(),
                 CommonConfig.LUCKY_HORSESHOE_LUCK_PER_LEVEL.get(),

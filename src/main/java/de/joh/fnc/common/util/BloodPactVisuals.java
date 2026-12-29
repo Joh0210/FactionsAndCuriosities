@@ -16,12 +16,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterRenderBuffersEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -32,8 +33,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Client-only rendering of pact items (see {@link BloodPactHelper}), used by {@code ItemRendererMixin} and
- * {@code RenderBuffersMixin}:
+ * Client-only rendering of pact items (see {@link BloodPactHelper}), used by {@code ItemRendererMixin}:
  * <br>- active pact items get an animated blood-red glint instead of the enchantment glint;
  * <br>- inactive pact items (orphaned, or their pact is not worn) get no glint and are tinted deep red.
  * <br>The state is computed for the local player. Items held by other entities are rendered as usual, because the
@@ -131,7 +131,7 @@ public class BloodPactVisuals {
     @NotNull
     public static RenderType glintType(@NotNull RenderCall call) {
         if (call.direct) {
-            return call.item ? Types.BLOOD_GLINT_DIRECT : Types.BLOOD_ENTITY_GLINT_DIRECT;
+            return call.item ? Types.BLOOD_GLINT : Types.BLOOD_ENTITY_GLINT_DIRECT;
         }
         if (Minecraft.useShaderTransparency() && call.renderType == Sheets.translucentItemSheet()) {
             return Types.BLOOD_GLINT_TRANSLUCENT;
@@ -143,7 +143,7 @@ public class BloodPactVisuals {
      * @return All glint render types, they need fixed buffers like the vanilla glints
      */
     public static List<RenderType> glintTypes() {
-        return List.of(Types.BLOOD_GLINT_TRANSLUCENT, Types.BLOOD_GLINT, Types.BLOOD_GLINT_DIRECT, Types.BLOOD_ENTITY_GLINT, Types.BLOOD_ENTITY_GLINT_DIRECT);
+        return List.of(Types.BLOOD_GLINT_TRANSLUCENT, Types.BLOOD_GLINT, Types.BLOOD_ENTITY_GLINT, Types.BLOOD_ENTITY_GLINT_DIRECT);
     }
 
     /**
@@ -155,7 +155,6 @@ public class BloodPactVisuals {
 
         static final RenderType BLOOD_GLINT_TRANSLUCENT = glint("blood_pact_glint_translucent", RENDERTYPE_GLINT_TRANSLUCENT_SHADER, GLINT_TEXTURING, true);
         static final RenderType BLOOD_GLINT = glint("blood_pact_glint", RENDERTYPE_GLINT_SHADER, GLINT_TEXTURING, false);
-        static final RenderType BLOOD_GLINT_DIRECT = glint("blood_pact_glint_direct", RENDERTYPE_GLINT_DIRECT_SHADER, GLINT_TEXTURING, false);
         static final RenderType BLOOD_ENTITY_GLINT = glint("blood_pact_entity_glint", RENDERTYPE_ENTITY_GLINT_SHADER, ENTITY_GLINT_TEXTURING, true);
         static final RenderType BLOOD_ENTITY_GLINT_DIRECT = glint("blood_pact_entity_glint_direct", RENDERTYPE_ENTITY_GLINT_DIRECT_SHADER, ENTITY_GLINT_TEXTURING, false);
 
@@ -175,7 +174,7 @@ public class BloodPactVisuals {
             if (itemEntityTarget) {
                 builder.setOutputState(ITEM_ENTITY_TARGET);
             }
-            return create(FactionsAndCuriosities.MOD_ID + ":" + name, DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS, 256, false, false, builder.createCompositeState(false));
+            return create(FactionsAndCuriosities.MOD_ID + ":" + name, DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS, 1536, false, false, builder.createCompositeState(false));
         }
     }
 
@@ -190,71 +189,59 @@ public class BloodPactVisuals {
         }
 
         @Override
-        public void vertex(float x, float y, float z, float red, float green, float blue, float alpha, float texU, float texV, int overlayUV, int lightmapUV, float normalX, float normalY, float normalZ) {
-            delegate.vertex(x, y, z, red * TINT_RED, green * TINT_GREEN, blue * TINT_BLUE, alpha, texU, texV, overlayUV, lightmapUV, normalX, normalY, normalZ);
-        }
-
-        @Override
-        public @NotNull VertexConsumer vertex(double x, double y, double z) {
-            delegate.vertex(x, y, z);
+        public @NotNull VertexConsumer addVertex(float x, float y, float z) {
+            delegate.addVertex(x, y, z);
             return this;
         }
 
         @Override
-        public @NotNull VertexConsumer color(int red, int green, int blue, int alpha) {
-            delegate.color((int) (red * TINT_RED), (int) (green * TINT_GREEN), (int) (blue * TINT_BLUE), alpha);
+        public @NotNull VertexConsumer setColor(int red, int green, int blue, int alpha) {
+            delegate.setColor((int) (red * TINT_RED), (int) (green * TINT_GREEN), (int) (blue * TINT_BLUE), alpha);
             return this;
         }
 
         @Override
-        public @NotNull VertexConsumer uv(float u, float v) {
-            delegate.uv(u, v);
+        public @NotNull VertexConsumer setUv(float u, float v) {
+            delegate.setUv(u, v);
             return this;
         }
 
         @Override
-        public @NotNull VertexConsumer overlayCoords(int u, int v) {
-            delegate.overlayCoords(u, v);
+        public @NotNull VertexConsumer setUv1(int u, int v) {
+            delegate.setUv1(u, v);
             return this;
         }
 
         @Override
-        public @NotNull VertexConsumer uv2(int u, int v) {
-            delegate.uv2(u, v);
+        public @NotNull VertexConsumer setUv2(int u, int v) {
+            delegate.setUv2(u, v);
             return this;
         }
 
         @Override
-        public @NotNull VertexConsumer normal(float x, float y, float z) {
-            delegate.normal(x, y, z);
+        public @NotNull VertexConsumer setNormal(float x, float y, float z) {
+            delegate.setNormal(x, y, z);
             return this;
-        }
-
-        @Override
-        public void endVertex() {
-            delegate.endVertex();
-        }
-
-        @Override
-        public void defaultColor(int red, int green, int blue, int alpha) {
-            delegate.defaultColor((int) (red * TINT_RED), (int) (green * TINT_GREEN), (int) (blue * TINT_BLUE), alpha);
-        }
-
-        @Override
-        public void unsetDefaultColor() {
-            delegate.unsetDefaultColor();
         }
     }
 
     /**
-     * Client events: cache reset and tooltips of pact items
+     * Client events: cache reset, render buffers and tooltips of pact items
      */
-    @Mod.EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+    @EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, value = Dist.CLIENT)
     public static class Events {
         @SubscribeEvent
-        public static void onClientTick(TickEvent.ClientTickEvent event) {
-            if (event.phase == TickEvent.Phase.END) {
-                CACHE.clear();
+        public static void onClientTick(ClientTickEvent.Post event) {
+            CACHE.clear();
+        }
+
+        /**
+         * The glint is drawn into the same vertices as the item, which only works if both render types have a fixed buffer.
+         */
+        @SubscribeEvent
+        public static void onRegisterRenderBuffers(RegisterRenderBuffersEvent event) {
+            for (RenderType type : glintTypes()) {
+                event.registerRenderBuffer(type);
             }
         }
 

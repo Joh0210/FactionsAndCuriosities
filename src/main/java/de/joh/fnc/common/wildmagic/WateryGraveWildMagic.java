@@ -2,10 +2,10 @@ package de.joh.fnc.common.wildmagic;
 
 import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.targeting.SpellTarget;
-
 import com.mna.effects.EffectInit;
 import de.joh.fnc.api.util.Quality;
 import de.joh.fnc.api.wildmagic.WildMagicPotionEffect;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -26,7 +26,7 @@ public class WateryGraveWildMagic extends WildMagicPotionEffect {
     @Override
     public @NotNull Quality getQuality(SpellPartTags componentTag) {
         if((targetsCaster || componentTag != SpellPartTags.HARMFUL)
-                == (getMobEffect().getCategory() == MobEffectCategory.HARMFUL)){
+                == (getMobEffect().value().getCategory() == MobEffectCategory.HARMFUL)){
             return Quality.VERY_BAD;
         } else {
             return Quality.GOOD;
@@ -34,8 +34,8 @@ public class WateryGraveWildMagic extends WildMagicPotionEffect {
     }
 
     @Override
-    public @NotNull MobEffect getMobEffect() {
-        return EffectInit.WATERY_GRAVE.get();
+    public @NotNull Holder<MobEffect> getMobEffect() {
+        return EffectInit.WATERY_GRAVE;
     }
 
     @Override

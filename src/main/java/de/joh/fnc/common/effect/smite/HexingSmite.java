@@ -20,10 +20,10 @@ public class HexingSmite extends SmiteMobEffect {
 
     @Override
     public void performSmite(Player source, LivingEntity target, int range, int magnitude, int duration, int precision) {
-        if (target.hasEffect(EffectInit.HEX.get()) && target.getEffect(EffectInit.HEX.get()).getAmplifier() >= magnitude - 1) {
-            target.getEffect(EffectInit.HEX.get()).update(new MobEffectInstance(EffectInit.HEX.get(), duration * 20, magnitude-1, false, false, false));
+        if (target.hasEffect(EffectInit.HEX) && target.getEffect(EffectInit.HEX).getAmplifier() >= magnitude - 1) {
+            target.getEffect(EffectInit.HEX).update(new MobEffectInstance(EffectInit.HEX, duration * 20, magnitude-1, false, false, false));
         } else {
-            target.addEffect(new MobEffectInstance(EffectInit.HEX.get(), duration * 20, magnitude-1, false, false, false));
+            target.addEffect(new MobEffectInstance(EffectInit.HEX, duration * 20, magnitude-1, false, false, false));
         }
     }
 }

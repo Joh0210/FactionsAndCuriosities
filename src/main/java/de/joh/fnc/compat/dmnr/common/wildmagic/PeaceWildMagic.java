@@ -21,7 +21,7 @@ public class PeaceWildMagic extends WildMagicOtherPotionEffect {
 
     @Override
     public boolean canBePerformed(@NotNull LivingEntity source, @Nullable SpellTarget target) {
-        if(source.hasEffect(EffectInit.BROKEN_PEACE_EFFECT.get())){
+        if(source.hasEffect(EffectInit.BROKEN_PEACE_EFFECT)){
             return false;
         }
 

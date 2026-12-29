@@ -4,15 +4,14 @@ import de.joh.dmnr.DragonMagicAndRelics;
 import de.joh.fnc.compat.AddonCompatibleMod;
 import de.joh.fnc.compat.dmnr.common.init.AddonDmnrWildMagicInit;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.bus.api.IEventBus;
 
 public class AddonDmnr extends AddonCompatibleMod {
     public static final String MOD_ID = DragonMagicAndRelics.MOD_ID;
 
     public static ResourceLocation rl(String path)
     {
-        return new ResourceLocation(MOD_ID, path);
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 
     @Override
@@ -22,9 +21,8 @@ public class AddonDmnr extends AddonCompatibleMod {
     }
 
     @Override
-    protected void onLoad()
+    protected void onLoad(IEventBus modEventBus)
     {
-        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
-        modBus.register(AddonDmnrWildMagicInit.class);
+        modEventBus.register(AddonDmnrWildMagicInit.class);
     }
 }

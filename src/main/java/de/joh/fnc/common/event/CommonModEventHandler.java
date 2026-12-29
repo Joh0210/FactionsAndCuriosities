@@ -8,10 +8,10 @@ import de.joh.fnc.api.util.AttributeInit;
 import de.joh.fnc.common.init.FactionInit;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 
 import java.util.HashMap;
 
@@ -19,7 +19,7 @@ import java.util.HashMap;
  * Handler for Mod-Events that take place on the Server and Client
  * @author Joh0210
  */
-@Mod.EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID)
 public class CommonModEventHandler {
     /**
      * Sets the Faction Raid Mobs for Paladins and Wild Mages
@@ -78,7 +78,7 @@ public class CommonModEventHandler {
     @SubscribeEvent
     public static void onEntityAttributeModification(final EntityAttributeModificationEvent event){
         for(EntityType<? extends LivingEntity> entityType : event.getTypes()){
-            event.add(entityType, AttributeInit.WILD_MAGIC_LUCK.get());
+            event.add(entityType, AttributeInit.WILD_MAGIC_LUCK);
         }
     }
 }

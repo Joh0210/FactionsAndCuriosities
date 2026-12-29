@@ -14,7 +14,7 @@ import com.mna.api.spells.targeting.SpellSource;
 import com.mna.api.spells.targeting.SpellTarget;
 import com.mna.spells.SpellCaster;
 import de.joh.fnc.api.event.AddSmiteEvent;
-import de.joh.fnc.common.capability.PlayerCapabilityProvider;
+import de.joh.fnc.common.init.AttachmentInit;
 import de.joh.fnc.common.init.EffectInit;
 import de.joh.fnc.common.init.FactionInit;
 import net.minecraft.resources.ResourceLocation;
@@ -23,7 +23,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.MinecraftForge;
+import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
@@ -31,7 +31,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
 /**
@@ -46,10 +45,10 @@ public class CounterAttackShape extends Shape {
     public List<SpellTarget> Target(SpellSource source, Level world, IModifiedSpellPart<Shape> modificationData, ISpellDefinition recipe) {
         if (source.getPlayer() != null) {
             AddSmiteEvent event = new AddSmiteEvent(source.getPlayer());
-            MinecraftForge.EVENT_BUS.post(event);
+            NeoForge.EVENT_BUS.post(event);
             if (!event.isCanceled()) {
-                source.getPlayer().addEffect(new MobEffectInstance(EffectInit.COUNTER_ATTACK.get(), (int) modificationData.getValue(Attribute.DURATION) * 20, (int) modificationData.getValue(Attribute.MAGNITUDE)-1));
-                source.getPlayer().getCapability(PlayerCapabilityProvider.PLAYER_SMITE).ifPresent(smiteCapability -> smiteCapability.addCounterAttackFromShape(recipe));
+                source.getPlayer().addEffect(new MobEffectInstance(EffectInit.COUNTER_ATTACK, (int) modificationData.getValue(Attribute.DURATION) * 20, (int) modificationData.getValue(Attribute.MAGNITUDE)-1));
+                source.getPlayer().getData(AttachmentInit.PLAYER_SMITE).addCounterAttackFromShape(recipe);
 
                 return List.of(new SpellTarget(source.getCaster()));
             }
@@ -83,24 +82,21 @@ public class CounterAttackShape extends Shape {
     }
 
     public static void applyCounterAttack(@NotNull Player source, @Nullable LivingEntity attacker){
-        MobEffectInstance effect = source.getEffect(EffectInit.COUNTER_ATTACK.get());
+        MobEffectInstance effect = source.getEffect(EffectInit.COUNTER_ATTACK);
         if(effect != null && attacker != null) {
-            AtomicReference<ISpellDefinition> counterAttack = new AtomicReference<>();
-            source.getCapability(PlayerCapabilityProvider.PLAYER_SMITE).ifPresent(smiteCapability -> {
-                counterAttack.set(smiteCapability.getCounterAttackFromShape());
-            });
+            ISpellDefinition counterAttack = source.getData(AttachmentInit.PLAYER_SMITE).getCounterAttackFromShape();
 
-            if(counterAttack.get() != null && counterAttack.get().isValid() && !source.level().isClientSide) {
+            if(counterAttack != null && counterAttack.isValid() && !source.level().isClientSide) {
                 SpellSource spellSource = new SpellSource(source, InteractionHand.MAIN_HAND);
                 HashMap<SpellEffect, ComponentApplicationResult> results = new HashMap<>();
 
-                if (attacker instanceof ISpellInteractibleEntity && ((ISpellInteractibleEntity<?>) attacker).onShapeTarget(counterAttack.get(), spellSource)) {
+                if (attacker instanceof ISpellInteractibleEntity && ((ISpellInteractibleEntity<?>) attacker).onShapeTarget(counterAttack, spellSource)) {
                     return;
                 }
 
-                SpellContext context = new SpellContext(source.level(), counterAttack.get());
-                if (counterAttack.get().getComponents().stream().anyMatch((c) -> c.getPart().targetsEntities())) {
-                    HashMap<SpellEffect, ComponentApplicationResult> loopRes = SpellCaster.ApplyComponents(counterAttack.get(), spellSource, new SpellTarget(attacker), context);
+                SpellContext context = new SpellContext(source.level(), counterAttack);
+                if (counterAttack.getComponents().stream().anyMatch((c) -> c.getPart().targetsEntities())) {
+                    HashMap<SpellEffect, ComponentApplicationResult> loopRes = SpellCaster.ApplyComponents(counterAttack, spellSource, new SpellTarget(attacker), context);
                     SpellCaster.mergeComponentResults(results, loopRes);
                 }
 
@@ -115,10 +111,10 @@ public class CounterAttackShape extends Shape {
                 int amplifier = effect.getAmplifier();
                 int duration = effect.getDuration();
 
-                source.removeEffect(EffectInit.COUNTER_ATTACK.get());
+                source.removeEffect(EffectInit.COUNTER_ATTACK);
                 if(amplifier > 0) {
-                    source.addEffect(new MobEffectInstance(EffectInit.COUNTER_ATTACK.get(), duration, amplifier-1));
-                    source.getCapability(PlayerCapabilityProvider.PLAYER_SMITE).ifPresent(smiteCapability -> smiteCapability.addCounterAttackFromShape(counterAttack.get()));
+                    source.addEffect(new MobEffectInstance(EffectInit.COUNTER_ATTACK, duration, amplifier-1));
+                    source.getData(AttachmentInit.PLAYER_SMITE).addCounterAttackFromShape(counterAttack);
                 }
             }
         }

@@ -2,17 +2,18 @@ package de.joh.fnc.common.spell.component;
 
 import com.mna.api.affinity.Affinity;
 import com.mna.api.faction.IFaction;
-import com.mna.api.spells.ComponentApplicationResult;
-import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.attributes.Attribute;
 import com.mna.api.spells.attributes.AttributeValuePair;
 import com.mna.api.spells.base.IModifiedSpellPart;
+import com.mna.api.spells.ComponentApplicationResult;
 import com.mna.api.spells.parts.SpellEffect;
+import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.targeting.SpellContext;
 import com.mna.api.spells.targeting.SpellSource;
 import com.mna.api.spells.targeting.SpellTarget;
 import com.mna.spells.components.PotionEffectComponent;
-import de.joh.fnc.common.capability.GamblerBlowCapabilityProvider;
+import de.joh.fnc.common.capability.GamblerBlowCapability;
+import de.joh.fnc.common.init.AttachmentInit;
 import de.joh.fnc.common.init.EffectInit;
 import de.joh.fnc.common.init.FactionInit;
 import net.minecraft.resources.ResourceLocation;
@@ -29,13 +30,12 @@ public class GamblersBlowComponent extends PotionEffectComponent {
     public ComponentApplicationResult ApplyEffect(SpellSource source, SpellTarget target, IModifiedSpellPart<SpellEffect> modificationData, SpellContext context) {
         if (target.isLivingEntity()) {
             int precision = (int) modificationData.getValue(Attribute.PRECISION);
-            target.getLivingEntity().getCapability(GamblerBlowCapabilityProvider.GAMBLER_BLOW).ifPresent(gamblerBlowCapability -> {
-                if (isDefense) {
-                    gamblerBlowCapability.setDefensivePrecision(precision);
-                } else {
-                    gamblerBlowCapability.setOffensivePrecision(precision);
-                }
-            });
+            GamblerBlowCapability gamblerBlowCapability = target.getLivingEntity().getData(AttachmentInit.GAMBLER_BLOW);
+            if (isDefense) {
+                gamblerBlowCapability.setDefensivePrecision(precision);
+            } else {
+                gamblerBlowCapability.setOffensivePrecision(precision);
+            }
         }
 
         return super.ApplyEffect(source, target, modificationData, context);

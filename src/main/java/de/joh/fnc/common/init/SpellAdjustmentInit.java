@@ -1,20 +1,20 @@
 package de.joh.fnc.common.init;
 
-import de.joh.fnc.FactionsAndCuriosities;
 import de.joh.fnc.api.spelladjustment.SpellAdjustment;
 import de.joh.fnc.common.spelladjustment.*;
-import de.joh.fnc.common.util.RLoc;
 import de.joh.fnc.common.util.Registries;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.RegisterEvent;
+import de.joh.fnc.common.util.RLoc;
+import de.joh.fnc.FactionsAndCuriosities;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
  * An initialization of all Wild Magics.
  * @see SpellAdjustment
  * @author Joh0210
  */
-@Mod.EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID)
 public class SpellAdjustmentInit {
     public static SpellAdjustment CANCEL;
     public static SpellAdjustment EMPOWERED_I;
@@ -32,7 +32,7 @@ public class SpellAdjustmentInit {
 
     @SubscribeEvent
     public static void register(RegisterEvent event) {
-        event.register(Registries.SPELL_ADJUSTMENTS.get().getRegistryKey(), (helper) -> {
+        event.register(Registries.SPELL_ADJUSTMENTS.key(), (helper) -> {
             helper.register(SpellAdjustmentInit.CANCEL.getRegistryName(), SpellAdjustmentInit.CANCEL);
             helper.register(SpellAdjustmentInit.EMPOWERED_I.getRegistryName(), SpellAdjustmentInit.EMPOWERED_I);
             helper.register(SpellAdjustmentInit.EMPOWERED_II.getRegistryName(), SpellAdjustmentInit.EMPOWERED_II);

@@ -3,38 +3,36 @@ package de.joh.fnc.common.util;
 import de.joh.fnc.FactionsAndCuriosities;
 import de.joh.fnc.api.spelladjustment.SpellAdjustment;
 import de.joh.fnc.api.wildmagic.WildMagic;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.IForgeRegistry;
-import net.minecraftforge.registries.NewRegistryEvent;
-import net.minecraftforge.registries.RegistryBuilder;
-
-import java.util.function.Supplier;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.NewRegistryEvent;
+import net.neoforged.neoforge.registries.RegistryBuilder;
 
 /**
  * Initialization of the registers of this mod
  * @author Joh0210
  */
-@Mod.EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID)
 public class Registries {
     /**
      * Register for all Wild Magic Effects
      */
-    public static Supplier<IForgeRegistry<WildMagic>> WILD_MAGIC;
+    public static final Registry<WildMagic> WILD_MAGIC = create("wildmagic");
 
     /**
      * Register for all Random Spell Adjustments
      */
-    public static Supplier<IForgeRegistry<SpellAdjustment>> SPELL_ADJUSTMENTS;
+    public static final Registry<SpellAdjustment> SPELL_ADJUSTMENTS = create("spelladjustment");
+
+    private static <T> Registry<T> create(String name) {
+        return new RegistryBuilder<>(ResourceKey.<T>createRegistryKey(RLoc.create(name))).create();
+    }
 
     @SubscribeEvent
     public static void RegisterRegistries(NewRegistryEvent event) {
-        RegistryBuilder<SpellAdjustment> spellAdjustment = new RegistryBuilder<>();
-        spellAdjustment.setName(RLoc.create("spelladjustment")).set((key, isNetwork) -> SpellAdjustment.INSTANCE).disableSaving().allowModification();
-        SPELL_ADJUSTMENTS = event.create(spellAdjustment);
-
-        RegistryBuilder<WildMagic> wildMagic = new RegistryBuilder<>();
-        wildMagic.setName(RLoc.create("wildmagic")).set((key, isNetwork) -> WildMagic.INSTANCE).disableSaving().allowModification();
-        WILD_MAGIC = event.create(wildMagic);
+        event.register(SPELL_ADJUSTMENTS);
+        event.register(WILD_MAGIC);
     }
 }

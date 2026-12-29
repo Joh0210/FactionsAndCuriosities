@@ -45,13 +45,13 @@ public class BloodMageFaction extends BaseFaction {
 
     @Override
     public SoundEvent getRaidSound() {
-        return SFX.Event.Faction.FACTION_RAID_DEMONS;
+        return SFX.Event.Faction.FACTION_RAID_DEMONS.get();
     }
 
     @Nullable
     @Override
     public SoundEvent getHornSound() {
-        return SFX.Event.Faction.FACTION_HORN_UNDEAD;
+        return SFX.Event.Faction.FACTION_HORN_UNDEAD.get();
     }
 
     @Override

@@ -21,7 +21,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -35,15 +35,13 @@ public class PaladinFaction extends BaseFaction {
         super(ResourceIDs.PALADIN_MANA_SHIELD, ResourceIDs.PALADIN_MANA_SWORD);
     }
 
-    public static boolean eventHandlePaladinDamageAdjustment(LivingHurtEvent event){
-        if(event.isCanceled()) return true;
-
+    public static boolean eventHandlePaladinDamageAdjustment(LivingIncomingDamageEvent event){
         float amount = event.getAmount();
         boolean adjusted = false;
 
         if(event.getEntity() instanceof Player defender){
-            IPlayerProgression progression = defender.getCapability(PlayerProgressionProvider.PROGRESSION).orElse(null);
-            IPlayerMagic magic = defender.getCapability(PlayerMagicProvider.MAGIC).orElse(null);
+            IPlayerProgression progression = defender.getExistingData(PlayerProgressionProvider.PROGRESSION).orElse(null);
+            IPlayerMagic magic = defender.getExistingData(PlayerMagicProvider.MAGIC).orElse(null);
 
             if(progression != null && magic != null && progression.getAlliedFaction() == FactionInit.PALADIN && magic.getCastingResource() instanceof PaladinShieldCastingResource){
                 amount = amount*0.85f;
@@ -52,8 +50,8 @@ public class PaladinFaction extends BaseFaction {
         }
 
         if(event.getSource().getEntity() instanceof Player attacker){
-            IPlayerProgression progression = attacker.getCapability(PlayerProgressionProvider.PROGRESSION).orElse(null);
-            IPlayerMagic magic = attacker.getCapability(PlayerMagicProvider.MAGIC).orElse(null);
+            IPlayerProgression progression = attacker.getExistingData(PlayerProgressionProvider.PROGRESSION).orElse(null);
+            IPlayerMagic magic = attacker.getExistingData(PlayerMagicProvider.MAGIC).orElse(null);
             if(progression != null && magic != null && progression.getAlliedFaction() == FactionInit.PALADIN && magic.getCastingResource() instanceof PaladinSwordCastingResource){
                 amount = amount*1.15f;
                 adjusted = true;
@@ -86,13 +84,13 @@ public class PaladinFaction extends BaseFaction {
 
     @Override
     public SoundEvent getRaidSound() {
-        return SFX.Event.Faction.FACTION_RAID_COUNCIL;
+        return SFX.Event.Faction.FACTION_RAID_COUNCIL.get();
     }
 
     @Nullable
     @Override
     public SoundEvent getHornSound() {
-        return SFX.Event.Faction.FACTION_HORN_COUNCIL;
+        return SFX.Event.Faction.FACTION_HORN_COUNCIL.get();
     }
 
     @Override

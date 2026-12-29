@@ -4,7 +4,7 @@ Welcome to the Contribution Guide for Factions And Curiosities!
 <br>Thank you for your interest in improving the project — whether you're fixing bugs, adding features, or helping with documentation. Every contribution helps! 
 
 ## Requirements
-- [Java Development Kit](https://www.oracle.com/ae/java/technologies/downloads/) with Java 17 or higher.
+- [Java Development Kit](https://www.oracle.com/ae/java/technologies/downloads/) with Java 17 or higher to run Gradle (the Java 21 toolchain of the mod is downloaded automatically).
 - Recommended is an IDE to make coding more enjoyable (I use [IntelliJ IDEA Community Edition](https://www.jetbrains.com/idea/download/?section=windows)).
 - The remaining configs and data are included in the Git.
 
@@ -37,7 +37,7 @@ Events are handled in the `event` package, and reusable helper functions are loc
 ### Data
 Hand-made data is located in: `src/main/resources`
 - **`assets`**: Client-specific content (textures, translations, guidebook)
-- **`data`**: Server-synced definitions (rituals, crafting and enchanting recipes, damage types)
+- **`data`**: Server-synced definitions (rituals, crafting and enchanting recipes, damage types, enchantments)
 - **`fnc.mixins.json`**: Mixin configuration
 
 ### Generated data
@@ -51,6 +51,6 @@ Item models, tags (including the Curios slots) and the manaweaving, Eldrin Altar
 
 ### Build configuration
 - **`gradle.properties`**: All versions (Minecraft, NeoForge, dependencies) and mod metadata. Change versions only here.
-- **`build.gradle`**: Build logic based on [ModDevGradle Legacy](https://github.com/neoforged/ModDevGradle/blob/main/LEGACY.md).
-- **`src/main/templates`**: `META-INF/mods.toml` and `pack.mcmeta`. Their placeholders are filled from `gradle.properties` during the build.
+- **`build.gradle`**: Build logic based on [ModDevGradle](https://github.com/neoforged/ModDevGradle).
+- **`src/main/templates`**: `META-INF/neoforge.mods.toml` and `pack.mcmeta`. Their placeholders are filled from `gradle.properties` during the build.
 - **`libs`**: Local mod libraries that are not available from a Maven repository (Tomes And Libs, Dragon Magic and Relics).

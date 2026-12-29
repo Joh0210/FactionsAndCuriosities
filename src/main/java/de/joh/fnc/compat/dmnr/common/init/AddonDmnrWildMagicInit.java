@@ -3,12 +3,12 @@ package de.joh.fnc.compat.dmnr.common.init;
 import de.joh.dmnr.common.init.EffectInit;
 import de.joh.fnc.api.wildmagic.WildMagic;
 import de.joh.fnc.api.wildmagic.WildMagicOtherPotionEffect;
-import de.joh.fnc.common.util.RLoc;
 import de.joh.fnc.common.util.Registries;
+import de.joh.fnc.common.util.RLoc;
 import de.joh.fnc.compat.dmnr.common.wildmagic.PeaceWildMagic;
 import de.joh.fnc.compat.dmnr.common.wildmagic.WarWildMagic;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.RegisterEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
  * An initialization of all Wild Magics.
@@ -22,7 +22,7 @@ public class AddonDmnrWildMagicInit {
 
     @SubscribeEvent
     public static void register(RegisterEvent event) {
-        event.register(Registries.WILD_MAGIC.get().getRegistryKey(), (helper) -> {
+        event.register(Registries.WILD_MAGIC.key(), (helper) -> {
             helper.register(AddonDmnrWildMagicInit.FLY_III_SELF.getRegistryName(), AddonDmnrWildMagicInit.FLY_III_SELF);
             helper.register(AddonDmnrWildMagicInit.PEACE_SELF.getRegistryName(), AddonDmnrWildMagicInit.PEACE_SELF);
             helper.register(AddonDmnrWildMagicInit.WAR_SELF.getRegistryName(), AddonDmnrWildMagicInit.WAR_SELF);

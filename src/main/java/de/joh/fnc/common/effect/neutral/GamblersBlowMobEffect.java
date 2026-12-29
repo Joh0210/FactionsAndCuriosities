@@ -1,43 +1,40 @@
 package de.joh.fnc.common.effect.neutral;
 
 import de.joh.fnc.api.wildmagic.WildMagicHelper;
-import de.joh.fnc.common.capability.GamblerBlowCapability;
-import de.joh.fnc.common.capability.GamblerBlowCapabilityProvider;
+import de.joh.fnc.common.init.AttachmentInit;
 import de.joh.fnc.common.init.EffectInit;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 import java.util.Random;
-import java.util.concurrent.atomic.AtomicReference;
 
 public class GamblersBlowMobEffect extends MobEffect {
     public GamblersBlowMobEffect() {
         super(MobEffectCategory.NEUTRAL, 0x009000);
     }
 
-    public static boolean eventHandleDamageAdjustment(LivingHurtEvent event){
-        if(event.isCanceled()) return true;
-
-        AtomicReference<Float> amount = new AtomicReference<>(event.getAmount());
+    public static void eventHandleDamageAdjustment(LivingIncomingDamageEvent event){
+        float amount = event.getAmount();
 
         LivingEntity defender = event.getEntity();
-        if(defender.hasEffect(EffectInit.GAMBLERS_BLOW_DEFENSIVE.get())){
-            MobEffectInstance gamblersBlow = defender.getEffect(EffectInit.GAMBLERS_BLOW_DEFENSIVE.get());
-            int precision = defender.getCapability(GamblerBlowCapabilityProvider.GAMBLER_BLOW).map(GamblerBlowCapability::getDefensivePrecision).orElse(1);
-            amount.set(generateModifier(defender, gamblersBlow.getAmplifier(), precision, false) * amount.get());
+        MobEffectInstance defensive = defender.getEffect(EffectInit.GAMBLERS_BLOW_DEFENSIVE);
+        if(defensive != null){
+            int precision = defender.getData(AttachmentInit.GAMBLER_BLOW).getDefensivePrecision();
+            amount *= generateModifier(defender, defensive.getAmplifier(), precision, false);
         }
 
-        if(event.getSource().getEntity() instanceof LivingEntity attacker && attacker.hasEffect(EffectInit.GAMBLERS_BLOW_OFFENSIVE.get())){
-            MobEffectInstance gamblersBlow = attacker.getEffect(EffectInit.GAMBLERS_BLOW_OFFENSIVE.get());
-            int precision = attacker.getCapability(GamblerBlowCapabilityProvider.GAMBLER_BLOW).map(GamblerBlowCapability::getOffensivePrecision).orElse(1);
-            amount.set(generateModifier(attacker, gamblersBlow.getAmplifier(), precision, true) * amount.get());
+        if(event.getSource().getEntity() instanceof LivingEntity attacker){
+            MobEffectInstance offensive = attacker.getEffect(EffectInit.GAMBLERS_BLOW_OFFENSIVE);
+            if(offensive != null){
+                int precision = attacker.getData(AttachmentInit.GAMBLER_BLOW).getOffensivePrecision();
+                amount *= generateModifier(attacker, offensive.getAmplifier(), precision, true);
+            }
         }
 
-        event.setAmount(amount.get());
-        return false;
+        event.setAmount(amount);
     }
 
     public static float generateModifier(LivingEntity user, int level, int precision, boolean higherBetter) {

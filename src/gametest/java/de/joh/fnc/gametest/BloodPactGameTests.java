@@ -18,7 +18,7 @@ import com.mna.recipes.manaweaving.ManaweavingPattern;
 import com.mna.recipes.manaweaving.ManaweavingPatternHelper;
 import com.mna.spells.crafting.SpellRecipe;
 import com.mojang.authlib.GameProfile;
-import de.joh.fnc.FactionsAndCuriosities;
+import io.netty.channel.embedded.EmbeddedChannel;
 import de.joh.fnc.api.util.BloodPactHelper;
 import de.joh.fnc.api.util.BloodPactRules;
 import de.joh.fnc.common.event.BloodPactEventHandler;
@@ -26,45 +26,50 @@ import de.joh.fnc.common.init.FactionInit;
 import de.joh.fnc.common.init.ItemInit;
 import de.joh.fnc.common.item.BloodPactItem;
 import de.joh.fnc.common.util.CommonConfig;
+import de.joh.fnc.FactionsAndCuriosities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
-import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
+import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.server.players.PlayerList;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.event.CurioCanEquipEvent;
 import top.theillusivec4.curios.api.SlotContext;
-import top.theillusivec4.curios.api.event.CurioEquipEvent;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 
 import java.lang.reflect.Field;
@@ -88,8 +93,8 @@ import java.util.UUID;
 public class BloodPactGameTests {
     private static final String TEMPLATE = "empty";
     private static final BlockPos ALTAR = new BlockPos(2, 1, 2);
-    private static final ResourceLocation CIRCLE = new ResourceLocation("mna", "manaweave_patterns/circle");
-    private static final ResourceLocation ELDRIN_FEY_AXE = new ResourceLocation(FactionsAndCuriosities.MOD_ID, "gametest/fey_axe");
+    private static final ResourceLocation CIRCLE = ResourceLocation.fromNamespaceAndPath("mna", "manaweave_patterns/circle");
+    private static final ResourceLocation ELDRIN_FEY_AXE = ResourceLocation.fromNamespaceAndPath(FactionsAndCuriosities.MOD_ID, "gametest/fey_axe");
 
     // ------------------------------------------------------------------------------------------------------------
     // Manaweaving
@@ -239,12 +244,12 @@ public class BloodPactGameTests {
             if (!(blockEntity instanceof EldrinAltarTile altar)) {
                 throw new GameTestAssertException("no Eldrin Altar at " + ALTAR);
             }
-            Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(ELDRIN_FEY_AXE)
+            RecipeHolder<?> recipe = helper.getLevel().getRecipeManager().byKey(ELDRIN_FEY_AXE)
                     .orElseThrow(() -> new GameTestAssertException("missing recipe " + ELDRIN_FEY_AXE));
 
             // the state of the altar right before the craft completes
             altar.setPlayerReference(player);
-            setField(altar, "__cachedRecipe", recipe);
+            setField(altar, "__cachedRecipe", recipe.value());
             setField(altar, "stageTicks", 130);
             @SuppressWarnings("unchecked")
             List<EldrinAltarTile.CollectedItem> collected = (List<EldrinAltarTile.CollectedItem>) getField(altar, "collectedItems");
@@ -262,7 +267,7 @@ public class BloodPactGameTests {
             check(BloodPactHelper.isPactItem(output), "the output is a pact item");
             check(BloodPactHelper.getPactItems(pact).contains(BloodPactHelper.getItemId(output)), "the pact lists the output");
             check(!BloodPactHelper.getPactItems(pact).contains(BloodPactHelper.getItemId(consumed)), "the consumed input freed its slot");
-            check(!BloodPactHelper.isPactItem(((EldrinAltarRecipe) recipe).getResultItem()), "the cached recipe result stays untouched");
+            check(!BloodPactHelper.isPactItem(((EldrinAltarRecipe) recipe.value()).getResultItem()), "the cached recipe result stays untouched");
         } finally {
             remove(player);
         }
@@ -284,20 +289,20 @@ public class BloodPactGameTests {
             Entity target = helper.spawnWithNoFreeWill(EntityType.PIG, ALTAR);
 
             check(!BloodPactHelper.isLocked(player, sword), "the sword is active while the pact is worn");
-            check(ForgeHooks.onItemRightClick(player, InteractionHand.MAIN_HAND) == null, "an active item can be used");
-            check(ForgeHooks.onPlayerAttackTarget(player, target), "an active item can attack");
+            check(CommonHooks.onItemRightClick(player, InteractionHand.MAIN_HAND) == null, "an active item can be used");
+            check(CommonHooks.onPlayerAttackTarget(player, target), "an active item can attack");
 
             takeOffPact(player, 0);
             check(BloodPactHelper.isLocked(player, sword), "the sword is locked without its pact");
-            InteractionResult use = ForgeHooks.onItemRightClick(player, InteractionHand.MAIN_HAND);
+            InteractionResult use = CommonHooks.onItemRightClick(player, InteractionHand.MAIN_HAND);
             check(use != null, "a locked item cannot be used");
-            check(!ForgeHooks.onPlayerAttackTarget(player, target), "a locked item cannot attack");
-            check(ForgeHooks.onLeftClickBlock(player, helper.absolutePos(ALTAR), Direction.UP, ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK).isCanceled(), "a locked item cannot mine");
+            check(!CommonHooks.onPlayerAttackTarget(player, target), "a locked item cannot attack");
+            check(CommonHooks.onLeftClickBlock(player, helper.absolutePos(ALTAR), Direction.UP, ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK).isCanceled(), "a locked item cannot mine");
 
             ServerPlayer other = player(helper, Factions.FEY, 1);
             try {
                 other.setItemInHand(InteractionHand.MAIN_HAND, sword.copy());
-                check(ForgeHooks.onItemRightClick(other, InteractionHand.MAIN_HAND) != null, "pact items are locked for other players who do not wear the pact");
+                check(CommonHooks.onItemRightClick(other, InteractionHand.MAIN_HAND) != null, "pact items are locked for other players who do not wear the pact");
             } finally {
                 remove(other);
             }
@@ -319,13 +324,13 @@ public class BloodPactGameTests {
             check(player.getItemBySlot(EquipmentSlot.HEAD).isEmpty(), "the locked helmet is taken off");
             check(player.getInventory().contains(expected), "the locked helmet is in the inventory");
 
-            CurioEquipEvent equip = new CurioEquipEvent(expected, new SlotContext("ring", player, 0, false, true));
-            MinecraftForge.EVENT_BUS.post(equip);
-            check(equip.getResult() == Event.Result.DENY, "a locked item cannot be equipped as a curio");
+            CurioCanEquipEvent equip = new CurioCanEquipEvent(expected, new SlotContext("ring", player, 0, false, true), TriState.DEFAULT);
+            NeoForge.EVENT_BUS.post(equip);
+            check(equip.getEquipResult() == TriState.FALSE, "a locked item cannot be equipped as a curio");
 
-            CurioEquipEvent normal = new CurioEquipEvent(new ItemStack(Items.IRON_HELMET), new SlotContext("ring", player, 0, false, true));
-            MinecraftForge.EVENT_BUS.post(normal);
-            check(normal.getResult() != Event.Result.DENY, "normal items are not affected");
+            CurioCanEquipEvent normal = new CurioCanEquipEvent(new ItemStack(Items.IRON_HELMET), new SlotContext("ring", player, 0, false, true), TriState.DEFAULT);
+            NeoForge.EVENT_BUS.post(normal);
+            check(normal.getEquipResult() != TriState.FALSE, "normal items are not affected");
         } finally {
             remove(player);
         }
@@ -389,10 +394,10 @@ public class BloodPactGameTests {
             ItemStack sword = pactItem(Items.GOLDEN_SWORD, Factions.DEMONS);
             check(BloodPactHelper.bindToWornPact(bloodMage, sword), "the demon sword is bound");
             SpellRecipe demonSpell = new SpellRecipe();
-            demonSpell.setShape(Shapes.TOUCH);
-            demonSpell.addComponent(Components.BACKDRAFT);
+            demonSpell.setShape(Shapes.TOUCH.get());
+            demonSpell.addComponent(Components.BACKDRAFT.get());
             ItemStack spellStack = new ItemStack(item("mna:spell"));
-            MinecraftForge.EVENT_BUS.post(new SpellCraftedEvent(demonSpell, bloodMage, spellStack, Collections.emptyList()));
+            NeoForge.EVENT_BUS.post(new SpellCraftedEvent(demonSpell, bloodMage, spellStack, Collections.emptyList()));
             check(BloodPactHelper.isPactItem(spellStack), "the demon spell is a pact item");
 
             // ... and trades the pact and its items to a fey player
@@ -402,7 +407,7 @@ public class BloodPactGameTests {
             check(BloodPactHelper.isActive(fey, sword), "a traded pact activates its items for any wearer");
             check(!BloodPactHelper.isActive(bloodMage, sword), "the items follow the pact, not the Blood Mage");
             fey.setItemInHand(InteractionHand.MAIN_HAND, sword);
-            check(ForgeHooks.onItemRightClick(fey, InteractionHand.MAIN_HAND) == null, "the fey player can use the demon sword");
+            check(CommonHooks.onItemRightClick(fey, InteractionHand.MAIN_HAND) == null, "the fey player can use the demon sword");
             check(!cast(fey, spellStack, demonSpell), "the fey player can cast the demon spell of the pact");
 
             // crafting through a pact and binding stay with the Blood Mages
@@ -513,12 +518,12 @@ public class BloodPactGameTests {
         ServerPlayer player = player(helper, FactionInit.BLOOD_MAGE, 1);
         try {
             SpellRecipe feySpell = new SpellRecipe();
-            feySpell.setShape(Shapes.TOUCH);
-            feySpell.addComponent(Components.CONFUSE);
+            feySpell.setShape(Shapes.TOUCH.get());
+            feySpell.addComponent(Components.CONFUSE.get());
             SpellRecipe mixedSpell = new SpellRecipe();
-            mixedSpell.setShape(Shapes.TOUCH);
-            mixedSpell.addComponent(Components.CONFUSE);
-            mixedSpell.addComponent(Components.BACKDRAFT);
+            mixedSpell.setShape(Shapes.TOUCH.get());
+            mixedSpell.addComponent(Components.CONFUSE.get());
+            mixedSpell.addComponent(Components.BACKDRAFT.get());
 
             check(!BloodPactHelper.canPactCraftSpell(player, feySpell), "no spell of another faction without a pact");
             ItemStack pact = wearPact(player, 0);
@@ -526,7 +531,7 @@ public class BloodPactGameTests {
             check(!BloodPactHelper.canPactCraftSpell(player, mixedSpell), "spells may contain only one foreign faction");
 
             ItemStack spellStack = new ItemStack(item("mna:spell"));
-            MinecraftForge.EVENT_BUS.post(new SpellCraftedEvent(feySpell, player, spellStack, Collections.emptyList()));
+            NeoForge.EVENT_BUS.post(new SpellCraftedEvent(feySpell, player, spellStack, Collections.emptyList()));
             check(BloodPactHelper.isPactItem(spellStack), "the crafted spell is a pact item");
             check(BloodPactHelper.getPactItems(pact).contains(BloodPactHelper.getItemId(spellStack)), "the pact lists the spell");
 
@@ -561,19 +566,23 @@ public class BloodPactGameTests {
     }
 
     private static IPlayerProgression progression(@NotNull Player player) {
-        return player.getCapability(PlayerProgressionProvider.PROGRESSION).orElseThrow(() -> new GameTestAssertException("the player has no progression"));
+        return player.getExistingData(PlayerProgressionProvider.PROGRESSION).orElseThrow(() -> new GameTestAssertException("the player has no progression"));
     }
 
     /**
      * Creates a player in the test level and in the player list of the server. {@link GameTestHelper#makeMockServerPlayerInLevel()}
-     * cannot be used: Forge sends its registry packets on login, which fails for a connection without a channel. Packets
-     * sent to this player are queued and never sent.
+     * cannot be used: it logs the player in, which needs a connection that passed the configuration phase.
+     * The connection of this player ends in an embedded channel, so packets sent to them go nowhere.
      */
     private static ServerPlayer mockPlayer(@NotNull GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         MinecraftServer server = level.getServer();
-        ServerPlayer player = new ServerPlayer(server, level, new GameProfile(UUID.randomUUID(), "fnc-test-player"));
-        new ServerGamePacketListenerImpl(server, new Connection(PacketFlow.SERVERBOUND), player);
+        GameProfile profile = new GameProfile(UUID.randomUUID(), "fnc-test-player");
+        ServerPlayer player = new ServerPlayer(server, level, profile, ClientInformation.createDefault());
+        Connection connection = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(connection);
+        NetworkRegistry.configureMockConnection(connection);
+        new ServerGamePacketListenerImpl(server, connection, player, CommonListenerCookie.createInitial(profile, false));
         Vec3 pos = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(0, 1, 0)));
         player.moveTo(pos.x, pos.y, pos.z, 0.0F, 0.0F);
         level.addNewPlayer(player);
@@ -610,7 +619,7 @@ public class BloodPactGameTests {
     }
 
     private static ICurioStacksHandler rings(@NotNull Player player) {
-        return CuriosApi.getCuriosInventory(player).resolve().flatMap(handler -> handler.getStacksHandler("ring"))
+        return CuriosApi.getCuriosInventory(player).flatMap(handler -> handler.getStacksHandler("ring"))
                 .orElseThrow(() -> new GameTestAssertException("the player has no ring slots"));
     }
 
@@ -658,7 +667,7 @@ public class BloodPactGameTests {
      */
     private static boolean cast(@NotNull Player player, @NotNull ItemStack stack, @NotNull SpellRecipe spell) {
         SpellCastEvent event = new SpellCastEvent(spell, new SpellSource(player, InteractionHand.MAIN_HAND), stack, null);
-        MinecraftForge.EVENT_BUS.post(event);
+        NeoForge.EVENT_BUS.post(event);
         return event.isCanceled();
     }
 
@@ -705,16 +714,16 @@ public class BloodPactGameTests {
     }
 
     private static Block block(@NotNull String id) {
-        Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(id));
-        if (block == null) {
+        Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id));
+        if (block == Blocks.AIR) {
             throw new GameTestAssertException("missing block " + id);
         }
         return block;
     }
 
     private static Item item(@NotNull String id) {
-        Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
-        if (item == null || item == Items.AIR) {
+        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+        if (item == Items.AIR) {
             throw new GameTestAssertException("missing item " + id);
         }
         return item;

@@ -15,9 +15,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -76,7 +76,7 @@ public class FrenzyItem extends ChargeableDragonMagicItem implements IPreEnchant
 
                 FrenzyItem usedRing = hasMajor ? majorRing : minorRing;
 
-                MobEffectInstance current = attacker.getEffect(EffectInit.FRENZY.get());
+                MobEffectInstance current = attacker.getEffect(EffectInit.FRENZY);
 
                 if (current != null && current.getAmplifier() > (hasMajor ? 9 : 4)) return;
 
@@ -89,13 +89,13 @@ public class FrenzyItem extends ChargeableDragonMagicItem implements IPreEnchant
                         usedRing.isEquippedAndHasMana(attacker, hasMajor ? 4.0F : 2.0f, true);
                 }
 
-                attacker.addEffect(new MobEffectInstance(EffectInit.FRENZY.get(), usedRing.getEffectDuration(attacker), amplifier));
+                attacker.addEffect(new MobEffectInstance(EffectInit.FRENZY, usedRing.getEffectDuration(attacker), amplifier));
         }
 
 
         @OnlyIn(Dist.CLIENT)
         @Override
-        public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+        public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
                 tooltip.add(Component.translatable(major? "item.fnc.frenzy_ring_greater.description":"item.fnc.frenzy_ring.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
                 tooltip.add(Component.literal("  "));
                 super.appendHoverText(stack, world, tooltip, flag);

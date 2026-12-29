@@ -1,28 +1,31 @@
 package de.joh.fnc.common.event;
 
-import de.joh.fnc.FactionsAndCuriosities;
+import de.joh.fnc.api.util.EffectEndListener;
 import de.joh.fnc.api.util.FinalRestHelper;
 import de.joh.fnc.api.util.ModTags;
 import de.joh.fnc.common.effect.beneficial.KindledHeartMobEffect;
+import de.joh.fnc.common.effect.beneficial.PostponementMobEffect;
 import de.joh.fnc.common.effect.harmful.HexMobEffect;
 import de.joh.fnc.common.init.EffectInit;
 import de.joh.fnc.common.item.WildPickaxeItem;
+import de.joh.fnc.FactionsAndCuriosities;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingHealEvent;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * Handler for Forge-Events that do not belong to any particular category
+ * Handler for NeoForge events that do not belong to any particular category
  * @author Joh0210
  */
-@Mod.EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID)
 public class CommonEventHandler {
     /**
      * @see HexMobEffect
@@ -31,7 +34,7 @@ public class CommonEventHandler {
     public static void onLivingHeal(final LivingHealEvent event){
         LivingEntity entity = event.getEntity();
 
-        if (entity.hasEffect(EffectInit.HEX.get())){
+        if (entity.hasEffect(EffectInit.HEX)){
             event.setCanceled(true);
         }
     }
@@ -43,24 +46,49 @@ public class CommonEventHandler {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onEffectRemoved(final MobEffectEvent.Remove event){
         KindledHeartMobEffect.onEffectRemoved(event);
+        onEffectEnd(event);
     }
 
     /**
      * @see KindledHeartMobEffect
      */
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onEffectExpired(final MobEffectEvent.Expired event){
         KindledHeartMobEffect.onEffectExpired(event);
+        onEffectEnd(event);
+    }
+
+    /**
+     * @see EffectEndListener
+     */
+    private static void onEffectEnd(final MobEffectEvent event){
+        MobEffectInstance instance = event.getEffectInstance();
+        if (instance != null && !event.getEntity().level().isClientSide() && instance.getEffect().value() instanceof EffectEndListener listener) {
+            listener.onEffectEnd(event.getEntity(), instance.getAmplifier());
+        }
+    }
+
+    /**
+     * Renewing Postponement deals the damage that was postponed so far.
+     * @see PostponementMobEffect
+     */
+    @SubscribeEvent
+    public static void onEffectAdded(final MobEffectEvent.Added event){
+        MobEffectInstance oldInstance = event.getOldEffectInstance();
+        if (oldInstance != null && !event.getEntity().level().isClientSide()
+                && oldInstance.getEffect().value() == EffectInit.POSTPONEMENT.get()
+                && new MobEffectInstance(oldInstance).update(event.getEffectInstance())
+        ) {
+            PostponementMobEffect.dealPostponedDamage(event.getEntity());
+        }
     }
 
     /**
      * @see FinalRestHelper
      */
     @SubscribeEvent
-    public static void onServerTick(final TickEvent.ServerTickEvent event){
-        if (event.phase == TickEvent.Phase.END) {
-            FinalRestHelper.tickScheduledChecks();
-        }
+    public static void onServerTick(final ServerTickEvent.Post event){
+        FinalRestHelper.tickScheduledChecks();
     }
 
     /**
@@ -81,7 +109,7 @@ public class CommonEventHandler {
         if(ModTags.isBlockIn(event.getState().getBlock(), ModTags.Blocks.ORES) && !event.isCanceled() && (
             event.getPlayer().getMainHandItem().getItem() instanceof WildPickaxeItem   ||
                     event.getPlayer().getOffhandItem().getItem() instanceof WildPickaxeItem ||
-                    event.getPlayer().hasEffect(EffectInit.RANDOM_ORE_MINER.get()
+                    event.getPlayer().hasEffect(EffectInit.RANDOM_ORE_MINER
             )
         )){
 

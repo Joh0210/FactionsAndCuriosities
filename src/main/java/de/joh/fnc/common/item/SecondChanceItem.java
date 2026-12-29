@@ -15,10 +15,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -97,7 +98,7 @@ public class SecondChanceItem extends ChargeableDragonMagicItem implements IPreE
         POTION
     }
 
-    public static void eventSecondDamage(LivingHurtEvent event){
+    public static void eventSecondDamage(LivingIncomingDamageEvent event){
         if(event.getSource().getEntity() instanceof Player attacker && !attacker.level().isClientSide()) {
             SecondChanceItem ring = (SecondChanceItem) ItemInit.SECOND_ATTACK_RING.get();
             if (ring.isEquippedAndHasMana(attacker, 1.0F, true)) {
@@ -109,13 +110,12 @@ public class SecondChanceItem extends ChargeableDragonMagicItem implements IPreE
         }
     }
 
-    public static boolean eventSecondArmor(LivingHurtEvent event){
+    public static boolean eventSecondArmor(LivingDamageEvent.Pre event){
         if(event.getEntity() instanceof Player defender && !defender.level().isClientSide()) {
             SecondChanceItem ring = (SecondChanceItem) ItemInit.SECOND_PROTECTION_RING.get();
             if (ring.isEquippedAndHasMana(defender, 4.0F, true)) {
                 if(ring.secondChances(defender) > 0){
-                    event.setCanceled(true);
-                    event.setAmount(0);
+                    event.setNewDamage(0);
                     return true;
                 }
             }
@@ -127,7 +127,7 @@ public class SecondChanceItem extends ChargeableDragonMagicItem implements IPreE
     public static void eventSecondDrop(MobEffectEvent.Applicable event){
         MobEffectInstance original = event.getEffectInstance();
 
-        if(original != null && event.getEntity() instanceof Player user && original.getEffect().isBeneficial() && !user.level().isClientSide()) {
+        if(original != null && event.getEntity() instanceof Player user && original.getEffect().value().isBeneficial() && !user.level().isClientSide()) {
             SecondChanceItem ring = (SecondChanceItem) ItemInit.SECOND_DROP_RING.get();
             if (ring.isEquippedAndHasMana(user, 5.0F, true)) {
                 int level = ring.secondChances(user);
@@ -163,7 +163,7 @@ public class SecondChanceItem extends ChargeableDragonMagicItem implements IPreE
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         if(this.type == Type.PROTECTION){
             tooltip.add(Component.translatable("item.fnc.second_protection_ring.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         } else if(this.type == Type.ATTACK){

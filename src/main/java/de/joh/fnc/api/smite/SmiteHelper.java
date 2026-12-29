@@ -5,13 +5,14 @@ import com.mna.api.spells.base.ISpellDefinition;
 import de.joh.fnc.api.event.AddSmiteEvent;
 import de.joh.fnc.api.event.PerformSmiteEvent;
 import de.joh.fnc.api.spell.component.SmiteComponent;
-import de.joh.fnc.common.capability.PlayerCapabilityProvider;
 import de.joh.fnc.common.capability.SmiteEntry;
 import de.joh.fnc.common.capability.SmitePlayerCapability;
 import de.joh.fnc.common.effect.beneficial.PaladinSmiteMobEffect;
+import de.joh.fnc.common.init.AttachmentInit;
 import de.joh.fnc.common.event.DamageEventHandler;
 import de.joh.fnc.common.util.CommonConfig;
 import de.joh.fnc.common.util.RLoc;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundSource;
@@ -19,12 +20,10 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.MinecraftForge;
+import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * A Helper for Smites.
@@ -34,32 +33,32 @@ import java.util.concurrent.atomic.AtomicReference;
  */
 public class SmiteHelper {
     /**
-     * Adds the Smite Effect to a Player as a Mob Effect and NBT Data.
+     * Adds the Smite Effect to a Player as a Mob Effect and in the smite data of the player.
      * <br>The Duration of the SmiteMobEffect is defined by the {@link CommonConfig}; (Base 30s)
      * @see SmiteComponent
      * @see SmitePlayerCapability
      */
     public static void addSmite(Player player, SmiteMobEffect smiteEffect, int damage, int range, int magnitude, int duration, int precision) {
         AddSmiteEvent event = new AddSmiteEvent(player);
-        MinecraftForge.EVENT_BUS.post(event);
+        NeoForge.EVENT_BUS.post(event);
         if(!event.isCanceled()) {
-            player.addEffect(new MobEffectInstance(smiteEffect, event.getDuration(), 0));
-            player.getCapability(PlayerCapabilityProvider.PLAYER_SMITE).ifPresent(smiteCapability -> smiteCapability.addSmite(smiteEffect, damage, range, magnitude, duration, precision));
+            player.addEffect(new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(smiteEffect), event.getDuration(), 0));
+            player.getData(AttachmentInit.PLAYER_SMITE).addSmite(smiteEffect, damage, range, magnitude, duration, precision);
         }
     }
 
     /**
-     * Removes a Smite Effect from a Players NBT Data.
-     * <br>Called when the {@link SmiteMobEffect#removeAttributeModifiers(LivingEntity, AttributeMap, int) SmiteMobEffect} runes out.
+     * Removes a Smite Effect from the smite data of a player.
+     * <br>Called when the {@link SmiteMobEffect#onEffectEnd(LivingEntity, int) SmiteMobEffect} runes out.
      * @see SmiteMobEffect
      * @see SmitePlayerCapability
      */
     public static void removeSmite(Player player, SmiteMobEffect smiteEffect){
-        player.getCapability(PlayerCapabilityProvider.PLAYER_SMITE).ifPresent(smiteCapability -> smiteCapability.removeSmite(smiteEffect));
+        player.getData(AttachmentInit.PLAYER_SMITE).removeSmite(smiteEffect);
     }
 
     public static void removeSmiteFromShape(Player player){
-        player.getCapability(PlayerCapabilityProvider.PLAYER_SMITE).ifPresent(SmitePlayerCapability::removeSmiteFromShape);
+        player.getData(AttachmentInit.PLAYER_SMITE).removeSmiteFromShape();
     }
 
     /**
@@ -70,19 +69,16 @@ public class SmiteHelper {
      * @see DamageEventHandler
      */
     public static void applySmite(Player source, LivingEntity target, boolean isMagic){
-        AtomicReference<ArrayList<SmiteEntry>> smites = new AtomicReference<>(new ArrayList<>());
-        AtomicReference<ISpellDefinition> smiteFromShape = new AtomicReference<>();
-        source.getCapability(PlayerCapabilityProvider.PLAYER_SMITE).ifPresent(smiteCapability -> {
-            smites.set(smiteCapability.getSmites());
-            smiteFromShape.set(smiteCapability.getSmiteFromShape());
-        });
+        SmitePlayerCapability smiteCapability = source.getData(AttachmentInit.PLAYER_SMITE);
+        ArrayList<SmiteEntry> smites = smiteCapability.getSmites();
+        ISpellDefinition smiteFromShape = smiteCapability.getSmiteFromShape();
 
-        if(smites.get().isEmpty() && smiteFromShape.get() == null){
+        if(smites.isEmpty() && smiteFromShape == null){
             return;
         }
 
-        PerformSmiteEvent event = new PerformSmiteEvent(source, target, smites.get(), smiteFromShape.get());
-        MinecraftForge.EVENT_BUS.post(event);
+        PerformSmiteEvent event = new PerformSmiteEvent(source, target, smites, smiteFromShape);
+        NeoForge.EVENT_BUS.post(event);
         if(!event.isCanceled()) {
             target.hurt(new DamageSource(
                     source.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(isMagic ? getMagicSmiteDamage() : getSmiteDamage()),
@@ -96,7 +92,7 @@ public class SmiteHelper {
             }
         }
 
-        source.level().playSeededSound(null, source.getX(), source.getY(), source.getZ(), SFX.Spell.Cast.KABLAM, SoundSource.PLAYERS, 0.23F, 0.9F + (float)Math.random() * 0.2F, 0);
+        source.level().playSeededSound(null, source.getX(), source.getY(), source.getZ(), SFX.Spell.Cast.KABLAM.get(), SoundSource.PLAYERS, 0.23F, 0.9F + (float)Math.random() * 0.2F, 0);
     }
 
     public static ResourceKey<DamageType> getSmiteDamage(){

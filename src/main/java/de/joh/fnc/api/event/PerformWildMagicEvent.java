@@ -6,9 +6,9 @@ import de.joh.fnc.api.util.Quality;
 import de.joh.fnc.api.wildmagic.WildMagic;
 import de.joh.fnc.api.wildmagic.WildMagicHelper;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.eventbus.api.Cancelable;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
+import net.neoforged.bus.api.ICancellableEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -16,13 +16,12 @@ import org.jetbrains.annotations.Nullable;
  * This event is fired when Wild Magic will occur ({@link ShouldCauseWildMagicEvent#shouldCauseWildMagic()} == ture).
  * <br>If the event is canceled, the Wild Magic will not come into effect.
  * <br>You can also set the event to ignore the canceling.
- * <br><br>This event is fired on the {@link MinecraftForge#EVENT_BUS}.
+ * <br><br>This event is fired on the {@link NeoForge#EVENT_BUS}.
  * @see WildMagicHelper
  * @see ShouldCauseWildMagicEvent
  * @author Joh0210
  */
-@Cancelable
-public class PerformWildMagicEvent extends LivingEvent {
+public class PerformWildMagicEvent extends LivingEvent implements ICancellableEvent {
     public final WildMagic wildMagic;
 
     @Nullable
@@ -58,7 +57,9 @@ public class PerformWildMagicEvent extends LivingEvent {
         return wildMagic.getQuality(componentTag);
     }
 
-    @Override
+    /**
+     * @return Can the Wild Magic be prevented? Otherwise it is performed, even if the event is canceled.
+     */
     public boolean isCancelable() {
         return cancelable;
     }

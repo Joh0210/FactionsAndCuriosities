@@ -9,13 +9,13 @@ import com.mna.api.spells.parts.Shape;
 import com.mna.api.spells.targeting.SpellSource;
 import com.mna.api.spells.targeting.SpellTarget;
 import de.joh.fnc.api.event.AddSmiteEvent;
-import de.joh.fnc.common.capability.PlayerCapabilityProvider;
+import de.joh.fnc.common.init.AttachmentInit;
 import de.joh.fnc.common.init.EffectInit;
 import de.joh.fnc.common.init.FactionInit;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.MinecraftForge;
+import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.Collections;
 import java.util.List;
@@ -32,10 +32,10 @@ public class PaladinSmiteShape extends Shape {
     public List<SpellTarget> Target(SpellSource source, Level world, IModifiedSpellPart<Shape> modificationData, ISpellDefinition recipe) {
         if (source.getPlayer() != null) {
             AddSmiteEvent event = new AddSmiteEvent(source.getPlayer());
-            MinecraftForge.EVENT_BUS.post(event);
+            NeoForge.EVENT_BUS.post(event);
             if (!event.isCanceled()) {
-                source.getPlayer().addEffect(new MobEffectInstance(EffectInit.PALADIN_SMITE.get(), event.getDuration(), 0));
-                source.getPlayer().getCapability(PlayerCapabilityProvider.PLAYER_SMITE).ifPresent(smiteCapability -> smiteCapability.addSmiteFromShape(recipe));
+                source.getPlayer().addEffect(new MobEffectInstance(EffectInit.PALADIN_SMITE, event.getDuration(), 0));
+                source.getPlayer().getData(AttachmentInit.PLAYER_SMITE).addSmiteFromShape(recipe);
 
                 return List.of(new SpellTarget(source.getCaster()));
             }

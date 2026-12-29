@@ -7,8 +7,8 @@ import de.joh.fnc.common.init.EffectInit;
 import de.joh.fnc.common.init.FactionInit;
 import de.joh.fnc.common.util.CommonConfig;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.LivingEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Random;
@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * or be part of the {@link FactionInit#WILD Wild Magic Faction} so that Wild Magic could occur.
  * <br>If the entity has the {@link EffectInit#WILD_MAGIC_COOLDOWN wild magic cooldown} mob effect, no wild magic effect occurs by default.
  * <br>However, all chaces can be overwritten.
- * <br><br>This event is fired on the {@link MinecraftForge#EVENT_BUS}.
+ * <br><br>This event is fired on the {@link NeoForge#EVENT_BUS}.
  * @see WildMagicHelper
  * @see PerformWildMagicEvent
  * @author Joh0210
@@ -49,7 +49,7 @@ public class ShouldCauseWildMagicEvent extends LivingEvent {
         super(entity);
         this.context = context;
 
-        if(entity.hasEffect(EffectInit.WILD_MAGIC_COOLDOWN.get())){
+        if(entity.hasEffect(EffectInit.WILD_MAGIC_COOLDOWN)){
             this.autoFail = true;
             this.chance = 0;
             return;
@@ -57,13 +57,13 @@ public class ShouldCauseWildMagicEvent extends LivingEvent {
 
         this.autoFail = false;
 
-        if(entity.hasEffect(EffectInit.WILD_MAGIC.get()) || entity.hasEffect(EffectInit.BAD_WILD_MAGIC.get()) || entity.hasEffect(EffectInit.GOOD_WILD_MAGIC.get())){
+        if(entity.hasEffect(EffectInit.WILD_MAGIC) || entity.hasEffect(EffectInit.BAD_WILD_MAGIC) || entity.hasEffect(EffectInit.GOOD_WILD_MAGIC)){
             this.chance = CommonConfig.FORCED_WILD_MAGIC_CHANCE.get();
             return;
         }
 
         AtomicBoolean isWildMage = new AtomicBoolean(false);
-        entity.getCapability(ManaAndArtificeMod.getProgressionCapability()).ifPresent((p)-> isWildMage.set(p.getAlliedFaction() == FactionInit.WILD));
+        entity.getExistingData(ManaAndArtificeMod.getProgressionCapability()).ifPresent((p)-> isWildMage.set(p.getAlliedFaction() == FactionInit.WILD));
         if(isWildMage.get()){
             this.chance = CommonConfig.WILD_MAGIC_CHANCE.get();
             return;

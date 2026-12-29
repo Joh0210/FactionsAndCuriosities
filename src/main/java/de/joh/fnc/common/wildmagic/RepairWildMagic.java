@@ -5,6 +5,7 @@ import com.mna.api.spells.targeting.SpellTarget;
 import com.mna.effects.EffectInit;
 import de.joh.fnc.api.util.Quality;
 import de.joh.fnc.api.wildmagic.WildMagicPotionEffect;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,8 +28,8 @@ public class RepairWildMagic extends WildMagicPotionEffect {
     }
 
     @Override
-    public @NotNull MobEffect getMobEffect() {
-        return EffectInit.REPAIR.get();
+    public @NotNull Holder<MobEffect> getMobEffect() {
+        return EffectInit.REPAIR;
     }
 
     @Override

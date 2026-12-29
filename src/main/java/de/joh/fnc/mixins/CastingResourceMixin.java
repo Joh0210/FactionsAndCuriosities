@@ -36,8 +36,8 @@ public class CastingResourceMixin {
     private ResourceLocation hemomancy$useProviderTexture(ResourceLocation originalTexture) {
         Player player = Minecraft.getInstance().player;
         if (player != null) {
-            IPlayerMagic magic = player.getCapability(PlayerMagicProvider.MAGIC).orElse(null);
-            IPlayerProgression progression = player.getCapability(PlayerProgressionProvider.PROGRESSION).orElse(null);
+            IPlayerMagic magic = player.getExistingData(PlayerMagicProvider.MAGIC).orElse(null);
+            IPlayerProgression progression = player.getExistingData(PlayerProgressionProvider.PROGRESSION).orElse(null);
             if (magic.isMagicUnlocked()) {
                 ICastingResourceGuiProvider provider = CastingResourceGuiRegistry.Instance
                         .getGuiProvider(magic.getCastingResource().getRegistryName());

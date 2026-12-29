@@ -14,14 +14,14 @@ import de.joh.fnc.common.faction.castingresource.BloodCastingResource;
 import de.joh.fnc.common.faction.castingresource.PaladinShieldCastingResource;
 import de.joh.fnc.common.faction.castingresource.PaladinSwordCastingResource;
 import de.joh.fnc.common.faction.castingresource.WildCastingResource;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.registries.RegisterEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
-@Mod.EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID)
 public class FactionInit {
     public static final BaseFaction WILD = new WildFaction();
     public static final BaseFaction BLOOD_MAGE = new BloodMageFaction();
@@ -30,7 +30,7 @@ public class FactionInit {
 
     @SubscribeEvent
     public static void registerFactions(RegisterEvent event) {
-        event.register(Registries.Factions.get().getRegistryKey(), (helper) -> {
+        event.register(Registries.Factions.key(), (helper) -> {
             helper.register(ResourceIDs.FACTION_WILD_ID, WILD);
             helper.register(ResourceIDs.FACTION_BLOOD_MAGE_ID, BLOOD_MAGE);
             helper.register(ResourceIDs.FACTION_PALADIN_ID, PALADIN);
@@ -46,7 +46,7 @@ public class FactionInit {
     }
 
 
-    @Mod.EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    @EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, value = Dist.CLIENT)
     public static class Client {
         @SubscribeEvent
         public static void registerResourceGuis(FMLClientSetupEvent event) {

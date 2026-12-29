@@ -22,13 +22,14 @@ public class LivingBombMobEffect extends MobEffect {
     }
 
     @Override
-    public void applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
+    public boolean applyEffectTick(@NotNull LivingEntity livingEntity, int amplifier) {
         if(!livingEntity.level().isClientSide) {
             livingEntity.level().explode(null, null, null, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), 2 * amplifier + 1, false, (((ServerLevel) livingEntity.level()).getServer().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) && CommonConfig.LIVING_BOMB_BREAK_BLOCKS.get()) ? Level.ExplosionInteraction.MOB : Level.ExplosionInteraction.NONE);
         }
+        return true;
     }
 
-    public boolean isDurationEffectTick(int duration, int amplifier) {
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         return duration % 200 == 0;
     }
 }

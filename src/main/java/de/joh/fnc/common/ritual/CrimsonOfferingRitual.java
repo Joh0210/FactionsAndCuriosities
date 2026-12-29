@@ -11,8 +11,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 import java.util.Random;
 
@@ -32,7 +32,7 @@ public class CrimsonOfferingRitual extends RitualEffect {
             return Component.literal("Caster could not be found.");
         }
 
-        IPlayerProgression progression = caster.getCapability(PlayerProgressionProvider.PROGRESSION).orElse(null);
+        IPlayerProgression progression = caster.getExistingData(PlayerProgressionProvider.PROGRESSION).orElse(null);
         if (progression == null) {
             return Component.literal("Progression could not be found...this is a problem.");
         } else {
@@ -52,8 +52,8 @@ public class CrimsonOfferingRitual extends RitualEffect {
     protected boolean applyRitualEffect(IRitualContext context) {
         Player caster = context.getCaster();
         if (caster != null) {
-            IPlayerProgression progression = caster.getCapability(PlayerProgressionProvider.PROGRESSION).orElse(null);
-            IPlayerMagic magic = caster.getCapability(PlayerMagicProvider.MAGIC).orElse(null);
+            IPlayerProgression progression = caster.getExistingData(PlayerProgressionProvider.PROGRESSION).orElse(null);
+            IPlayerMagic magic = caster.getExistingData(PlayerMagicProvider.MAGIC).orElse(null);
             if (progression != null && magic != null && progression.getTier() < 5) {
                 if (progression.getAlliedFaction() == null) {
                     progression.setAlliedFaction(FactionInit.BLOOD_MAGE, caster);

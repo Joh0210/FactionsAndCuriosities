@@ -66,7 +66,7 @@ public abstract class ManaweavingAltarTileMixin {
     }
 
     /**
-     * Binds the output of a finished craft. Injected after the NBT of the inputs was merged into the output
+     * Binds the output of a finished craft. Injected after the components of the inputs were merged into the output
      * ({@code copyNBT}) and before the output is copied for re-crafting, while the inputs are still in the altar.
      */
     @Inject(method = "Tick", at = @At(value = "INVOKE", target = "Lcom/mna/blocks/tileentities/ManaweavingAltarTile;copyCraftInputToLastCraft()V"))

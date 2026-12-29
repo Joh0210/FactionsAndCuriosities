@@ -52,6 +52,6 @@ public class HexComponent extends PotionEffectComponent {
 
     @Override
     public SoundEvent SoundEffect() {
-        return SFX.Spell.Buff.BLOOD;
+        return SFX.Spell.Buff.BLOOD.get();
     }
 }

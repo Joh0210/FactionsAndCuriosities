@@ -15,7 +15,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -35,11 +34,11 @@ public class DivineArmorItem extends ArmorItem implements ISetItem, ITieredItem<
     private static final ResourceLocation divine_armor_set_bonus = RLoc.create("divine_armor_set_bonus");
 
     public DivineArmorItem(ArmorItem.Type type) {
-        super(ArmorMaterials.DIVINE, type, new Item.Properties().rarity(Rarity.EPIC).stacksTo(1));
+        super(ArmorMaterials.DIVINE, type, new Item.Properties().rarity(Rarity.EPIC).stacksTo(1).durability(type.getDurability(ArmorMaterials.DIVINE_DURABILITY)));
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level worldIn, @NotNull List<Component> tooltip, @NotNull TooltipFlag flagIn) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext worldIn, @NotNull List<Component> tooltip, @NotNull TooltipFlag flagIn) {
         ISetItem.super.addSetTooltip(tooltip);
         super.appendHoverText(stack, worldIn, tooltip, flagIn);
     }
@@ -65,7 +64,7 @@ public class DivineArmorItem extends ArmorItem implements ISetItem, ITieredItem<
     }
 
     @Override
-    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<T> onBroken) {
-        return super.damageItem(stack, amount, entity, onBroken);
+    public <T extends LivingEntity> int damageItem(@NotNull ItemStack stack, int amount, T entity, @NotNull Consumer<Item> onBroken) {
+        return IBrokenArmorReplaceable.super.damageItem(stack, amount, entity, onBroken);
     }
 }

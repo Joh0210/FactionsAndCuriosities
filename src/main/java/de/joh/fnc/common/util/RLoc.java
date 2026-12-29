@@ -10,6 +10,6 @@ import net.minecraft.resources.ResourceLocation;
 public class RLoc
 {
     public static ResourceLocation create(final String path) {
-        return new ResourceLocation(FactionsAndCuriosities.MOD_ID, path);
+        return ResourceLocation.fromNamespaceAndPath(FactionsAndCuriosities.MOD_ID, path);
     }
 }

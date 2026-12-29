@@ -17,9 +17,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
@@ -78,7 +77,7 @@ public class SacrificeBraceletItem extends BaseDragonMagicItem implements IFacti
         }
 
         // only Blood Mages regain blood, and a full blood bar would waste the sacrifice
-        ICastingResource resource = player.getCapability(PlayerMagicProvider.MAGIC)
+        ICastingResource resource = player.getExistingData(PlayerMagicProvider.MAGIC)
                 .map(magic -> magic.isMagicUnlocked() ? magic.getCastingResource() : null)
                 .orElse(null);
         if (!(resource instanceof BloodCastingResource) || resource.getAmount() >= resource.getMaxAmount()) {
@@ -96,7 +95,7 @@ public class SacrificeBraceletItem extends BaseDragonMagicItem implements IFacti
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.fnc.sacrifice_bracelet.description", CommonConfig.SACRIFICE_BRACELET_HEALTH_THRESHOLD.get()).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
         super.appendHoverText(stack, world, tooltip, flag);

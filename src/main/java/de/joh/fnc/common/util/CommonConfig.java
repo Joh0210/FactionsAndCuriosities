@@ -5,142 +5,142 @@ import de.joh.fnc.api.util.FinalRestHelper;
 import de.joh.fnc.common.effect.smite.DispellingSmite;
 import de.joh.fnc.common.init.EffectInit;
 import de.joh.fnc.common.spell.component.HeartburnComponent;
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * This file creates the entire Common Configs of this mod.
  * @author Joh0210
  */
 public class CommonConfig {
-    public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
-    public static final ForgeConfigSpec SPEC;
+    public static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    public static final ModConfigSpec SPEC;
 
-    public static final ForgeConfigSpec.ConfigValue<Boolean> LIVING_BOMB_BREAK_BLOCKS;
+    public static final ModConfigSpec.ConfigValue<Boolean> LIVING_BOMB_BREAK_BLOCKS;
 
     /**
      * How many ticks should be waited, till Wild Magic can be applied again?
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> WILD_MAGIC_COOLDOWN;
+    public static final ModConfigSpec.ConfigValue<Integer> WILD_MAGIC_COOLDOWN;
 
     /**
      * How likely is a wild magic effect if the target is part of the Wild Faction?
      * @see ShouldCauseWildMagicEvent
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> WILD_MAGIC_CHANCE;
+    public static final ModConfigSpec.ConfigValue<Integer> WILD_MAGIC_CHANCE;
 
     /**
      * How likely is a wild magic effect when the Target has a Wild Magic Potion Effect ({@link EffectInit#GOOD_WILD_MAGIC}, {@link EffectInit#WILD_MAGIC}, {@link EffectInit#BAD_WILD_MAGIC})?
      * @see ShouldCauseWildMagicEvent
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> FORCED_WILD_MAGIC_CHANCE;
+    public static final ModConfigSpec.ConfigValue<Integer> FORCED_WILD_MAGIC_CHANCE;
 
     /**
      * How many HP should be healed with the Glittering Potato?
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> GLITTERING_POTATO_HEAL_AMOUNT;
+    public static final ModConfigSpec.ConfigValue<Integer> GLITTERING_POTATO_HEAL_AMOUNT;
 
     /**
      * How likely is it for the Glittering Potato to explode?
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> GLITTERING_POTATO_HURT_CHANCE;
+    public static final ModConfigSpec.ConfigValue<Integer> GLITTERING_POTATO_HURT_CHANCE;
 
     /**
      * How likely is the Second Chance Trigger of an SecondChance-Ring
      * @see de.joh.fnc.common.item.SecondChanceItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> SECOND_CHANCE;
+    public static final ModConfigSpec.ConfigValue<Integer> SECOND_CHANCE;
 
     /**
      * Additional, independent chance (in %) of every roll of a SecondChance-Ring with Dragon Magic
      * @see de.joh.fnc.common.item.SecondChanceItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> SECOND_CHANCE_DRAGON_MAGIC;
+    public static final ModConfigSpec.ConfigValue<Integer> SECOND_CHANCE_DRAGON_MAGIC;
 
     /**
      * Cooldown of the Second Chance Items
      * @see de.joh.fnc.common.item.SecondChanceItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> SECOND_CHANCE_COOLDOWN;
+    public static final ModConfigSpec.ConfigValue<Integer> SECOND_CHANCE_COOLDOWN;
 
     /**
      * How likely is it for the Glittering Potato to explode?
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> BLOOD_LUST_BRACELET_DURATION;
+    public static final ModConfigSpec.ConfigValue<Integer> BLOOD_LUST_BRACELET_DURATION;
 
     /**
      * What is the maximum amount of Damage Smites can do in total (Smite Stacking included)
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> MAX_SMITE_DAMAGE;
+    public static final ModConfigSpec.ConfigValue<Integer> MAX_SMITE_DAMAGE;
 
     /**
      * Duration of Smite Effects (in s)
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer>  SMITE_DURATION;
+    public static final ModConfigSpec.ConfigValue<Integer>  SMITE_DURATION;
 
     /**
      * Frenzy Dmg Boost (in %)
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer>  FRENZY_BOOST;
+    public static final ModConfigSpec.ConfigValue<Integer>  FRENZY_BOOST;
 
     /**
      * By which factor does Dragon Magic multiply the duration of the Frenzy granted by the Frenzy Rings
      * @see de.joh.fnc.common.item.FrenzyItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> FRENZY_RING_DRAGON_MAGIC_DURATION_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<Integer> FRENZY_RING_DRAGON_MAGIC_DURATION_MULTIPLIER;
 
     /**
      * How likely (in %) does the Ring of the Four Leaf Clover with Dragon Magic also block BAD Wild Magic/Spell Adjustment Effects
      * @see de.joh.fnc.common.item.FourLeafCloverRingItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> FOUR_LEAF_CLOVER_RING_DRAGON_MAGIC_BAD_PROTECTION_CHANCE;
+    public static final ModConfigSpec.ConfigValue<Integer> FOUR_LEAF_CLOVER_RING_DRAGON_MAGIC_BAD_PROTECTION_CHANCE;
 
     /**
      * Looting and Fortune levels the Lucky Horseshoe always grants, independent of the Wild Magic Luck
      * @see de.joh.fnc.common.item.LuckyHorseshoeItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> LUCKY_HORSESHOE_BASE_BONUS;
+    public static final ModConfigSpec.ConfigValue<Integer> LUCKY_HORSESHOE_BASE_BONUS;
 
     /**
      * How many levels of Wild Magic Luck grant one additional level of Looting and Fortune at the Lucky Horseshoe
      * @see de.joh.fnc.common.item.LuckyHorseshoeItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> LUCKY_HORSESHOE_LUCK_PER_LEVEL;
+    public static final ModConfigSpec.ConfigValue<Integer> LUCKY_HORSESHOE_LUCK_PER_LEVEL;
 
     /**
      * Maximum number of Looting and Fortune levels the Wild Magic Luck adds at the Lucky Horseshoe (before Dragon Magic)
      * @see de.joh.fnc.common.item.LuckyHorseshoeItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> LUCKY_HORSESHOE_MAX_LUCK_BONUS;
+    public static final ModConfigSpec.ConfigValue<Integer> LUCKY_HORSESHOE_MAX_LUCK_BONUS;
 
     /**
      * By which factor (in %) does Dragon Magic multiply the bonus of the Lucky Horseshoe
      * @see de.joh.fnc.common.item.LuckyHorseshoeItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> LUCKY_HORSESHOE_DRAGON_MAGIC_FACTOR;
+    public static final ModConfigSpec.ConfigValue<Integer> LUCKY_HORSESHOE_DRAGON_MAGIC_FACTOR;
 
     /**
      * By how much does the Belt of Time extend durations (in %)
      * @see de.joh.fnc.common.item.TimeBeltItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> TIME_BELT_DURATION_BOOST;
+    public static final ModConfigSpec.ConfigValue<Integer> TIME_BELT_DURATION_BOOST;
 
     /**
      * By how much does the Smiting Ring raise the maximum Damage of Smites
      * @see de.joh.fnc.common.item.SmitingRingItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> SMITING_RING_MAX_DAMAGE_BONUS;
+    public static final ModConfigSpec.ConfigValue<Integer> SMITING_RING_MAX_DAMAGE_BONUS;
 
     /**
      * By how much does the Smiting Ring raise the maximum Damage of Smites additionally with Dragon Magic
      * @see de.joh.fnc.common.item.SmitingRingItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> SMITING_RING_DRAGON_MAGIC_MAX_DAMAGE_BONUS;
+    public static final ModConfigSpec.ConfigValue<Integer> SMITING_RING_DRAGON_MAGIC_MAX_DAMAGE_BONUS;
 
     /**
      * By how much (in percentage points) does Dragon Magic raise the damage bonus of the Heavy Weapon Rings additionally
      * @see de.joh.fnc.common.item.HeavyWeaponRingItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> HEAVY_WEAPON_RING_DRAGON_MAGIC_DAMAGE_BONUS;
+    public static final ModConfigSpec.ConfigValue<Integer> HEAVY_WEAPON_RING_DRAGON_MAGIC_DAMAGE_BONUS;
 
     /**
      * Determines the factor by which Dispelling Smite's magnitude is increased when determining whether a mob effect can be removed.
@@ -148,98 +148,98 @@ public class CommonConfig {
      * <br> -> If the equation is True, the effect can be removed
      * @see DispellingSmite
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer>  DISPELLING_SMITE_MAGNITUDE_MOD;
+    public static final ModConfigSpec.ConfigValue<Integer>  DISPELLING_SMITE_MAGNITUDE_MOD;
 
     /**
      * Share of the maximum health (in %) that Heartburn costs when the caster targets itself.
      * @see HeartburnComponent
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> HEARTBURN_SELF_COST;
+    public static final ModConfigSpec.ConfigValue<Integer> HEARTBURN_SELF_COST;
 
     /**
      * Share of the maximum health (in %) that Heartburn costs when it targets another entity.
      * @see HeartburnComponent
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> HEARTBURN_OTHER_COST;
+    public static final ModConfigSpec.ConfigValue<Integer> HEARTBURN_OTHER_COST;
 
     /**
      * Share of the maximum health (in %) that Kindled Heart heals on an entity other than the caster.
      * The caster itself is always healed by 100%.
      * @see HeartburnComponent
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> HEARTBURN_OTHER_HEAL;
+    public static final ModConfigSpec.ConfigValue<Integer> HEARTBURN_OTHER_HEAL;
 
     /**
      * Seconds after Kindled Heart ends, before Heartburn can be applied to the same entity again.
      * @see HeartburnComponent
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> HEARTBURN_COOLDOWN;
+    public static final ModConfigSpec.ConfigValue<Integer> HEARTBURN_COOLDOWN;
 
     /**
      * Final Rest threshold (in % of the maximum health) at magnitude 1.
      * @see FinalRestHelper
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> FINAL_REST_BASE_THRESHOLD;
+    public static final ModConfigSpec.ConfigValue<Integer> FINAL_REST_BASE_THRESHOLD;
 
     /**
      * By how much every magnitude above 1 raises the Final Rest threshold (in % of the maximum health).
      * @see FinalRestHelper
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> FINAL_REST_THRESHOLD_PER_MAGNITUDE;
+    public static final ModConfigSpec.ConfigValue<Integer> FINAL_REST_THRESHOLD_PER_MAGNITUDE;
 
     /**
      * Upper limit of the Final Rest threshold (in % of the maximum health), also for magnitudes above the maximum.
      * @see FinalRestHelper
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> FINAL_REST_MAX_THRESHOLD;
+    public static final ModConfigSpec.ConfigValue<Integer> FINAL_REST_MAX_THRESHOLD;
 
     /**
      * Damage Final Rest deals to resistant targets instead of killing them (in % of the threshold health).
      * @see FinalRestHelper
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> FINAL_REST_RESISTANT_DAMAGE;
+    public static final ModConfigSpec.ConfigValue<Integer> FINAL_REST_RESISTANT_DAMAGE;
 
     /**
      * Ticks between two sacrifices of the Sacrifice Bracelet
      * @see de.joh.fnc.common.item.SacrificeBraceletItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> SACRIFICE_BRACELET_INTERVAL;
+    public static final ModConfigSpec.ConfigValue<Integer> SACRIFICE_BRACELET_INTERVAL;
 
     /**
      * The Sacrifice Bracelet only sacrifices health while the wearer has more than this share of their maximum health (in %)
      * @see de.joh.fnc.common.item.SacrificeBraceletItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> SACRIFICE_BRACELET_HEALTH_THRESHOLD;
+    public static final ModConfigSpec.ConfigValue<Integer> SACRIFICE_BRACELET_HEALTH_THRESHOLD;
 
     /**
      * Factor on the maximum health of the wearer per worn Blood Pact (without Dragon Magic)
      * @see de.joh.fnc.common.item.BloodPactItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Double> BLOOD_PACT_HEALTH_FACTOR_PER_PACT;
+    public static final ModConfigSpec.ConfigValue<Double> BLOOD_PACT_HEALTH_FACTOR_PER_PACT;
 
     /**
      * Factor on the maximum health of the wearer per item bound to a worn Blood Pact
      * @see de.joh.fnc.common.item.BloodPactItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Double> BLOOD_PACT_HEALTH_FACTOR_PER_ITEM;
+    public static final ModConfigSpec.ConfigValue<Double> BLOOD_PACT_HEALTH_FACTOR_PER_ITEM;
 
     /**
      * How many items can be bound to one Blood Pact
      * @see de.joh.fnc.common.item.BloodPactItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> BLOOD_PACT_CAPACITY;
+    public static final ModConfigSpec.ConfigValue<Integer> BLOOD_PACT_CAPACITY;
 
     /**
      * How many ticks the Blood Pact must be used to bind or unbind the item in the off hand
      * @see de.joh.fnc.common.item.BloodPactItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> BLOOD_PACT_BIND_DURATION;
+    public static final ModConfigSpec.ConfigValue<Integer> BLOOD_PACT_BIND_DURATION;
 
     /**
      * Every how many ticks a worn Blood Pact raises the ire of the Blood Mages against a wearer of another faction (0: never)
      * @see de.joh.fnc.common.item.BloodPactItem
      */
-    public static final ForgeConfigSpec.ConfigValue<Integer> BLOOD_PACT_IRE_INTERVAL;
+    public static final ModConfigSpec.ConfigValue<Integer> BLOOD_PACT_IRE_INTERVAL;
 
     static {
         BUILDER.push("General Configs");

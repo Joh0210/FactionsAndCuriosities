@@ -6,7 +6,7 @@ import com.mna.capabilities.playerdata.progression.PlayerProgressionProvider;
 import de.joh.fnc.api.util.BloodPactHelper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.server.ServerLifecycleHooks;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -30,7 +30,7 @@ public class BloodPactIre {
     private static final String SPELL_CASTER = "com.mna.spells.SpellCaster";
     private static final String SPELL_RECIPE = "com.mna.spells.crafting.SpellRecipe";
     private static final String BOUND_ITEMS = "com.mna.items.sorcery.bound.";
-    private static final String LAZY_OPTIONAL = "net.minecraftforge.common.util.LazyOptional";
+    private static final String LAZY_OPTIONAL = "net.neoforged.neoforge.common.util.LazyOptional";
 
     /**
      * Number of stack frames that are inspected
@@ -71,7 +71,7 @@ public class BloodPactIre {
             return null;
         }
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            if (player.getCapability(PlayerProgressionProvider.PROGRESSION).orElse(null) == progression) {
+            if (player.getExistingData(PlayerProgressionProvider.PROGRESSION).orElse(null) == progression) {
                 return player;
             }
         }

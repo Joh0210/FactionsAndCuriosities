@@ -21,18 +21,6 @@ public class SmitePlayerCapability {
     private @Nullable CompoundTag smiteRecipe = null;
     private @Nullable CompoundTag counterAttack = null;
 
-    public void copyFrom(SmitePlayerCapability source, boolean wasDeath) {
-        if(wasDeath){
-            this.smites = new ArrayList<>();
-            this.smiteRecipe = null;
-            this.counterAttack = null;
-        } else {
-            this.smites = source.smites;
-            this.smiteRecipe = source.smiteRecipe;
-            this.counterAttack = source.counterAttack;
-        }
-    }
-
     public void saveNBT(CompoundTag compound) {
         CompoundTag nbt = new CompoundTag();
 

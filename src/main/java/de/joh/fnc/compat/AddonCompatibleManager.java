@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 
 import de.joh.fnc.compat.dmnr.AddonDmnr;
+import net.neoforged.bus.api.IEventBus;
 
 /**
  * Manges the Compatibility with other Mods
@@ -24,17 +25,15 @@ public class AddonCompatibleManager
         List<AddonCompatibleMod> mods = new ArrayList<>();
         mods.add(DMNR = new AddonDmnr());
 
-        for (AddonCompatibleMod mod : mods)
-        {
-            mod.tryLoad();
-        }
-
         MODS = Collections.unmodifiableList(mods);
     }
 
-    public static void visit()
+    public static void visit(IEventBus modEventBus)
     {
-
+        for (AddonCompatibleMod mod : MODS)
+        {
+            mod.tryLoad(modEventBus);
+        }
     }
 
 }

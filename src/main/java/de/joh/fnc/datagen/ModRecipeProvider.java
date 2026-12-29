@@ -7,14 +7,15 @@ import de.joh.fnc.common.init.ItemInit;
 import de.joh.fnc.common.init.SpellInit;
 import de.joh.tnl.api.datagen.MnaRecipeProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.common.Tags;
-import net.minecraftforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.function.Consumer;
+import java.util.concurrent.CompletableFuture;
 
 import static com.mna.items.ItemInit.*;
 import static de.joh.tnl.api.datagen.EldrinAltarRecipeBuilder.eldrinAltar;
@@ -33,12 +34,12 @@ import static de.joh.tnl.api.datagen.SpellPartRecipeBuilder.shape;
  * @author Joh0210
  */
 public class ModRecipeProvider extends MnaRecipeProvider {
-    public ModRecipeProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
-        super(output, FactionsAndCuriosities.MOD_ID, existingFileHelper);
+    public ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, ExistingFileHelper existingFileHelper) {
+        super(output, lookupProvider, FactionsAndCuriosities.MOD_ID, existingFileHelper);
     }
 
     @Override
-    protected void buildRecipes(@NotNull Consumer<FinishedRecipe> writer) {
+    protected void buildRecipes(@NotNull RecipeOutput writer, @NotNull HolderLookup.Provider registries) {
         materials(writer);
         rings(writer);
         amulets(writer);
@@ -51,7 +52,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
         magichem(writer);
     }
 
-    private void materials(Consumer<FinishedRecipe> writer) {
+    private void materials(RecipeOutput writer) {
         // Tier 2, because the Ritual of the Wild (tier 2) needs a dice to join the Wild Courts
         save(writer, "dice_six", manaweaving(ItemInit.DICE.get(), 2)
                 .item(Items.GOLD_INGOT, 3)
@@ -64,7 +65,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .power(1000, Affinity.ARCANE, Affinity.WIND));
     }
 
-    private void rings(Consumer<FinishedRecipe> writer) {
+    private void rings(RecipeOutput writer) {
         save(writer, "aura_fraud_ring", manaweaving(ItemInit.AURA_FRAUD_RING.get(), 3)
                 .requiredFaction(ResourceIDs.FACTION_PALADIN_ID)
                 .items(MUNDANE_RING.get(), RUNE_AURA.get(), MANA_CRYSTAL_FRAGMENT.get(), MOTE_ARCANE.get(),
@@ -144,7 +145,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(INFINITY, SPLIT_TRIANGLE, HOURGLASS, INVERTED_SPLIT_TRIANGLE, INFINITY));
     }
 
-    private void amulets(Consumer<FinishedRecipe> writer) {
+    private void amulets(RecipeOutput writer) {
         // worn on the mundane amulet; golden tools for Looting and Fortune, the earth mote for mining
         save(writer, "lucky_horseshoe", manaweaving(ItemInit.LUCKY_HORSESHOE.get(), 3)
                 .requiredFaction(ResourceIDs.FACTION_WILD_ID)
@@ -153,7 +154,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(SPLIT_TRIANGLE, KNOT, CIRCLE));
     }
 
-    private void braceletsAndBelts(Consumer<FinishedRecipe> writer) {
+    private void braceletsAndBelts(RecipeOutput writer) {
         save(writer, "black_cat_bracelet", manaweaving(ItemInit.BLACK_CAT_BRACELET.get(), 3)
                 .requiredFaction(ResourceIDs.FACTION_WILD_ID)
                 .items(ItemInit.DICE.get(), MUNDANE_BRACELET.get(), MOTE_ARCANE.get(), Items.FERMENTED_SPIDER_EYE)
@@ -192,8 +193,8 @@ public class ModRecipeProvider extends MnaRecipeProvider {
         save(writer, "glass_cannon_belt", eldrinAltar(ItemInit.GLASS_CANNON_BELT.get(), 4)
                 .requiredFaction(ResourceIDs.FACTION_BLOOD_MAGE_ID)
                 .items(BELT_BUCKLE.get(), Items.NETHERITE_SWORD, GREATER_MOTE_FIRE.get())
-                .tag(Tags.Items.GLASS)
-                .tag(Tags.Items.GLASS)
+                .tag(Tags.Items.GLASS_BLOCKS)
+                .tag(Tags.Items.GLASS_BLOCKS)
                 .item(Items.BLAZE_POWDER, 2)
                 .power(2000, Affinity.FIRE));
 
@@ -206,7 +207,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .power(2000, Affinity.EARTH));
     }
 
-    private void weaponsAndTools(Consumer<FinishedRecipe> writer) {
+    private void weaponsAndTools(RecipeOutput writer) {
         save(writer, "brimstone_sword", eldrinAltar(ItemInit.BRIMSTONE_SWORD.get(), 4)
                 .requiredFaction(ResourceIDs.FACTION_PALADIN_ID)
                 .items(Items.NETHERITE_SWORD, BRIMSTONE_CHARM.get(), GREATER_MOTE_FIRE.get())
@@ -232,7 +233,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
     }
 
     // Sized like the M&A faction armor: the chestplate gets the nether star and only the main affinity
-    private void armor(Consumer<FinishedRecipe> writer) {
+    private void armor(RecipeOutput writer) {
         save(writer, "divine_helmet", eldrinAltar(ItemInit.DIVINE_HELMET.get(), 5)
                 .requiredFaction(ResourceIDs.FACTION_PALADIN_ID)
                 .items(Items.NETHERITE_HELMET, GREATER_MOTE_ARCANE.get(), GREATER_MOTE_EARTH.get())
@@ -295,7 +296,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .power(1000, Affinity.WIND));
     }
 
-    private void miscellaneous(Consumer<FinishedRecipe> writer) {
+    private void miscellaneous(RecipeOutput writer) {
         save(writer, "deck_of_many", eldrinAltar(ItemInit.DECK_OF_MANY.get(), 5)
                 .requiredFaction(ResourceIDs.FACTION_WILD_ID)
                 .items(Items.PAPER, ItemInit.DICE_20.get(), Items.NETHER_STAR, Items.TNT, Items.DIAMOND_BLOCK,
@@ -311,7 +312,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
     }
 
     // Smites start with a sword of their tier (iron, diamond, netherite), blood magic with a red stone rune
-    private void components(Consumer<FinishedRecipe> writer) {
+    private void components(RecipeOutput writer) {
         save(writer, component(SpellInit.BLOOD_SACRIFICE, 3)
                 .items(ItemInit.SACRIFICIAL_DAGGER.get(), STONE_RUNE_RED.get(), Items.GLASS_BOTTLE, Items.REDSTONE,
                         VINTEUM_DUST.get())
@@ -319,7 +320,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
 
         save(writer, component(SpellInit.BOOMING_SMITE, 4)
                 .items(Items.DIAMOND_SWORD, Items.GUNPOWDER, Items.TNT, MOTE_FIRE.get(),
-                        com.mna.blocks.BlockInit.DESERT_NOVA.get())
+                        DESERT_NOVA_BLOCK_ITEM.get())
                 .patterns(CIRCLE, DIAMOND, SQUARE));
 
         save(writer, component(SpellInit.BURNING_SMITE, 3)
@@ -397,7 +398,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .items(Items.NETHERITE_SWORD)
                 .tag(ItemTags.WOOL)
                 .tag(ItemTags.WOOL)
-                .items(com.mna.blocks.BlockInit.AUM.get(), ARCANE_ASH.get())
+                .items(AUM_BLOCK_ITEM.get(), ARCANE_ASH.get())
                 .patterns(INFINITY, SPLIT_TRIANGLE, DIAMOND));
 
         save(writer, component(SpellInit.WILD_DAMAGE, 3)
@@ -410,7 +411,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(CIRCLE, CIRCLE));
     }
 
-    private void shapes(Consumer<FinishedRecipe> writer) {
+    private void shapes(RecipeOutput writer) {
         save(writer, shape(SpellInit.COUNTER_ATTACK, 5)
                 .items(Items.SHIELD, RUNE_DEFENSE.get(), GREATER_MOTE_ARCANE.get(), GREATER_MOTE_ENDER.get())
                 .item(Items.CACTUS, 2)
@@ -423,7 +424,7 @@ public class ModRecipeProvider extends MnaRecipeProvider {
                 .patterns(INFINITY, SPLIT_TRIANGLE, HOURGLASS, INVERTED_SPLIT_TRIANGLE));
     }
 
-    private void magichem(Consumer<FinishedRecipe> writer) {
+    private void magichem(RecipeOutput writer) {
         save(writer, distillation(ItemInit.DICE.get())
                 .admixture("luck", 12).admixture("change", 8).essentia("precious", 6).admixture("instrument", 2)
                 .essentia("nigredo", 4));

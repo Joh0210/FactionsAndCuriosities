@@ -11,9 +11,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -29,7 +28,7 @@ public class PaladinSwordItem extends SwordItem implements IFactionSpecific, ITi
     private int tier = -1;
 
     public PaladinSwordItem(Tier tier, int p1, float p2, Item.Properties properties) {
-        super(tier, p1, p2, properties);
+        super(tier, properties.attributes(createAttributes(tier, p1, p2)));
     }
 
     @Override
@@ -78,7 +77,7 @@ public class PaladinSwordItem extends SwordItem implements IFactionSpecific, ITi
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.fnc.brimstone_sword.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
         this.tooltipAddition(tooltip);

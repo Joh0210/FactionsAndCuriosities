@@ -3,6 +3,7 @@ package de.joh.fnc.common.wildmagic;
 import com.mna.api.spells.targeting.SpellTarget;
 import com.mna.effects.EffectInit;
 import de.joh.fnc.api.wildmagic.WildMagicPotionEffect;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,7 +35,7 @@ public class EldrinSightWildMagic extends WildMagicPotionEffect {
     }
 
     @Override
-    public @NotNull MobEffect getMobEffect() {
-        return EffectInit.ELDRIN_SIGHT.get();
+    public @NotNull Holder<MobEffect> getMobEffect() {
+        return EffectInit.ELDRIN_SIGHT;
     }
 }

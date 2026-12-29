@@ -3,15 +3,15 @@ package de.joh.fnc.api.util;
 import de.joh.fnc.common.event.DamageEventHandler;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * Deals damage whose amount cannot be changed by other event handlers: the damage is a normal hit (so totems, death
  * messages and the damage handling of bosses still work), but changes of other handlers to its amount are reverted
- * ({@link #lockHurtAmount(LivingHurtEvent)}, {@link #recordDamageAmount(LivingDamageEvent)}, {@link #lockDamageAmount(LivingDamageEvent)}).
+ * ({@link #lockHurtAmount(LivingIncomingDamageEvent)}, {@link #recordDamageAmount(LivingDamageEvent.Pre)}, {@link #lockDamageAmount(LivingDamageEvent.Pre)}).
  * <br>Armor, shields, effects, enchantments and invulnerability frames are not handled here: the damage type should
  * ignore them with its tags.
  * <br>Only absorption is still applied, because it is part of the health of the target.
@@ -56,32 +56,32 @@ public class LockedDamageHelper {
     }
 
     /**
-     * Sets locked damage back to its amount. Called last in the {@link LivingHurtEvent}.
+     * Sets locked damage back to its amount. Called last in the {@link LivingIncomingDamageEvent}.
      * @see DamageEventHandler
      */
-    public static void lockHurtAmount(LivingHurtEvent event) {
+    public static void lockHurtAmount(LivingIncomingDamageEvent event) {
         if (isLocked(event.getEntity(), event.getSource())) {
             event.setAmount(lockedHurtAmount);
         }
     }
 
     /**
-     * Remembers the locked damage that is left after absorption. Called first in the {@link LivingDamageEvent}.
+     * Remembers the locked damage. Called first in the {@link LivingDamageEvent.Pre}.
      * @see DamageEventHandler
      */
-    public static void recordDamageAmount(LivingDamageEvent event) {
+    public static void recordDamageAmount(LivingDamageEvent.Pre event) {
         if (isLocked(event.getEntity(), event.getSource())) {
-            lockedDamageAmount = event.getAmount();
+            lockedDamageAmount = event.getNewDamage();
         }
     }
 
     /**
-     * Sets locked damage back to the amount remembered by {@link #recordDamageAmount(LivingDamageEvent)}. Called last in the {@link LivingDamageEvent}.
+     * Sets locked damage back to the amount remembered by {@link #recordDamageAmount(LivingDamageEvent.Pre)}. Called last in the {@link LivingDamageEvent.Pre}.
      * @see DamageEventHandler
      */
-    public static void lockDamageAmount(LivingDamageEvent event) {
+    public static void lockDamageAmount(LivingDamageEvent.Pre event) {
         if (isLocked(event.getEntity(), event.getSource()) && lockedDamageAmount >= 0) {
-            event.setAmount(lockedDamageAmount);
+            event.setNewDamage(lockedDamageAmount);
         }
     }
 

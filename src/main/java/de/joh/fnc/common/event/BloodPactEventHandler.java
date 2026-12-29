@@ -11,20 +11,20 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
-import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.event.CurioChangeEvent;
-import top.theillusivec4.curios.api.event.CurioEquipEvent;
+import top.theillusivec4.curios.api.event.CurioCanEquipEvent;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
 
@@ -41,7 +41,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * <br>Crafting unlock and the binding of manaweaving and Eldrin outputs are done by the mixins in {@code de.joh.fnc.mixins}.
  * @author Joh0210
  */
-@Mod.EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = FactionsAndCuriosities.MOD_ID)
 public class BloodPactEventHandler {
     /**
      * Ticks between two checks of the equipped pact items of a player
@@ -80,7 +80,7 @@ public class BloodPactEventHandler {
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (BloodPactHelper.isLocked(event.getEntity(), event.getItemStack())) {
             // the block itself can still be used (e.g. opening a chest), only the item is not
-            event.setUseItem(Event.Result.DENY);
+            event.setUseItem(TriState.FALSE);
         }
     }
 
@@ -138,16 +138,16 @@ public class BloodPactEventHandler {
     // ------------------------------------------------------------------------------------------------------------
 
     @SubscribeEvent
-    public static void onCurioEquip(CurioEquipEvent event) {
+    public static void onCurioEquip(CurioCanEquipEvent event) {
         if (event.getEntity() instanceof Player player && BloodPactHelper.isLocked(player, event.getStack())) {
-            event.setResult(Event.Result.DENY);
+            event.setEquipResult(TriState.FALSE);
         }
     }
 
     @SubscribeEvent
     public static void onEquipmentChange(LivingEquipmentChangeEvent event) {
         if (event.getEntity() instanceof Player player && !player.level().isClientSide()
-                && event.getSlot().getType() == EquipmentSlot.Type.ARMOR && BloodPactHelper.isLocked(player, event.getTo())) {
+                && event.getSlot().getType() == EquipmentSlot.Type.HUMANOID_ARMOR && BloodPactHelper.isLocked(player, event.getTo())) {
             PENDING_CHECKS.add(player.getUUID());
         }
     }
@@ -162,13 +162,14 @@ public class BloodPactEventHandler {
     }
 
     @SubscribeEvent
-    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide()) {
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide()) {
             return;
         }
-        boolean pending = PENDING_CHECKS.remove(event.player.getUUID());
-        if (pending || event.player.tickCount % CHECK_INTERVAL == 0) {
-            enforceLocks(event.player);
+        boolean pending = PENDING_CHECKS.remove(player.getUUID());
+        if (pending || player.tickCount % CHECK_INTERVAL == 0) {
+            enforceLocks(player);
         }
     }
 
@@ -178,7 +179,7 @@ public class BloodPactEventHandler {
      */
     public static void enforceLocks(@NotNull Player player) {
         for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (slot.getType() != EquipmentSlot.Type.ARMOR) {
+            if (slot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR) {
                 continue;
             }
             ItemStack stack = player.getItemBySlot(slot);

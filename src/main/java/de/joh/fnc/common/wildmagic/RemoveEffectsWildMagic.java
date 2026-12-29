@@ -6,8 +6,7 @@ import de.joh.fnc.api.util.Quality;
 import de.joh.fnc.api.wildmagic.WildMagicCOT;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.EffectCures;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -45,6 +44,6 @@ public class RemoveEffectsWildMagic extends WildMagicCOT {
 
         LivingEntity wildMagicTarget = targetsCaster ? source : target.getLivingEntity();
 
-        wildMagicTarget.curePotionEffects(new ItemStack(Items.MILK_BUCKET));
+        wildMagicTarget.removeEffectsCuredBy(EffectCures.MILK);
     }
 }

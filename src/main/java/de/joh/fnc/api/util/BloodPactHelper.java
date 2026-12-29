@@ -1,18 +1,15 @@
 package de.joh.fnc.api.util;
 
-import com.mna.Registries;
 import com.mna.api.faction.IFaction;
 import com.mna.api.spells.base.IModifiedSpellPart;
 import com.mna.api.spells.base.ISpellDefinition;
 import com.mna.api.spells.parts.Modifier;
 import com.mna.capabilities.playerdata.progression.PlayerProgressionProvider;
+import com.mna.Registries;
+import de.joh.fnc.common.init.DataComponentInit;
 import de.joh.fnc.common.init.FactionInit;
 import de.joh.fnc.common.init.ItemInit;
 import de.joh.fnc.common.item.BloodPactItem;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.NbtUtils;
-import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,11 +24,12 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
 /**
- * Everything about the Blood Pact that other code (and other mods) may need: the NBT of pacts and pact items, which
+ * Everything about the Blood Pact that other code (and other mods) may need: the data components of pacts and pact items ({@link BloodPactData}), which
  * pacts a player wears, whether a pact item is active, and the binding of crafted items.
  * <br>A <b>pact</b> is a {@link BloodPactItem}. It stores its ID, its faction (absent while it holds no item) and the
  * IDs of the items bound to it.
@@ -43,15 +41,6 @@ import java.util.UUID;
  * @author Joh0210
  */
 public class BloodPactHelper {
-    /**
-     * Compound key on both pacts and pact items
-     */
-    public static final String KEY = "fnc_blood_pact";
-    private static final String PACT_ID = "pact_id";
-    private static final String FACTION = "faction";
-    private static final String ITEMS = "items";
-    private static final String ITEM_ID = "item_id";
-
     // ------------------------------------------------------------------------------------------------------------
     // Factions
     // ------------------------------------------------------------------------------------------------------------
@@ -64,7 +53,7 @@ public class BloodPactHelper {
         if (faction == null) {
             return null;
         }
-        ResourceLocation id = Registries.Factions.get().getKey(faction);
+        ResourceLocation id = Registries.Factions.getKey(faction);
         return id == null ? null : id.toString();
     }
 
@@ -74,7 +63,7 @@ public class BloodPactHelper {
     @Nullable
     public static IFaction faction(@Nullable String factionId) {
         ResourceLocation id = factionId == null ? null : ResourceLocation.tryParse(factionId);
-        return id == null ? null : Registries.Factions.get().getValue(id);
+        return id == null ? null : Registries.Factions.get(id);
     }
 
     /**
@@ -85,7 +74,7 @@ public class BloodPactHelper {
         if (player == null) {
             return null;
         }
-        return player.getCapability(PlayerProgressionProvider.PROGRESSION).map(p -> p.getAlliedFaction()).orElse(null);
+        return player.getExistingData(PlayerProgressionProvider.PROGRESSION).map(p -> p.getAlliedFaction()).orElse(null);
     }
 
     /**
@@ -96,18 +85,17 @@ public class BloodPactHelper {
     }
 
     // ------------------------------------------------------------------------------------------------------------
-    // NBT of pacts
+    // Data of pacts
     // ------------------------------------------------------------------------------------------------------------
 
-    @Nullable
-    private static CompoundTag data(@NotNull ItemStack stack) {
-        CompoundTag tag = stack.getTag();
-        return tag != null && tag.contains(KEY, Tag.TAG_COMPOUND) ? tag.getCompound(KEY) : null;
+    @NotNull
+    private static BloodPactData.Pact pactData(@NotNull ItemStack pact) {
+        return pact.getOrDefault(DataComponentInit.BLOOD_PACT, BloodPactData.Pact.EMPTY);
     }
 
-    @NotNull
-    private static CompoundTag orCreateData(@NotNull ItemStack stack) {
-        return stack.getOrCreateTagElement(KEY);
+    @Nullable
+    private static BloodPactData.PactItem itemData(@NotNull ItemStack stack) {
+        return stack.get(DataComponentInit.BLOOD_PACT_ITEM);
     }
 
     /**
@@ -122,8 +110,7 @@ public class BloodPactHelper {
      */
     @Nullable
     public static UUID getPactId(@NotNull ItemStack pact) {
-        CompoundTag data = data(pact);
-        return data != null && data.hasUUID(PACT_ID) ? data.getUUID(PACT_ID) : null;
+        return pactData(pact).pactId().orElse(null);
     }
 
     /**
@@ -134,7 +121,8 @@ public class BloodPactHelper {
         UUID id = getPactId(pact);
         if (id == null) {
             id = UUID.randomUUID();
-            orCreateData(pact).putUUID(PACT_ID, id);
+            BloodPactData.Pact data = pactData(pact);
+            pact.set(DataComponentInit.BLOOD_PACT, new BloodPactData.Pact(Optional.of(id), data.faction(), data.items()));
         }
         return id;
     }
@@ -144,42 +132,24 @@ public class BloodPactHelper {
      */
     @Nullable
     public static String getPactFaction(@NotNull ItemStack pact) {
-        CompoundTag data = data(pact);
-        String faction = data != null && data.contains(FACTION, Tag.TAG_STRING) ? data.getString(FACTION) : null;
-        return BloodPactRules.effectiveFaction(faction, getPactItems(pact).size());
+        BloodPactData.Pact data = pactData(pact);
+        return BloodPactRules.effectiveFaction(data.faction().orElse(null), data.items().size());
     }
 
     /**
-     * @return IDs of the items bound to the pact
+     * @return IDs of the items bound to the pact, as a new modifiable list
      */
     @NotNull
     public static List<UUID> getPactItems(@NotNull ItemStack pact) {
-        CompoundTag data = data(pact);
-        if (data == null || !data.contains(ITEMS, Tag.TAG_LIST)) {
-            return new ArrayList<>();
-        }
-        List<UUID> items = new ArrayList<>();
-        for (Tag entry : data.getList(ITEMS, Tag.TAG_INT_ARRAY)) {
-            items.add(NbtUtils.loadUUID(entry));
-        }
-        return items;
+        return new ArrayList<>(pactData(pact).items());
     }
 
     /**
      * Stores the items of the pact. The faction is cleared when the pact holds no item anymore.
      */
     private static void setPactItems(@NotNull ItemStack pact, @NotNull List<UUID> items, @Nullable String faction) {
-        CompoundTag data = orCreateData(pact);
-        ListTag list = new ListTag();
-        for (UUID item : items) {
-            list.add(NbtUtils.createUUID(item));
-        }
-        data.put(ITEMS, list);
-        if (items.isEmpty() || faction == null) {
-            data.remove(FACTION);
-        } else {
-            data.putString(FACTION, faction);
-        }
+        pact.set(DataComponentInit.BLOOD_PACT, new BloodPactData.Pact(pactData(pact).pactId(),
+                items.isEmpty() ? Optional.empty() : Optional.ofNullable(faction), items));
     }
 
     /**
@@ -190,15 +160,14 @@ public class BloodPactHelper {
     }
 
     // ------------------------------------------------------------------------------------------------------------
-    // NBT of pact items
+    // Data of pact items
     // ------------------------------------------------------------------------------------------------------------
 
     /**
      * @return Is the stack a pact item (bound or orphaned)?
      */
     public static boolean isPactItem(@NotNull ItemStack stack) {
-        CompoundTag data = data(stack);
-        return data != null && data.hasUUID(ITEM_ID) && !isPact(stack);
+        return itemData(stack) != null && !isPact(stack);
     }
 
     /**
@@ -206,8 +175,8 @@ public class BloodPactHelper {
      */
     @Nullable
     public static UUID getItemId(@NotNull ItemStack stack) {
-        CompoundTag data = data(stack);
-        return data != null && data.hasUUID(ITEM_ID) ? data.getUUID(ITEM_ID) : null;
+        BloodPactData.PactItem data = itemData(stack);
+        return data == null ? null : data.itemId();
     }
 
     /**
@@ -215,8 +184,8 @@ public class BloodPactHelper {
      */
     @Nullable
     public static String getItemFaction(@NotNull ItemStack stack) {
-        CompoundTag data = data(stack);
-        return data != null && data.contains(FACTION, Tag.TAG_STRING) ? data.getString(FACTION) : null;
+        BloodPactData.PactItem data = itemData(stack);
+        return data == null ? null : data.faction();
     }
 
     /**
@@ -224,21 +193,27 @@ public class BloodPactHelper {
      */
     @Nullable
     public static UUID getBoundPactId(@NotNull ItemStack stack) {
-        CompoundTag data = data(stack);
-        return data != null && data.hasUUID(PACT_ID) ? data.getUUID(PACT_ID) : null;
+        BloodPactData.PactItem data = itemData(stack);
+        return data == null ? null : data.pactId().orElse(null);
+    }
+
+    /**
+     * Changes the pact the pact item is bound to.
+     * @param pactId ID of the pact, null to orphan the item
+     */
+    private static void setBoundPactId(@NotNull ItemStack stack, @Nullable UUID pactId) {
+        BloodPactData.PactItem data = itemData(stack);
+        if (data != null) {
+            stack.set(DataComponentInit.BLOOD_PACT_ITEM, new BloodPactData.PactItem(data.itemId(), data.faction(), Optional.ofNullable(pactId)));
+        }
     }
 
     /**
      * Removes all pact data from the stack, e.g. data copied from crafting inputs.
      */
     public static void removePactData(@NotNull ItemStack stack) {
-        CompoundTag tag = stack.getTag();
-        if (tag != null && tag.contains(KEY)) {
-            tag.remove(KEY);
-            if (tag.isEmpty()) {
-                stack.setTag(null);
-            }
-        }
+        stack.remove(DataComponentInit.BLOOD_PACT);
+        stack.remove(DataComponentInit.BLOOD_PACT_ITEM);
     }
 
     /**
@@ -246,9 +221,7 @@ public class BloodPactHelper {
      */
     public static void makePactItem(@NotNull ItemStack stack, @NotNull String factionId) {
         removePactData(stack);
-        CompoundTag data = orCreateData(stack);
-        data.putUUID(ITEM_ID, UUID.randomUUID());
-        data.putString(FACTION, factionId);
+        stack.set(DataComponentInit.BLOOD_PACT_ITEM, new BloodPactData.PactItem(UUID.randomUUID(), factionId, Optional.empty()));
     }
 
     // ------------------------------------------------------------------------------------------------------------
@@ -260,10 +233,11 @@ public class BloodPactHelper {
      */
     @NotNull
     public static List<SlotResult> getWornPacts(@Nullable LivingEntity entity) {
-        if (entity == null || !ItemInit.BLOOD_PACT.isPresent()) {
+        if (entity == null || !ItemInit.BLOOD_PACT.isBound()) {
             return Collections.emptyList();
         }
-        return CuriosApi.getCuriosInventory(entity).map(handler -> handler.findCurios(ItemInit.BLOOD_PACT.get())).orElse(Collections.emptyList());
+        // Not findCurios(Item): Curios caches its result for the current tick, so a pact that was just put on or taken off would be missed
+        return CuriosApi.getCuriosInventory(entity).map(handler -> handler.findCurios(BloodPactHelper::isPact)).orElse(Collections.emptyList());
     }
 
     /**
@@ -434,7 +408,7 @@ public class BloodPactHelper {
             items.add(itemId);
         }
         setPactItems(pact, items, factionId);
-        orCreateData(item).putUUID(PACT_ID, getOrCreatePactId(pact));
+        setBoundPactId(item, getOrCreatePactId(pact));
     }
 
     /**
@@ -456,10 +430,7 @@ public class BloodPactHelper {
             case UNBIND -> {
                 items.remove(itemId);
                 setPactItems(pact, items, getPactFaction(pact));
-                CompoundTag data = data(item);
-                if (data != null) {
-                    data.remove(PACT_ID);
-                }
+                setBoundPactId(item, null);
             }
             case REMOVE_STALE -> {
                 items.remove(itemId);

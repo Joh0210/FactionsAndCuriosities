@@ -1,22 +1,27 @@
 package de.joh.fnc.common.init;
 
-import de.joh.fnc.FactionsAndCuriosities;
-import de.joh.fnc.common.enchantment.HolySmiteEnchantment;
+import de.joh.fnc.common.util.RLoc;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 
 /**
- * Init of all mod items.
+ * Keys of all mod enchantments. The enchantments themselves are defined in {@code data/fnc/enchantment}.
  * @author Joh0210
  */
 public class EnchantmentInit {
-    public static final DeferredRegister<Enchantment> ENCHANTMENTS = DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, FactionsAndCuriosities.MOD_ID);
+    /**
+     * The Smites of the sword count as magical damage that pierces armor.
+     */
+    public static final ResourceKey<Enchantment> HOLY_SMITE = ResourceKey.create(Registries.ENCHANTMENT, RLoc.create("holy_smite"));
 
-    public static final RegistryObject<Enchantment> HOLY_SMITE = ENCHANTMENTS.register("holy_smite", () -> new HolySmiteEnchantment(Enchantment.Rarity.VERY_RARE));
-    public static void register(IEventBus eventBus) {
-        ENCHANTMENTS.register(eventBus);
+    /**
+     * @return The enchantment Holy Smite of the level. Enchantments are loaded from the data packs, so they differ per world.
+     */
+    public static @NotNull Holder<Enchantment> getHolySmite(@NotNull Level level) {
+        return level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(HOLY_SMITE);
     }
 }

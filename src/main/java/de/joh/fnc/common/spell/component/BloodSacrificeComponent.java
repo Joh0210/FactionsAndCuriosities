@@ -98,6 +98,6 @@ public class BloodSacrificeComponent extends SpellEffect implements IDamageCompo
 
     @Override
     public SoundEvent SoundEffect() {
-        return SFX.Spell.Buff.BLOOD;
+        return SFX.Spell.Buff.BLOOD.get();
     }
 }

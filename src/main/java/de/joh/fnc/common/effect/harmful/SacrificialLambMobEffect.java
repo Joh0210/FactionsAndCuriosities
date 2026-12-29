@@ -1,43 +1,43 @@
 package de.joh.fnc.common.effect.harmful;
 
+import com.mna.api.entities.DamageHelper;
 import de.joh.fnc.api.util.BloodMagicHelper;
-import de.joh.fnc.common.capability.GamblerBlowCapabilityProvider;
+import de.joh.fnc.api.util.EffectEndListener;
+import de.joh.fnc.common.init.AttachmentInit;
 import de.joh.fnc.common.init.EffectInit;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.UUID;
 
 /**
  * If the opponent takes damage, it is used as a sacrifice for the blood mage who casted the original spell.
  * @author Joh0210
  */
-public class SacrificialLambMobEffect extends MobEffect {
+public class SacrificialLambMobEffect extends MobEffect implements EffectEndListener {
     public SacrificialLambMobEffect() {
         super(MobEffectCategory.HARMFUL, 0x440000);
     }
 
     @Override
-    public void removeAttributeModifiers(@NotNull LivingEntity livingEntity, @NotNull AttributeMap attributeMap, int amplifier) {
-        livingEntity.getCapability(GamblerBlowCapabilityProvider.GAMBLER_BLOW).ifPresent(cap -> cap.setSacrificialLambSource(null));
-        super.removeAttributeModifiers(livingEntity, attributeMap, amplifier);
+    public void onEffectEnd(@NotNull LivingEntity livingEntity, int amplifier) {
+        livingEntity.getData(AttachmentInit.GAMBLER_BLOW).setSacrificialLambSource(null);
     }
 
-    public static void sacrificeLamb(LivingDamageEvent event) {
-        if (!event.getEntity().level().isClientSide() && event.getEntity().hasEffect(EffectInit.SACRIFICIAL_LAMB.get())) {
-            event.getEntity().getCapability(GamblerBlowCapabilityProvider.GAMBLER_BLOW).ifPresent(cap -> {
-                if (cap.getSacrificialLambSource() != null) {
-                    if(cap.getSacrificialLambSource() != event.getEntity().getUUID()) {
-                        Player bloodMage = event.getEntity().level().getPlayerByUUID(cap.getSacrificialLambSource());
-                        if (bloodMage != null) {
-                            BloodMagicHelper.regenerateMana(bloodMage, event.getEntity(), event.getAmount());
-                        }
-                    }
+    public static void sacrificeLamb(LivingDamageEvent.Pre event) {
+        LivingEntity target = event.getEntity();
+        if (!target.level().isClientSide() && target.hasEffect(EffectInit.SACRIFICIAL_LAMB)) {
+            UUID source = target.getData(AttachmentInit.GAMBLER_BLOW).getSacrificialLambSource();
+            if (source != null && !source.equals(target.getUUID())) {
+                Player bloodMage = target.level().getPlayerByUUID(source);
+                if (bloodMage != null) {
+                    BloodMagicHelper.regenerateMana(bloodMage, target, DamageHelper.getHealthDamage(event));
                 }
-            });
+            }
         }
     }
 }

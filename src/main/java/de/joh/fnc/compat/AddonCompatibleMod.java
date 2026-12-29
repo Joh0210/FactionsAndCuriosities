@@ -1,7 +1,8 @@
 package de.joh.fnc.compat;
 
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 
 /**
  * Abstract loader for optional other mods
@@ -13,7 +14,7 @@ public abstract class AddonCompatibleMod
 
     public abstract String getModID();
 
-    public void tryLoad()
+    public void tryLoad(IEventBus modEventBus)
     {
         if (ModList.get().isLoaded(this.getModID()))
         {
@@ -21,7 +22,7 @@ public abstract class AddonCompatibleMod
 
             try
             {
-                this.onLoad();
+                this.onLoad(modEventBus);
             }
             catch (Exception e)
             {
@@ -32,7 +33,7 @@ public abstract class AddonCompatibleMod
 
     }
 
-    protected abstract void onLoad();
+    protected abstract void onLoad(IEventBus modEventBus);
 
     public boolean isLoaded()
     {
@@ -41,6 +42,6 @@ public abstract class AddonCompatibleMod
 
     public ResourceLocation getLocation(String path)
     {
-        return new ResourceLocation(this.getModID(), path);
+        return ResourceLocation.fromNamespaceAndPath(this.getModID(), path);
     }
 }

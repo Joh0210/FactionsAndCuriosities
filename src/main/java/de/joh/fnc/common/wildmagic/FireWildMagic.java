@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
+import net.neoforged.fml.util.ObfuscationReflectionHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -59,7 +59,7 @@ public class FireWildMagic extends WildMagicCOT {
     protected void performWildMagic(@NotNull LivingEntity source, @Nullable SpellTarget target, @NotNull SpellPartTags spellPartTag) {
         if(targetsCaster || target != null){
             if (targetsCaster || target.getLivingEntity() != null) {
-                (targetsCaster ? source : target.getLivingEntity()).setSecondsOnFire(duration);
+                (targetsCaster ? source : target.getLivingEntity()).igniteForSeconds(duration);
 
             } else if (target.getBlock() != null && !source.level().isEmptyBlock(target.getBlock())) {
                 if (source.level().getBlockEntity(target.getBlock()) instanceof AbstractFurnaceBlockEntity furnace) {

@@ -13,9 +13,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -29,7 +28,7 @@ import java.util.function.Consumer;
  */
 public class WildPickaxeItem extends PickaxeItem implements IFactionSpecific, IDragonMagicItem {
     public WildPickaxeItem() {
-        super(ToolMaterials.WILD, 1, -2.9F, new Item.Properties());
+        super(ToolMaterials.WILD, new Item.Properties().attributes(createAttributes(ToolMaterials.WILD, 1, -2.9F)));
     }
 
     @Override
@@ -56,7 +55,7 @@ public class WildPickaxeItem extends PickaxeItem implements IFactionSpecific, ID
      * Item does not break
      */
     @Override
-    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<T> onBroken) {
+    public <T extends LivingEntity> int damageItem(@NotNull ItemStack stack, int amount, T entity, @NotNull Consumer<Item> onBroken) {
         return super.damageItem(stack, 0, entity, onBroken);
     }
 
@@ -72,7 +71,7 @@ public class WildPickaxeItem extends PickaxeItem implements IFactionSpecific, ID
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.fnc.wild_pickaxe.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
         this.tooltipAddition(tooltip);

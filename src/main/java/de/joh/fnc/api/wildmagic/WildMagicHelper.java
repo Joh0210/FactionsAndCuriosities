@@ -2,16 +2,16 @@ package de.joh.fnc.api.wildmagic;
 
 import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.targeting.SpellTarget;
-import de.joh.fnc.FactionsAndCuriosities;
+import de.joh.fnc.api.event.PerformWildMagicEvent;
 import de.joh.fnc.api.util.AttributeInit;
 import de.joh.fnc.common.init.EffectInit;
-import de.joh.fnc.api.event.PerformWildMagicEvent;
 import de.joh.fnc.common.util.Registries;
+import de.joh.fnc.FactionsAndCuriosities;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraftforge.common.MinecraftForge;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -36,7 +36,7 @@ public class WildMagicHelper {
      */
     public static WildMagic[] getAllWildMagic(){
         if(allWildMagic == null){
-            allWildMagic = Registries.WILD_MAGIC.get().getValues().toArray(new WildMagic[0]);
+            allWildMagic = Registries.WILD_MAGIC.stream().toArray(WildMagic[]::new);
         }
 
         return allWildMagic;
@@ -112,31 +112,31 @@ public class WildMagicHelper {
         //todo: Use Event instead
         int wildMagicLuck = 0;
 
-        AttributeInstance modifierAttribute = entity.getAttribute(AttributeInit.WILD_MAGIC_LUCK.get());
+        AttributeInstance modifierAttribute = entity.getAttribute(AttributeInit.WILD_MAGIC_LUCK);
         if(modifierAttribute != null){
             wildMagicLuck += (int)modifierAttribute.getValue();
         }
 
-        if(entity.hasEffect(EffectInit.BAD_WILD_MAGIC.get())){
-            wildMagicLuck -= entity.getEffect(EffectInit.BAD_WILD_MAGIC.get()).getAmplifier() + 1;
+        if(entity.hasEffect(EffectInit.BAD_WILD_MAGIC)){
+            wildMagicLuck -= entity.getEffect(EffectInit.BAD_WILD_MAGIC).getAmplifier() + 1;
         }
 
-        if(entity.hasEffect(EffectInit.GOOD_WILD_MAGIC.get())){
-            wildMagicLuck += entity.getEffect(EffectInit.GOOD_WILD_MAGIC.get()).getAmplifier() + 1;
+        if(entity.hasEffect(EffectInit.GOOD_WILD_MAGIC)){
+            wildMagicLuck += entity.getEffect(EffectInit.GOOD_WILD_MAGIC).getAmplifier() + 1;
         }
 
         return wildMagicLuck;
     }
 
     /**
-     * Performs the given Wild Magic, and posts the PerformWildMagicEvent on the Forge Event-Bus,
+     * Performs the given Wild Magic, and posts the PerformWildMagicEvent on the NeoForge Event-Bus,
      * which could be canceled, so the Wild Magic will not be performed
      * @return false if canceled or if it could not be performed
      */
     public static boolean performWildMagic(@NotNull WildMagic wildMagic, @NotNull LivingEntity source, @Nullable SpellTarget target, @NotNull SpellPartTags componentTag, boolean cancelable){
         if(wildMagic.canBePerformed(source, target)){
             PerformWildMagicEvent event = new PerformWildMagicEvent(source, target, wildMagic, componentTag, cancelable);
-            MinecraftForge.EVENT_BUS.post(event);
+            NeoForge.EVENT_BUS.post(event);
             if(event.isCanceled() && cancelable) {
                 return false;
             }

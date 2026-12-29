@@ -3,6 +3,7 @@ package de.joh.fnc.common.wildmagic;
 import com.mna.api.spells.SpellPartTags;
 import de.joh.fnc.api.util.Quality;
 import de.joh.fnc.api.wildmagic.WildMagicPotionEffect;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
@@ -24,7 +25,7 @@ public class PoisonWildMagic extends WildMagicPotionEffect {
     }
 
     @Override
-    public @NotNull MobEffect getMobEffect() {
+    public @NotNull Holder<MobEffect> getMobEffect() {
         return MobEffects.POISON;
     }
 
