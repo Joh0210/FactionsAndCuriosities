@@ -12,7 +12,9 @@
 ### Wild Courts 
 The Wild Courts use magic in its purest and most untamed form. <br>Their magic is as powerful as it is dangerous. Whenever they access it, there is a small chance that the wild magic will cause a random event.
 ### Paladins
-Paladins  use magic in combination with martial techniques. This makes them very good guards, fighters and enforcers. The spell components of Paladins consists of powerful Smites!
+Paladins use magic in combination with martial techniques. This makes them very good guards, fighters and enforcers. The spell components of Paladins consists of powerful Smites!
+### Blood Mages
+Blood Mages pay for even greater magical power with their own life force, or with that of others. <br>Their artifacts leave a bittersweet taste: every gift demands a sacrifice. And through a Blood Pact, even the secrets of other factions are within their reach.
 
 ## Content
 The Codex has all the necessary information about the added elements. (But the content is only displayed when playing in American English (en_us))

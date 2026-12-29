@@ -1097,7 +1097,7 @@
             "bold": true
           },
           {
-            "text": " increases the efficiency of the mana siphon.\n\nThis can only be crafted by those aligned with the "
+            "text": " increases the efficiency of the mana siphon, and so does your tier. Only health the target actually loses is turned into mana, and the blood of others is not as potent as your own.\n\nThis can only be crafted by those aligned with the "
           },
           {
             "text": "Blood Mages",
@@ -1875,7 +1875,7 @@
         "value": "",
         "json": [
           {
-            "text": "The Sacrificial Dagger is a vital tool for any aspiring blood mage. \n\nBy performing a ritualistic sacrifice of your own vitality, you can quickly replenish your mana reserves. Each use drains one heart, but restores a significant amount of mana to your blood network.\n\nWhile particularly useful for blood mages, who rely on sacrifices for mana regeneration, any practitioner can craft and use this tool."
+            "text": "The Sacrificial Dagger is a vital tool for any aspiring blood mage. \n\nBy performing a ritualistic sacrifice of your own vitality, you can quickly replenish your mana reserves. Each use drains one heart, but restores a significant amount of mana to your blood network.\n\nWhile particularly useful for blood mages, who rely on sacrifices for mana regeneration, any practitioner can craft and use this tool. Your blood grows more potent with every tier you reach, but nobody turns it into mana as efficiently as a true Blood Mage."
           }
         ]
       }
@@ -2794,14 +2794,14 @@
             "color": "dark_red"
           },
           {
-            "text": " delve into magic in its most visceral and forbidden form. Their path is a bittersweet symphony of immense power and inevitable pain.\n\nThey gain access to devastating abilities, but to harness this power, they must suffer alongside their foes. Their mana does "
+            "text": " delve into magic in its most visceral and forbidden form. They pay for even greater magical power with their own life force, or with that of others.\n\nTheir mana does "
           },
           {
             "text": "not regenerate naturally",
             "color": "dark_red"
           },
           {
-            "text": ". Instead, a Blood Mage's mana bar must be replenished with their own life force, most commonly through the ritualistic use of a "
+            "text": ". Instead, a Blood Mage's mana bar must be replenished by sacrifice, most commonly through the ritualistic use of a "
           },
           {
             "text": "Sacrificial Dagger",
@@ -2815,7 +2815,7 @@
             "color": "dark_purple"
           },
           {
-            "text": " compared to the natural reserves of a traditional wizard. Furthermore, as their magical mastery and level increase, the efficiency of converting their own life essence into magic becomes far greater.\n\nBlood Mage artefacts and spell components are designed to manipulate life essence in deadly ways. This includes components such as "
+            "text": " compared to the natural reserves of a traditional wizard. They never have to wait for their mana to return: as long as they have life to give, they can refill it at any moment. Nobody converts life essence into magic as efficiently as they do, and with every tier they reach, their blood becomes far more potent.\n\nTheir artefacts leave a bittersweet taste: every gift demands a sacrifice. Their spell components manipulate life essence in deadly ways, such as "
           },
           {
             "text": "Blood Damage",
@@ -2836,7 +2836,14 @@
             "color": "dark_red"
           },
           {
-            "text": ".\n\nThey are allied with the "
+            "text": ".\n\nAnd through a "
+          },
+          {
+            "text": "Blood Pact",
+            "color": "dark_red"
+          },
+          {
+            "text": ", even the secrets of other factions are within their reach.\n\nThey are allied with the "
           },
           {
             "text": "Undead",

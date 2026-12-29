@@ -5,6 +5,7 @@ import de.joh.fnc.api.util.BloodMagicHelper;
 import de.joh.fnc.api.util.EffectEndListener;
 import de.joh.fnc.common.init.AttachmentInit;
 import de.joh.fnc.common.init.EffectInit;
+import de.joh.fnc.common.util.CommonConfig;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,7 +16,8 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 
 /**
- * If the opponent takes damage, it is used as a sacrifice for the blood mage who casted the original spell.
+ * If the opponent takes damage, it is used as a sacrifice for the blood mage who casted the original spell:
+ * {@link CommonConfig#BLOOD_PER_DRAINED_HP} per HP lost, multiplied by the {@link BloodMagicHelper#getBloodModifier} of the blood mage.
  * @author Joh0210
  */
 public class SacrificialLambMobEffect extends MobEffect implements EffectEndListener {
@@ -35,7 +37,9 @@ public class SacrificialLambMobEffect extends MobEffect implements EffectEndList
             if (source != null && !source.equals(target.getUUID())) {
                 Player bloodMage = target.level().getPlayerByUUID(source);
                 if (bloodMage != null) {
-                    BloodMagicHelper.regenerateMana(bloodMage, target, DamageHelper.getHealthDamage(event));
+                    // overkill yields no blood
+                    float lost = Math.min(DamageHelper.getHealthDamage(event), target.getHealth());
+                    BloodMagicHelper.regenerateMana(bloodMage, target, lost * CommonConfig.BLOOD_PER_DRAINED_HP.get().floatValue());
                 }
             }
         }

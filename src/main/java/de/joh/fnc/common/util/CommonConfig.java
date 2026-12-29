@@ -1,6 +1,7 @@
 package de.joh.fnc.common.util;
 
 import de.joh.fnc.api.event.ShouldCauseWildMagicEvent;
+import de.joh.fnc.api.util.BloodMagicHelper;
 import de.joh.fnc.api.util.FinalRestHelper;
 import de.joh.fnc.common.effect.smite.DispellingSmite;
 import de.joh.fnc.common.init.EffectInit;
@@ -200,6 +201,30 @@ public class CommonConfig {
     public static final ModConfigSpec.ConfigValue<Integer> FINAL_REST_RESISTANT_DAMAGE;
 
     /**
+     * Base amount of blood per HP of the own health sacrificed with the Sacrificial Dagger or the Sacrifice Bracelet
+     * @see BloodMagicHelper#getBloodModifier
+     */
+    public static final ModConfigSpec.ConfigValue<Double> BLOOD_PER_SACRIFICED_HP;
+
+    /**
+     * Base amount of blood per HP lost by a target of Blood Damage or Sacrificial Lamb
+     * @see BloodMagicHelper#getBloodModifier
+     */
+    public static final ModConfigSpec.ConfigValue<Double> BLOOD_PER_DRAINED_HP;
+
+    /**
+     * How much more blood (in %) does every tier above the first yield?
+     * @see BloodMagicHelper#getBloodModifier
+     */
+    public static final ModConfigSpec.ConfigValue<Integer> BLOOD_BONUS_PER_TIER;
+
+    /**
+     * Factor (in %) on the blood gained by players allied with the Blood Mages, multiplied with the bonus of the tier
+     * @see BloodMagicHelper#getBloodModifier
+     */
+    public static final ModConfigSpec.ConfigValue<Integer> BLOOD_MAGE_FACTOR;
+
+    /**
      * Ticks between two sacrifices of the Sacrifice Bracelet
      * @see de.joh.fnc.common.item.SacrificeBraceletItem
      */
@@ -316,6 +341,13 @@ public class CommonConfig {
         FINAL_REST_THRESHOLD_PER_MAGNITUDE = BUILDER.defineInRange("By how much does every further magnitude raise the threshold (in % of the maximum health)?", 5, 0, 100);
         FINAL_REST_MAX_THRESHOLD = BUILDER.comment("Also limits magnitudes raised above their maximum, e.g. by Empowered Magic.").defineInRange("Maximum threshold (in % of the maximum health)", 25, 0, 100);
         FINAL_REST_RESISTANT_DAMAGE = BUILDER.comment("Entities in the entity type tag fnc:final_rest_resistant (by default #forge:bosses) are not killed. Below the threshold they take this share of the threshold health as damage instead, e.g. 50 at a threshold of 25% deals 12.5% of the maximum health. The damage cannot be changed by armor, effects or damage adjustments. 0 makes them immune.").defineInRange("Damage dealt to resistant entities (in % of the threshold health)", 50, 0, 100);
+        BUILDER.pop();
+
+        BUILDER.push("Blood Magic");
+        BLOOD_PER_SACRIFICED_HP = BUILDER.comment("Blood gained = HP lost * base blood per HP * (1 + (tier - 1) * bonus per tier) * factor for Blood Mages. With the default values a Blood Mage gains 16 / 20 / 24 blood per HP of their own health at tier 3 / 4 / 5, and half as much from the health of others.").defineInRange("Base amount of blood per HP sacrificed with the Sacrificial Dagger or the Sacrifice Bracelet", 4.0, 0.0, 1000.0);
+        BLOOD_PER_DRAINED_HP = BUILDER.comment("Only health that was actually lost counts. The magnitude of Blood Damage is multiplied on top.").defineInRange("Base amount of blood per HP lost by a target of Blood Damage or Sacrificial Lamb", 2.0, 0.0, 1000.0);
+        BLOOD_BONUS_PER_TIER = BUILDER.comment("Applies to players of all factions.").defineInRange("How much more blood does every tier above the first yield (in %)?", 50, 0, 1000);
+        BLOOD_MAGE_FACTOR = BUILDER.comment("Multiplied with the bonus of the tier. 100 makes Blood Mages as efficient as everyone else.").defineInRange("By which factor is the blood gained by Blood Mages multiplied (in %)?", 200, 100, 10000);
         BUILDER.pop();
 
         BUILDER.push("Sacrifice Bracelet");

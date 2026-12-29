@@ -58,10 +58,12 @@ public class SacrificeBraceletItem extends BaseDragonMagicItem implements IFacti
 
     /**
      * @param wearer Wearer of the bracelet
-     * @return How much blood the wearer regains per HP sacrificed: the same as with the {@link SacrificialDaggerItem}, doubled with Dragon Magic
+     * @return Base amount of blood per HP sacrificed, before the {@link BloodMagicHelper#getBloodModifier} of the wearer:
+     * {@link CommonConfig#BLOOD_PER_SACRIFICED_HP} like the {@link SacrificialDaggerItem}, twice as much with Dragon Magic
      */
     public float getEfficiency(@NotNull LivingEntity wearer) {
-        return this.hasDragonMagic(wearer) ? SacrificialDaggerItem.BLOOD_PER_HP * 2 : SacrificialDaggerItem.BLOOD_PER_HP;
+        float bloodPerHP = CommonConfig.BLOOD_PER_SACRIFICED_HP.get().floatValue();
+        return this.hasDragonMagic(wearer) ? bloodPerHP * 2 : bloodPerHP;
     }
 
     @Override

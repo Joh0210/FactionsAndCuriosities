@@ -1,6 +1,7 @@
 package de.joh.fnc.common.item;
 
 import de.joh.fnc.api.util.BloodMagicHelper;
+import de.joh.fnc.common.util.CommonConfig;
 import de.joh.tnl.api.item.IDragonMagicItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -20,14 +21,15 @@ import java.util.List;
 
 /**
  * An item that allows the player to sacrifice their own health for blood magic mana.
+ * <br>Works for everyone, but the yield rises with the tier and is higher for Blood Mages ({@link BloodMagicHelper#getBloodModifier}).
  * <br>Dragon Magic: The sacrifice yields twice as much blood per HP.
  * @author Joh0210
  */
 public class SacrificialDaggerItem extends Item implements IDragonMagicItem {
     /**
-     * How much blood one HP sacrificed yields without Dragon Magic. Also used by the {@link SacrificeBraceletItem}.
+     * HP the dagger sacrifices with each use
      */
-    public static final float BLOOD_PER_HP = 4.0F;
+    public static final float SACRIFICE_AMOUNT = 2.0F;
 
     public SacrificialDaggerItem() {
         super(new Item.Properties().stacksTo(1));
@@ -40,10 +42,12 @@ public class SacrificialDaggerItem extends Item implements IDragonMagicItem {
 
     /**
      * @param user Player who sacrifices their health with the dagger
-     * @return How much blood the user regains per HP sacrificed: {@link #BLOOD_PER_HP}, twice as much with Dragon Magic
+     * @return Base amount of blood per HP sacrificed, before the {@link BloodMagicHelper#getBloodModifier} of the user:
+     * {@link CommonConfig#BLOOD_PER_SACRIFICED_HP}, twice as much with Dragon Magic
      */
     public float getEfficiency(@NotNull LivingEntity user) {
-        return this.hasDragonMagic(user) ? BLOOD_PER_HP * 2 : BLOOD_PER_HP;
+        float bloodPerHP = CommonConfig.BLOOD_PER_SACRIFICED_HP.get().floatValue();
+        return this.hasDragonMagic(user) ? bloodPerHP * 2 : bloodPerHP;
     }
 
     @Override
@@ -65,7 +69,7 @@ public class SacrificialDaggerItem extends Item implements IDragonMagicItem {
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand usedHand) {
         if (!level.isClientSide) {
             // the sacrifice cannot be changed by anything, so the exchange rate always stays the same
-            BloodMagicHelper.sacrificeSelf(player, 2.0f, this.getEfficiency(player));
+            BloodMagicHelper.sacrificeSelf(player, SACRIFICE_AMOUNT, this.getEfficiency(player));
             player.getCooldowns().addCooldown(this, 10);
         }
         return InteractionResultHolder.success(player.getItemInHand(usedHand));

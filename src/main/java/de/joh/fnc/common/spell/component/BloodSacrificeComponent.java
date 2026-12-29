@@ -16,6 +16,7 @@ import com.mna.api.spells.targeting.SpellSource;
 import com.mna.api.spells.targeting.SpellTarget;
 import de.joh.fnc.api.util.BloodMagicHelper;
 import de.joh.fnc.common.init.FactionInit;
+import de.joh.fnc.common.util.CommonConfig;
 import de.joh.fnc.common.util.RLoc;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -24,7 +25,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * A blood damage spell that deals damage and replenishes the caster's mana.
+ * A blood damage spell that deals damage and replenishes the caster's mana: {@link CommonConfig#BLOOD_PER_DRAINED_HP}
+ * per HP the target actually lost, multiplied by the magnitude and the {@link BloodMagicHelper#getBloodModifier} of the caster.
  * @author Joh0210
  */
 public class BloodSacrificeComponent extends SpellEffect implements IDamageComponent {
@@ -52,12 +54,10 @@ public class BloodSacrificeComponent extends SpellEffect implements IDamageCompo
                     source.getCaster()
             );
 
-            entity.hurt(damageSource, damage);
-
             if (source.getCaster() instanceof Player caster) {
-                // TODO: The damage might be reduced by enchantments or other effects. 
-                //  Currently, we use the theoretical damage for mana replenishment.
-                BloodMagicHelper.regenerateMana(caster, entity, damage * efficiency);
+                BloodMagicHelper.drain(caster, entity, damageSource, damage, CommonConfig.BLOOD_PER_DRAINED_HP.get().floatValue() * efficiency);
+            } else {
+                entity.hurt(damageSource, damage);
             }
 
             return ComponentApplicationResult.SUCCESS;

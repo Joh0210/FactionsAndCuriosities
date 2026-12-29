@@ -72,7 +72,7 @@ public class BloodCastingResource extends SimpleCastingResource {
         }
 
         public int getFrameV() {
-            return 0;
+            return 96;
         }
 
         public ItemStack getBadgeItem() {
@@ -80,7 +80,7 @@ public class BloodCastingResource extends SimpleCastingResource {
         }
 
         public int getBadgeItemOffsetY() {
-            return 9;
+            return 10;
         }
 
         public int getFillWidth() {
@@ -88,7 +88,7 @@ public class BloodCastingResource extends SimpleCastingResource {
         }
 
         public int getLevelDisplayY() {
-            return this.getFrameHeight() - 1;
+            return this.getFrameHeight() - 0;
         }
     }
 }
