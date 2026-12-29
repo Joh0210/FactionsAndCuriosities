@@ -270,6 +270,62 @@ tasks.named('wrapper', Wrapper) {
     distributionType = Wrapper.DistributionType.BIN
 }
 
+// Makes sure the mod still works when optional mods are missing. In the dev environment they are always loaded, so a
+// wrong import would only crash for players. The compiled classes are checked, so Javadoc-only imports are fine.
+// Runs automatically with "build", "check" and "jar".
+tasks.register('checkOptionalMods') {
+    group = 'verification'
+    description = 'Fails if optional mods are used outside of their compat package.'
+
+    // To support another optional mod, add an entry here:
+    //   modPackage:    package of the optional mod
+    //   compatPackage: the only package that is allowed to use it
+    //   entryPoint:    the only class of the compatPackage that may be used from outside
+    def optionalMods = [
+            [modPackage: 'de/joh/dmnr/', compatPackage: 'de/joh/fnc/compat/dmnr/', entryPoint: 'de/joh/fnc/compat/dmnr/AddonDmnr'],
+    ]
+    // Libraries that do not exist on a dedicated server and are easily imported by accident
+    def forbiddenPackages = ['com/mojang/text2speech/']
+
+    def classDirs = sourceSets.main.output.classesDirs
+    inputs.files(classDirs)
+    outputs.upToDateWhen { true }
+
+    doLast {
+        def problems = []
+        classDirs.asFileTree.matching { include '**/*.class' }.visit { file ->
+            if (file.directory) return
+            def className = file.path - '.class'
+            // Class references are stored as plain text (e.g. "de/joh/dmnr/Foo") in the class file
+            def content = file.file.getText('ISO-8859-1')
+            def usedClasses = { String pkg -> content.findAll(java.util.regex.Pattern.quote(pkg) + '[\\w/$]+').unique() }
+
+            forbiddenPackages.each { pkg ->
+                usedClasses(pkg).each { problems << "$className uses $it, which does not exist on a dedicated server" }
+            }
+            optionalMods.each { mod ->
+                if (className.startsWith(mod.compatPackage)) {
+                    // Forge loads these classes on its own, even if the optional mod is missing
+                    if (content.contains('Lnet/minecraftforge/fml/common/Mod$EventBusSubscriber;')) {
+                        problems << "$className uses @Mod.EventBusSubscriber, register it in $mod.entryPoint instead"
+                    }
+                } else {
+                    usedClasses(mod.modPackage).each { problems << "$className uses $it outside of $mod.compatPackage" }
+                    usedClasses(mod.compatPackage).findAll { it != mod.entryPoint }.each {
+                        problems << "$className uses $it, only $mod.entryPoint may be used from outside"
+                    }
+                }
+            }
+        }
+        if (problems) {
+            throw new GradleException("Found code that crashes if a mod or library is missing:\n - " + problems.sort().join('\n - '))
+        }
+    }
+}
+
+tasks.named('check') { dependsOn 'checkOptionalMods' }
+tasks.named('jar') { dependsOn 'checkOptionalMods' }
+
 // IntelliJ IDEA no longer downloads sources and Javadoc of dependencies on its own.
 idea {
     module {

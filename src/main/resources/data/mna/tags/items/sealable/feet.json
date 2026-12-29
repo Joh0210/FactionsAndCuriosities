@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "fnc:mischief_boots",
+    "fnc:divine_boots",
+    { "id": "fnc:mischief_dragon_mage_boots", "required": false },
+    { "id": "fnc:divine_dragon_mage_boots", "required": false }
+  ]
+}
