@@ -1,0 +1,21 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "mna:mundane_ring",
+    "mna:rune_aura",
+    "mna:mana_crystal_fragment",
+    "mna:mote_arcane",
+    "mna:chimerite_gem",
+    "mna:purified_vinteum_dust",
+    "mna:purified_vinteum_dust"
+  ],
+  "output": "fnc:aura_fraud_ring",
+  "patterns": [
+    "mna:manaweave_patterns/diamond",
+    "mna:manaweave_patterns/bolt",
+    "mna:manaweave_patterns/diamond"
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:paladin",
+  "tier": 3
+}

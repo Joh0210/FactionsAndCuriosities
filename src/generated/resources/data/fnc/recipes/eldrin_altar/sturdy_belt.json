@@ -1,0 +1,23 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "mna:belt_buckle",
+    "minecraft:shield",
+    "minecraft:netherite_ingot",
+    "mna:greater_mote_earth",
+    "minecraft:obsidian",
+    "minecraft:obsidian",
+    "minecraft:wool",
+    "minecraft:wool"
+  ],
+  "output": "fnc:sturdy_belt",
+  "power_requirements": [
+    {
+      "affinity": "EARTH",
+      "amount": 2000
+    }
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:blood_mage",
+  "tier": 4
+}

@@ -1,0 +1,24 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "minecraft:golden_chestplate",
+    "fnc:dice_twenty",
+    "mna:greater_mote_arcane",
+    "mna:greater_mote_arcane",
+    "mna:rune_arcane",
+    "mna:runic_silk",
+    "mna:infused_thread",
+    "minecraft:green_wool",
+    "minecraft:green_wool"
+  ],
+  "output": "fnc:mischief_chestplate",
+  "power_requirements": [
+    {
+      "affinity": "ARCANE",
+      "amount": 2500
+    }
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:wild",
+  "tier": 5
+}

@@ -1,0 +1,17 @@
+{
+  "type": "mna:component",
+  "items": [
+    "minecraft:netherite_sword",
+    "mna:witherbone",
+    "minecraft:glass",
+    "minecraft:soul_lantern",
+    "mna:greater_mote_ender"
+  ],
+  "output": "fnc:components/final_rest_smite",
+  "patterns": [
+    "mna:manaweave_patterns/infinity",
+    "mna:manaweave_patterns/hourglass",
+    "mna:manaweave_patterns/inverted_split_triangle"
+  ],
+  "tier": 5
+}

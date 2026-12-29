@@ -1,0 +1,10 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": ["minecraft:iron_sword", "minecraft:clay_ball"],
+  "output": "minecraft:diamond_sword",
+  "patterns": ["mna:manaweave_patterns/circle"],
+  "quantity": 1,
+  "copy_nbt": true,
+  "requiredFaction": "mna:fey",
+  "tier": 1
+}

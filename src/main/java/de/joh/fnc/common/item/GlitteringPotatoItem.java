@@ -6,6 +6,7 @@ import com.mna.api.items.ITieredItem;
 import de.joh.fnc.api.wildmagic.WildMagicHelper;
 import de.joh.fnc.common.init.FactionInit;
 import de.joh.fnc.common.util.CommonConfig;
+import de.joh.tnl.api.item.IDragonMagicItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -29,9 +30,10 @@ import java.util.Random;
 
 /**
  * A Potato that could heal the target by 4 HP (80% Chance) or to cause a tiny explosion (20% Chance)
+ * <br>Dragon Magic: The healing is doubled.
  * @author Joh0210
  */
-public class GlitteringPotatoItem extends Item implements ITieredItem<GlitteringPotatoItem>, IFactionSpecific {
+public class GlitteringPotatoItem extends Item implements ITieredItem<GlitteringPotatoItem>, IFactionSpecific, IDragonMagicItem {
     private int _tier = -1;
 
     //todo: not traceable by broker
@@ -40,6 +42,19 @@ public class GlitteringPotatoItem extends Item implements ITieredItem<Glittering
     public GlitteringPotatoItem() {
         super(new Item.Properties().rarity(Rarity.COMMON)
                 .food((new FoodProperties.Builder()).nutrition(5).saturationMod(0.6F).alwaysEat().build()));
+    }
+
+    @Override
+    public String dragonMagicID() {
+        return "item.fnc.glittering_potato.dragonmagic";
+    }
+
+    /**
+     * @param entity Entity that eats the potato
+     * @return How many HP the potato heals: doubled with Dragon Magic
+     */
+    public float getHealAmount(@NotNull LivingEntity entity) {
+        return CommonConfig.GLITTERING_POTATO_HEAL_AMOUNT.get() * (this.hasDragonMagic(entity) ? 2 : 1);
     }
 
     @Override
@@ -62,7 +77,7 @@ public class GlitteringPotatoItem extends Item implements ITieredItem<Glittering
             }
 
             if(heal){
-                entity.heal(CommonConfig.GLITTERING_POTATO_HEAL_AMOUNT.get());
+                entity.heal(this.getHealAmount(entity));
             } else {
                 Vec3 coordinates = entity.position();
                 entity.level().explode(null, null, null, coordinates.x, coordinates.y, coordinates.z, 2, false, (((ServerLevel)entity.level()).getServer().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) && BREAKS_BLOCKS) ? Level.ExplosionInteraction.MOB : Level.ExplosionInteraction.NONE);
@@ -87,12 +102,17 @@ public class GlitteringPotatoItem extends Item implements ITieredItem<Glittering
         return FactionInit.WILD;
     }
 
+    @Override
+    public boolean isFoil(@NotNull ItemStack stack) {
+        return super.isFoil(stack) || (this.isEnabled() && this.hasDragonMagic());
+    }
 
     @OnlyIn(Dist.CLIENT)
     @Override
     public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         tooltip.add(Component.translatable("item.fnc.glittering_potato.description").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("  "));
+        this.tooltipAddition(tooltip);
         super.appendHoverText(stack, world, tooltip, flag);
     }
 }

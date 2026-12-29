@@ -1,0 +1,22 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "fnc:dice_six",
+    "minecraft:golden_pickaxe",
+    "minecraft:netherite_ingot",
+    "mna:mote_earth",
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "minecraft:lapis_lazuli",
+    "minecraft:coal"
+  ],
+  "output": "fnc:wild_pickaxe",
+  "patterns": [
+    "mna:manaweave_patterns/split_triangle",
+    "mna:manaweave_patterns/square",
+    "mna:manaweave_patterns/diamond"
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:wild",
+  "tier": 4
+}

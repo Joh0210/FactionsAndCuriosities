@@ -1,0 +1,21 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "mna:mundane_ring",
+    "mna:mote_fire",
+    "mna:stone_rune_red",
+    "minecraft:blaze_powder",
+    "minecraft:blaze_powder",
+    "minecraft:chain",
+    "minecraft:chain"
+  ],
+  "output": "fnc:frenzy_ring",
+  "patterns": [
+    "mna:manaweave_patterns/square",
+    "mna:manaweave_patterns/knot4",
+    "mna:manaweave_patterns/triangle"
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:paladin",
+  "tier": 3
+}

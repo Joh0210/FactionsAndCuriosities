@@ -2,8 +2,6 @@
   "replace": false,
   "values": [
     "fnc:mischief_helmet",
-    "fnc:divine_helmet",
-    { "id": "fnc:mischief_dragon_mage_helmet", "required": false },
-    { "id": "fnc:divine_dragon_mage_helmet", "required": false }
+    "fnc:divine_helmet"
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "type": "mna:component",
+  "items": [
+    "mna:stone_rune_red",
+    "minecraft:blaze_powder",
+    "minecraft:glistering_melon_slice",
+    "minecraft:ghast_tear",
+    "mna:mote_fire"
+  ],
+  "output": "fnc:components/heartburn",
+  "patterns": [
+    "mna:manaweave_patterns/inverted_triangle",
+    "mna:manaweave_patterns/circle",
+    "mna:manaweave_patterns/triangle"
+  ],
+  "tier": 4
+}

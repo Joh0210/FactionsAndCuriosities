@@ -1,0 +1,17 @@
+{
+  "type": "mna:component",
+  "items": [
+    "mna:stone_rune_red",
+    "minecraft:wither_rose",
+    "minecraft:bone",
+    "minecraft:iron_sword",
+    "minecraft:iron_sword"
+  ],
+  "output": "fnc:components/final_dual",
+  "patterns": [
+    "mna:manaweave_patterns/triangle",
+    "mna:manaweave_patterns/hourglass",
+    "mna:manaweave_patterns/inverted_triangle"
+  ],
+  "tier": 4
+}

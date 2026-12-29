@@ -1,0 +1,21 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "mna:belt_buckle",
+    "minecraft:clock",
+    "mna:greater_mote_arcane",
+    "mna:stone_rune_magenta",
+    "minecraft:nether_wart",
+    "minecraft:redstone",
+    "minecraft:redstone"
+  ],
+  "output": "fnc:time_belt",
+  "patterns": [
+    "mna:manaweave_patterns/hourglass",
+    "mna:manaweave_patterns/hourglass",
+    "mna:manaweave_patterns/hourglass"
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:paladin",
+  "tier": 4
+}

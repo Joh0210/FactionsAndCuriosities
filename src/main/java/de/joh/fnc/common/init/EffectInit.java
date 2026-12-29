@@ -27,8 +27,12 @@ public class EffectInit {
     public static final RegistryObject<MobEffect> PALADIN_SMITE = EFFECTS.register("paladin_smite", PaladinSmiteMobEffect::new);
     public static final RegistryObject<MobEffect> COUNTER_ATTACK = EFFECTS.register("counter_attack", CounterAttackMobEffect::new);
     public static final RegistryObject<MobEffect> FRENZY = EFFECTS.register("frenzy", FrenzyMobEffect::new);
+    public static final RegistryObject<MobEffect> POSTPONEMENT = EFFECTS.register("postponement", PostponementMobEffect::new);
+    public static final RegistryObject<MobEffect> KINDLED_HEART = EFFECTS.register("kindled_heart", KindledHeartMobEffect::new);
 
     // neutral
+    public static final RegistryObject<MobEffect> GAMBLERS_BLOW_OFFENSIVE = EFFECTS.register("gamblers_blow_offensive", GamblersBlowMobEffect::new);
+    public static final RegistryObject<MobEffect> GAMBLERS_BLOW_DEFENSIVE = EFFECTS.register("gamblers_blow_defensive", GamblersBlowMobEffect::new);
     public static final RegistryObject<MobEffect> WILD_MAGIC_COOLDOWN = EFFECTS.register("wild_magic_cooldown", WildMagicCooldownMobEffect::new);
     public static final RegistryObject<MobEffect> WILD_MAGIC = EFFECTS.register("wild_magic", WildMagicMobEffect::new);
     public static final RegistryObject<MobEffect> RANDOM_SPELL_ADJUSTMENT = EFFECTS.register("random_spell_adjustment", RandomSpellAdjustmentMobEffect::new);
@@ -39,6 +43,8 @@ public class EffectInit {
     public static final RegistryObject<MobEffect> MINIMIZED = EFFECTS.register("minimized", MinimizedMobEffect::new);
     public static final RegistryObject<MobEffect> BAD_WILD_MAGIC = EFFECTS.register("bad_wild_magic", BadWildMagicMobEffect::new);
     public static final RegistryObject<MobEffect> HEX = EFFECTS.register("hex", HexMobEffect::new);
+    public static final RegistryObject<MobEffect> FINAL_DUAL = EFFECTS.register("final_dual", FinalDualMobEffect::new);
+    public static final RegistryObject<MobEffect> SACRIFICIAL_LAMB = EFFECTS.register("sacrificial_lamb", SacrificialLambMobEffect::new);
 
 
     // smite
@@ -48,6 +54,7 @@ public class EffectInit {
     public static final RegistryObject<SmiteMobEffect> SILENCING_SMITE = EFFECTS.register("silencing_smite", SilencingSmite::new);
     public static final RegistryObject<SmiteMobEffect> HEXING_SMITE = EFFECTS.register("hexing_smite", HexingSmite::new);
     public static final RegistryObject<SmiteMobEffect> BOOMING_SMITE = EFFECTS.register("booming_smite", BoomingSmite::new);
+    public static final RegistryObject<SmiteMobEffect> FINAL_REST_SMITE = EFFECTS.register("final_rest_smite", FinalRestSmite::new);
 
 
     public static void register(IEventBus eventBus){

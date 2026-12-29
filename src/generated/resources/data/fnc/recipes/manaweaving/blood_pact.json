@@ -1,0 +1,21 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "minecraft:emerald",
+    "fnc:sacrificial_dagger",
+    "mna:rune_marking_pair",
+    "mna:purified_vinteum_dust",
+    "minecraft:paper",
+    "minecraft:redstone",
+    "minecraft:redstone"
+  ],
+  "output": "fnc:blood_pact",
+  "patterns": [
+    "mna:manaweave_patterns/knot",
+    "mna:manaweave_patterns/inverted_triangle",
+    "mna:manaweave_patterns/knot"
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:blood_mage",
+  "tier": 3
+}

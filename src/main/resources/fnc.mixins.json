@@ -8,7 +8,15 @@
     "defaultRequire": 1
   },
   "client": [
-    "CastingResourceMixin"
+    "CastingResourceMixin",
+    "InscriptionTableTileMixin",
+    "ItemRendererMixin",
+    "RenderBuffersMixin"
   ],
-  "mixins": []
+  "mixins": [
+    "EldrinAltarTileMixin",
+    "ManaweavingAltarTileAccessor",
+    "ManaweavingAltarTileMixin",
+    "PlayerProgressionMixin"
+  ]
 }

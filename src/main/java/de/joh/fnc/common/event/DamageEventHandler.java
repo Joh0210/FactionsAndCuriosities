@@ -4,11 +4,16 @@ import com.mna.api.spells.SpellPartTags;
 import com.mna.api.spells.targeting.SpellTarget;
 import de.joh.fnc.FactionsAndCuriosities;
 import de.joh.fnc.api.smite.SmiteHelper;
+import de.joh.fnc.api.util.LockedDamageHelper;
+import de.joh.fnc.api.util.ModTags;
 import de.joh.fnc.api.util.Quality;
 import de.joh.fnc.api.wildmagic.WildMagicHelper;
 import de.joh.fnc.common.effect.beneficial.ExplosionResistanceMobEffect;
 import de.joh.fnc.common.effect.beneficial.FrenzyMobEffect;
+import de.joh.fnc.common.effect.beneficial.PostponementMobEffect;
 import de.joh.fnc.common.effect.harmful.HexMobEffect;
+import de.joh.fnc.common.effect.harmful.SacrificialLambMobEffect;
+import de.joh.fnc.common.effect.neutral.GamblersBlowMobEffect;
 import de.joh.fnc.common.faction.PaladinFaction;
 import de.joh.fnc.common.init.EffectInit;
 import de.joh.fnc.common.init.EnchantmentInit;
@@ -28,8 +33,10 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import de.joh.fnc.common.capability.GamblerBlowCapabilityProvider;
 
 /**
  * Handler for Forge-Events that revolve around damage and attacks
@@ -43,7 +50,19 @@ public class DamageEventHandler {
      */
     @SubscribeEvent
     public static void onLivingHurt(LivingHurtEvent event){
+        // e.g. Heartburn: always exactly its share of the maximum health
+        if(event.getSource().is(ModTags.DamageTypes.BYPASSES_DAMAGE_ADJUSTMENT)){
+            return;
+        }
+
+        if(PostponementMobEffect.postponement(event)){
+            return;
+        }
+
         if(PaladinFaction.eventHandlePaladinDamageAdjustment(event)){
+            return;
+        }
+        if(GamblersBlowMobEffect.eventHandleDamageAdjustment(event)){
             return;
         }
         if(SecondChanceItem.eventSecondArmor(event)){
@@ -74,29 +93,61 @@ public class DamageEventHandler {
     }
 
     @SubscribeEvent
-    public static void onLivingDamage(LivingDeathEvent event) {
+    public static void onLivingDeath(LivingDeathEvent event) {
         FrenzyItem.eventFrenzyKill(event);
+        event.getEntity().getCapability(GamblerBlowCapabilityProvider.GAMBLER_BLOW).ifPresent(cap -> cap.setFinalDualLost(true));
+    }
+
+    /**
+     * Last handler: reverts changes of other handlers to locked damage (Final Rest, self-sacrifices).
+     * @see LockedDamageHelper
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingHurtLast(LivingHurtEvent event) {
+        LockedDamageHelper.lockHurtAmount(event);
+    }
+
+    /**
+     * First handler: remembers the locked damage that is left after absorption.
+     * @see LockedDamageHelper
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onLivingDamageFirst(LivingDamageEvent event) {
+        LockedDamageHelper.recordDamageAmount(event);
+    }
+
+    /**
+     * Last handler: reverts changes of other handlers to locked damage (Final Rest, self-sacrifices).
+     * @see LockedDamageHelper
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingDamageLast(LivingDamageEvent event) {
+        LockedDamageHelper.lockDamageAmount(event);
     }
 
     /**
      * @see BlackCatBraceletItem
+     * @see PaladinSwordItem
      */
     @SubscribeEvent
     public static void onLivingDamage(LivingDamageEvent event) {
         if(event.getSource().getEntity() instanceof LivingEntity source
                 && !source.level().isClientSide()
                 && (event.getSource().is(SmiteHelper.getSmiteDamage()) || event.getSource().is(SmiteHelper.getMagicSmiteDamage()))
-                && source.getMainHandItem().getItem() == ItemInit.BRIMSTONE_SWORD.get())
+                && source.getMainHandItem().getItem() instanceof PaladinSwordItem sword)
         {
-            source.heal(event.getAmount()/2);
+            source.heal(event.getAmount() * sword.getHealFactor(source));
         }
 
         if (event.getSource().getEntity() instanceof Player source && source != event.getEntity() && !source.level().isClientSide()) {
             LivingEntity target = event.getEntity();
-            if (source.getMainHandItem().isEmpty() && ((BlackCatBraceletItem) ItemInit.BLACK_CAT_BRACELET.get()).isEquippedAndHasMana(source, 20.0F, true)) {
-               WildMagicHelper.performRandomWildMagic(target, new SpellTarget(target), SpellPartTags.FRIENDLY,(wm, s, t, ct) -> wm.getQuality(SpellPartTags.FRIENDLY).ordinal() <= Quality.NEUTRAL.ordinal());
+            BlackCatBraceletItem blackCatBracelet = (BlackCatBraceletItem) ItemInit.BLACK_CAT_BRACELET.get();
+            if (source.getMainHandItem().isEmpty() && blackCatBracelet.isEquippedAndHasMana(source, 20.0F, true)) {
+               Quality maxQuality = blackCatBracelet.getMaxQuality(source);
+               WildMagicHelper.performRandomWildMagic(target, new SpellTarget(target), SpellPartTags.FRIENDLY,(wm, s, t, ct) -> wm.getQuality(SpellPartTags.FRIENDLY).ordinal() <= maxQuality.ordinal());
             }
         }
+        SacrificialLambMobEffect.sacrificeLamb(event);
     }
 
     /**
@@ -121,7 +172,8 @@ public class DamageEventHandler {
                     && source.getDirectEntity().getPersistentData().getBoolean("fnc_smite_arrow")
                     && source.getEntity() instanceof Player
             ) {
-                SmiteHelper.applySmite((Player) source.getEntity(), event.getEntity(), false);
+                Player shooter = (Player) source.getEntity();
+                SmiteHelper.applySmite(shooter, event.getEntity(), ((BlessedBowItem) ItemInit.BLESSED_BOW.get()).isHolySmite(shooter));
             }
         }
     }

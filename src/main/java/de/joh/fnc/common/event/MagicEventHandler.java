@@ -45,6 +45,7 @@ public class MagicEventHandler {
      * also:
      * @see DebugOrbSpellAdjustmentItem
      * @see MischiefArmorItem
+     * @see TimeBeltItem
      */
     @SubscribeEvent
     public static void onSpellCast(SpellCastEvent event){
@@ -104,6 +105,9 @@ public class MagicEventHandler {
                         .forEach(attribute -> modifiedSpellPart.setValue(attribute, Math.min(modifiedSpellPart.getValue(attribute) + level * modifiedSpellPart.getStep(attribute), modifiedSpellPart.getMaximumValue(attribute)))));
             }
         }
+
+        // after all other adjustments, so the boost applies to the final duration
+        TimeBeltItem.eventSpellCast(event);
     }
 
     /**
@@ -156,8 +160,7 @@ public class MagicEventHandler {
     public static void onPerformWildMagic(PerformWildMagicEvent event){
         LivingEntity source = event.getSource();
         if(event.isCancelable() && !event.isCanceled()
-                && (event.getQuality() == Quality.VERY_BAD)
-                && ((FourLeafCloverRingItem) ItemInit.FOUR_LEAF_CLOVER_RING.get()).isEquippedAndHasMana(source, 20.0F, true)
+                && ((FourLeafCloverRingItem) ItemInit.FOUR_LEAF_CLOVER_RING.get()).tryProtect(source, event.getQuality())
         ){
             event.setCanceled(true);
             if(source instanceof Player){
@@ -174,8 +177,7 @@ public class MagicEventHandler {
     public static void onPerformSpellAdjustment(PerformSpellAdjustmentEvent event){
         Player source = event.getSource();
         if(event.isCancelable() && !event.isCanceled()
-                && (event.getQuality() == Quality.VERY_BAD)
-                && ((FourLeafCloverRingItem) ItemInit.FOUR_LEAF_CLOVER_RING.get()).isEquippedAndHasMana(source, 20.0F, true)
+                && ((FourLeafCloverRingItem) ItemInit.FOUR_LEAF_CLOVER_RING.get()).tryProtect(source, event.getQuality())
         ){
             event.setCanceled(true);
             source.displayClientMessage(Component.translatable("fnc.feedback.wildmagic.accident_protection"), true);
@@ -184,7 +186,7 @@ public class MagicEventHandler {
     }
 
     /**
-     * Processing of {@link DivineArmorItem} Smite Increase
+     * Processing of {@link DivineArmorItem} and {@link TimeBeltItem} Smite Increase
      */
     @SubscribeEvent
     public static void onAddSmite(AddSmiteEvent event){
@@ -193,13 +195,13 @@ public class MagicEventHandler {
             event.addDuration((int)(event.getDuration() * 0.5f));
             divineArmor.usedByPlayer(player);
         }
+        TimeBeltItem.eventAddSmite(event);
     }
 
 
     @SubscribeEvent
     public static void onPotionAdded(MobEffectEvent.Applicable event){
         SecondChanceItem.eventSecondDrop(event);
-        TimeBeltItem.eventHeavyWeapon(event);
     }
 
     /**
@@ -208,16 +210,18 @@ public class MagicEventHandler {
     @SubscribeEvent
     public static void onPerformSmite(PerformSmiteEvent event){
         Player source = event.getSource();
-        if(!event.isCanceled() && !source.hasEffect(MobEffects.REGENERATION) && ((BloodLustBraceletItem) ItemInit.BLOOD_LUST_BRACELET.get()).isEquippedAndHasMana(source, 20.0F, true)
+        BloodLustBraceletItem bloodLustBracelet = (BloodLustBraceletItem) ItemInit.BLOOD_LUST_BRACELET.get();
+        if(!event.isCanceled() && !source.hasEffect(MobEffects.REGENERATION) && bloodLustBracelet.isEquippedAndHasMana(source, 20.0F, true)
         ){
-            source.addEffect(new MobEffectInstance(MobEffects.REGENERATION, CommonConfig.BLOOD_LUST_BRACELET_DURATION.get() * 20));
+            source.addEffect(new MobEffectInstance(MobEffects.REGENERATION, CommonConfig.BLOOD_LUST_BRACELET_DURATION.get() * 20, bloodLustBracelet.getRegenerationAmplifier(source)));
         }
 
+        SmitingRingItem smitingRing = (SmitingRingItem) ItemInit.SMITING_RING.get();
         if(!event.isCanceled()
                 && event.getDamage(true) > CommonConfig.MAX_SMITE_DAMAGE.get() + event.getMaxDamageMod()
-                && ((SmitingRingItem) ItemInit.SMITING_RING.get()).isEquippedAndHasMana(source, 10.0F, true)
+                && smitingRing.isEquippedAndHasMana(source, 10.0F, true)
         ){
-            event.addMaxDamageMod(5);
+            event.addMaxDamageMod(smitingRing.getMaxDamageBonus(source));
         }
     }
 }

@@ -1,0 +1,22 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "mna:belt_buckle",
+    "minecraft:netherite_sword",
+    "mna:greater_mote_fire",
+    "forge:glass",
+    "forge:glass",
+    "minecraft:blaze_powder",
+    "minecraft:blaze_powder"
+  ],
+  "output": "fnc:glass_cannon_belt",
+  "power_requirements": [
+    {
+      "affinity": "FIRE",
+      "amount": 2000
+    }
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:blood_mage",
+  "tier": 4
+}

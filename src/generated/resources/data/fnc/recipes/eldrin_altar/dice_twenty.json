@@ -1,0 +1,24 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "fnc:dice_six",
+    "mna:greater_mote_air",
+    "mna:greater_mote_arcane",
+    "mna:mana_crystal_fragment",
+    "minecraft:gold_block",
+    "minecraft:gold_block"
+  ],
+  "output": "fnc:dice_twenty",
+  "power_requirements": [
+    {
+      "affinity": "ARCANE",
+      "amount": 1000
+    },
+    {
+      "affinity": "WIND",
+      "amount": 1000
+    }
+  ],
+  "quantity": 1,
+  "tier": 4
+}

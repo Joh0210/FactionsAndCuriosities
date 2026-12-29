@@ -1,0 +1,21 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "fnc:dice_six",
+    "mna:mundane_ring",
+    "mna:rune_defense",
+    "minecraft:leaves",
+    "minecraft:leaves",
+    "minecraft:leaves",
+    "minecraft:leaves"
+  ],
+  "output": "fnc:four_leaf_clover_ring",
+  "patterns": [
+    "mna:manaweave_patterns/circle",
+    "mna:manaweave_patterns/circle",
+    "mna:manaweave_patterns/circle"
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:wild",
+  "tier": 3
+}

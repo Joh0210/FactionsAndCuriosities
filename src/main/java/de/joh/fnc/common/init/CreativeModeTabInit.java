@@ -38,12 +38,14 @@ public class CreativeModeTabInit {
                         pOutput.accept(ItemInit.BLACK_CAT_BRACELET.get());
                         pOutput.accept(ItemInit.FOUR_LEAF_CLOVER_RING.get());
                         pOutput.accept(ItemInit.RING_OF_WILD_LUCK.get());
+                        pOutput.accept(ItemInit.LUCKY_HORSESHOE.get());
 
                         pOutput.accept(ItemInit.DIVINE_HELMET.get());
                         pOutput.accept(ItemInit.DIVINE_CHESTPLATE.get());
                         pOutput.accept(ItemInit.DIVINE_LEGGING.get());
                         pOutput.accept(ItemInit.DIVINE_BOOTS.get());
                         pOutput.accept(ItemInit.BRIMSTONE_SWORD.get());
+                        pOutput.accept(ItemInit.SACRIFICIAL_DAGGER.get());
                         pOutput.accept(ItemInit.BLESSED_BOW.get());
                         pOutput.accept(ItemInit.SMITING_RING.get());
                         pOutput.accept(ItemInit.BLOOD_LUST_BRACELET.get());
@@ -53,6 +55,10 @@ public class CreativeModeTabInit {
                         pOutput.accept(ItemInit.HEAVY_WEAPON_RING_GREATER.get());
                         pOutput.accept(ItemInit.AURA_FRAUD_RING.get());
                         pOutput.accept(ItemInit.TIME_BELT.get());
+                        pOutput.accept(ItemInit.GLASS_CANNON_BELT.get());
+                        pOutput.accept(ItemInit.STURDY_BELT.get());
+                        pOutput.accept(ItemInit.SACRIFICE_BRACELET.get());
+                        pOutput.accept(ItemInit.BLOOD_PACT.get());
 
 
 

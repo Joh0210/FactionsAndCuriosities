@@ -1,7 +1,11 @@
 package de.joh.fnc.api.util;
 
 import de.joh.fnc.common.util.RLoc;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -68,5 +72,26 @@ public class ModTags {
     }
 
     public static class Items {
+    }
+
+    public static class DamageTypes {
+        /**
+         * Damage of these types ignores every damage adjustment of F&C (e.g. Postponement, Hex, Divine Armor and the Belts of the Minotaur and the Centaur).
+         */
+        public static final TagKey<DamageType> BYPASSES_DAMAGE_ADJUSTMENT = TagKey.create(Registries.DAMAGE_TYPE, RLoc.create("bypasses_damage_adjustment"));
+    }
+
+    public static class EntityTypes {
+        /**
+         * Final Rest does not kill these entities, but deals a fixed share of their maximum health as damage (by default {@code #forge:bosses}).
+         * @see FinalRestHelper
+         */
+        public static final TagKey<EntityType<?>> FINAL_REST_RESISTANT = TagKey.create(Registries.ENTITY_TYPE, RLoc.create("final_rest_resistant"));
+
+        /**
+         * Final Rest has no effect on these entities (empty by default, for modpacks).
+         * @see FinalRestHelper
+         */
+        public static final TagKey<EntityType<?>> FINAL_REST_IMMUNE = TagKey.create(Registries.ENTITY_TYPE, RLoc.create("final_rest_immune"));
     }
 }

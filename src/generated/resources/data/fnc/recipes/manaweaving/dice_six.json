@@ -1,0 +1,20 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "mna:mote_air",
+    "minecraft:black_dye",
+    "mna:chimerite_gem",
+    "mna:ritual_focus_lesser",
+    "mna:mote_arcane"
+  ],
+  "output": "fnc:dice_six",
+  "patterns": [
+    "mna:manaweave_patterns/square",
+    "mna:manaweave_patterns/triangle"
+  ],
+  "quantity": 1,
+  "tier": 2
+}

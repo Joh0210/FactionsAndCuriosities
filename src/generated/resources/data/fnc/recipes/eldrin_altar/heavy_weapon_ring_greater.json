@@ -1,0 +1,27 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "fnc:heavy_weapon_ring",
+    "mna:greater_mote_earth",
+    "mna:greater_mote_earth",
+    "mna:rune_earth",
+    "minecraft:netherite_ingot",
+    "minecraft:anvil",
+    "minecraft:obsidian",
+    "minecraft:obsidian"
+  ],
+  "output": "fnc:heavy_weapon_ring_greater",
+  "power_requirements": [
+    {
+      "affinity": "EARTH",
+      "amount": 2500
+    },
+    {
+      "affinity": "ARCANE",
+      "amount": 1000
+    }
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:paladin",
+  "tier": 5
+}

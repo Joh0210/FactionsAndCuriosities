@@ -1,0 +1,26 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "minecraft:netherite_sword",
+    "mna:brimstone_charm",
+    "mna:greater_mote_fire",
+    "mna:living_flame",
+    "mna:living_flame",
+    "minecraft:ghast_tear",
+    "minecraft:ghast_tear"
+  ],
+  "output": "fnc:brimstone_sword",
+  "power_requirements": [
+    {
+      "affinity": "FIRE",
+      "amount": 1500
+    },
+    {
+      "affinity": "EARTH",
+      "amount": 500
+    }
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:paladin",
+  "tier": 4
+}

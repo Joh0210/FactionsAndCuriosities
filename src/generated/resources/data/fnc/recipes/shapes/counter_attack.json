@@ -1,0 +1,19 @@
+{
+  "type": "mna:shape",
+  "items": [
+    "minecraft:shield",
+    "mna:rune_defense",
+    "mna:greater_mote_arcane",
+    "mna:greater_mote_ender",
+    "minecraft:cactus",
+    "minecraft:cactus"
+  ],
+  "output": "fnc:shapes/counter_attack",
+  "patterns": [
+    "mna:manaweave_patterns/split_triangle",
+    "mna:manaweave_patterns/infinity",
+    "mna:manaweave_patterns/hourglass",
+    "mna:manaweave_patterns/inverted_split_triangle"
+  ],
+  "tier": 5
+}

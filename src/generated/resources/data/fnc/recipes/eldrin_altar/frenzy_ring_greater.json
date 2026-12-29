@@ -1,0 +1,27 @@
+{
+  "type": "mna:eldrin-altar",
+  "items": [
+    "fnc:frenzy_ring",
+    "mna:greater_mote_fire",
+    "mna:rune_fire",
+    "mna:stone_rune_red",
+    "mna:living_flame",
+    "mna:living_flame",
+    "minecraft:blaze_rod",
+    "minecraft:blaze_rod"
+  ],
+  "output": "fnc:frenzy_ring_greater",
+  "power_requirements": [
+    {
+      "affinity": "FIRE",
+      "amount": 2500
+    },
+    {
+      "affinity": "ENDER",
+      "amount": 1000
+    }
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:paladin",
+  "tier": 5
+}

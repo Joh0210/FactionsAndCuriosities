@@ -2,8 +2,6 @@
   "replace": false,
   "values": [
     "fnc:mischief_legging",
-    "fnc:divine_legging",
-    { "id": "fnc:mischief_dragon_mage_leggings", "required": false },
-    { "id": "fnc:divine_dragon_mage_leggings", "required": false }
+    "fnc:divine_legging"
   ]
 }

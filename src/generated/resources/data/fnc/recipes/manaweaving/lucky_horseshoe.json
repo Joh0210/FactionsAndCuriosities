@@ -1,0 +1,21 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "fnc:dice_six",
+    "mna:mundane_amulet",
+    "mna:mote_earth",
+    "minecraft:rabbit_foot",
+    "minecraft:emerald_block",
+    "minecraft:golden_sword",
+    "minecraft:golden_pickaxe"
+  ],
+  "output": "fnc:lucky_horseshoe",
+  "patterns": [
+    "mna:manaweave_patterns/split_triangle",
+    "mna:manaweave_patterns/knot",
+    "mna:manaweave_patterns/circle"
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:wild",
+  "tier": 3
+}

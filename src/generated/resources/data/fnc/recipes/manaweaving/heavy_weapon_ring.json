@@ -1,0 +1,21 @@
+{
+  "type": "mna:manaweaving-recipe",
+  "items": [
+    "mna:mundane_ring",
+    "mna:mote_earth",
+    "minecraft:anvil",
+    "minecraft:iron_sword",
+    "minecraft:iron_axe",
+    "minecraft:iron_block",
+    "minecraft:iron_block"
+  ],
+  "output": "fnc:heavy_weapon_ring",
+  "patterns": [
+    "mna:manaweave_patterns/square",
+    "mna:manaweave_patterns/diamond",
+    "mna:manaweave_patterns/square"
+  ],
+  "quantity": 1,
+  "requiredFaction": "fnc:paladin",
+  "tier": 3
+}
